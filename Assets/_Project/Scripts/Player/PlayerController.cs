@@ -1,0 +1,75 @@
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Movimento para o jogador WASD")]
+    public float moveSpeed = 7.0f;  // valor padrão da velocidade do caminhar do jogador
+    public float sprintSpeedMultiplier = 1.5f;  //corre mais rapido, multiplica o valor =
+    public float jumpForce = 8.0f;  //valor padrão da altura do pulo
+    public float gravity = 20.0f;   //valor padrão da gravidade
+    public float airControl = 0.5f; //valor padrão para o controle enquanto o jogador estiver no ar.
+        
+    private CharacterController controller;
+    private Vector3 moveDirection = Vector3.zero;
+    private Vector3 currentInput = Vector3.zero;
+    private bool isSprinting = false;
+    //private bool isJumping = false;
+    
+    void Start()
+    {
+        controller = GetComponent<CharacterController>();
+        if (controller == null)
+        {
+            Debug.LogWarning("PlayerController: Requer um Componente CharacterController conectado!!!!");
+            enabled = false;
+        }
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
+        isSprinting = Input.GetKey(KeyCode.LeftShift); // input de correr SHIFT ESQUERDO.
+
+        if (controller.isGrounded) // permite o jogador a movimentar no ar, caso não esteja sendo detectado que esteja no chão
+        {
+            currentInput = transform.right * horizontal + transform.forward * vertical;
+            currentInput.Normalize();
+        }
+        else
+        {
+            Vector3 airMove = transform.right * horizontal + transform.forward * vertical;
+            airMove.Normalize();
+            currentInput = Vector3.Lerp(currentInput, airMove, airControl * Time.deltaTime *5f);
+        }
+        
+        float currentSpeed = moveSpeed;
+        if (isSprinting)
+        {
+            currentSpeed *= sprintSpeedMultiplier;
+        }
+        
+        Vector3 targetMove =  currentInput * currentSpeed;
+
+        if (controller.isGrounded)
+        {
+            moveDirection.y = -gravity * Time.deltaTime;
+            if (Input.GetButtonDown("Jump"))
+            {
+                moveDirection.y = jumpForce;
+            }
+        }
+        else
+        {
+            moveDirection.y -= gravity * Time.deltaTime;
+        }
+        
+        moveDirection.x = targetMove.x ;
+        moveDirection.z = targetMove.z ;
+        
+        //move o jogador
+        controller.Move(moveDirection * Time.deltaTime);
+    }
+}
