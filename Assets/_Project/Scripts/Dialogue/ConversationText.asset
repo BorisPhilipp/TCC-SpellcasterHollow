@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueText
   speakerName: Mano Vermelho
   paragraphs:
-  - Eu te odeio sem nenhum motivo aparente.
+  - Morning Mr. Freeman, looks like you're running late.
   - Hey, catch me later i'll buy ya a beer.

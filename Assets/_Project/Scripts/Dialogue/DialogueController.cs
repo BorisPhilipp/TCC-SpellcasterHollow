@@ -11,6 +11,8 @@ public class DialogueController : MonoBehaviour
 
     private bool conversationEnded;
 
+    private string p;
+
     public void DisplayNextParagraph(DialogueText dialogueText)
     {
         if (paragraphs.Count == 0)
@@ -26,7 +28,14 @@ public class DialogueController : MonoBehaviour
             }
         }
         
+        p = paragraphs.Dequeue();
         
+        NPCDialogueText.text = p;
+
+        if (paragraphs.Count == 0)
+        {
+            conversationEnded = true;
+        }
     }
 
     private void StartConversation(DialogueText dialogueText)
