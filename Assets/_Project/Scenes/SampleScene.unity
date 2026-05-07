@@ -242,13 +242,14 @@ GameObject:
   - component: {fileID: 62590438}
   - component: {fileID: 62590440}
   - component: {fileID: 62590439}
+  - component: {fileID: 62590441}
   m_Layer: 0
   m_Name: DialogueBoxIMAGE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &62590438
 RectTransform:
   m_ObjectHideFlags: 0
@@ -308,6 +309,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 62590437}
   m_CullTransparentMesh: 1
+--- !u!114 &62590441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62590437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f39d0006ccf8b74f8a5043ca9684675, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueController
+  NPCNameText: {fileID: 1976384009}
+  NPCDialogueText: {fileID: 270060380}
 --- !u!1 &145610409
 GameObject:
   m_ObjectHideFlags: 0
@@ -2250,7 +2265,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _interactSprite: {fileID: 882071955}
-  dialogueText: {fileID: 0}
+  dialogueText: {fileID: 11400000, guid: 2db0a1c957fd619998be069ec34c23c3, type: 2}
+  dialogueController: {fileID: 62590441}
 --- !u!1 &1357138611
 GameObject:
   m_ObjectHideFlags: 0
@@ -3597,7 +3613,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _interactSprite: {fileID: 1874974434}
-  dialogueText: {fileID: 0}
+  dialogueText: {fileID: 11400000, guid: 2db0a1c957fd619998be069ec34c23c3, type: 2}
+  dialogueController: {fileID: 62590441}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
