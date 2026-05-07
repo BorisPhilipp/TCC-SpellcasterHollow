@@ -10,7 +10,7 @@ public abstract class NPC : MonoBehaviour, IInteractable
     
     private Transform _playerTransform;
 
-    private const float INTERACT_DISTANCE = 2.5f;
+    private const float INTERACT_DISTANCE = 1f;
 
     private void Start()
     {
