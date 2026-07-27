@@ -3686,9 +3686,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   container: {fileID: 939384884}
-  mouseLook: {fileID: 0}
-  playerController: {fileID: 0}
-  playerSpellCaster: {fileID: 0}
+  mouseLook: {fileID: 1798787937}
+  playerController: {fileID: 940708742}
+  playerSpellCaster: {fileID: 940708745}
 --- !u!1 &1783479394
 GameObject:
   m_ObjectHideFlags: 0
