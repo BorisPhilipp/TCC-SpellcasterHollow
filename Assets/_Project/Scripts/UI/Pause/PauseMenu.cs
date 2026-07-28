@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
@@ -81,6 +82,12 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
+    public void PlayButton()
+    {
+        Debug.Log("Tela de Play Selecionada");
+        SceneManager.LoadScene("AmbTestes");
+    }
+    
     public void ContinueButton()
     {
         Resume();
@@ -93,6 +100,12 @@ public class PauseMenu : MonoBehaviour
         Resume();
     }
 
+    public void QuitToMenuButton()
+    {
+        Debug.Log("Indo para o Menu Principal");
+        SceneManager.LoadScene("MainMenu");
+    }
+    
     public void QuitButton()
     {
         Resume();
