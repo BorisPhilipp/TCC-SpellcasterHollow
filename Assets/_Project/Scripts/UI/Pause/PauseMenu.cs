@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
-    [Header("UI")]
+    [Header("UI - Pausado")]
     public GameObject container;
 
     [Header("Scripts do jogador")]
