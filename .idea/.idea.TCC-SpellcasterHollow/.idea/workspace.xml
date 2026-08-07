@@ -25,12 +25,12 @@
     &quot;assignee&quot;: &quot;BorisPhilipp&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "git@github.com:BorisPhilipp/TCC-SpellcasterHollow.git",
-    "accountId": "1ee9c738-91e9-487f-b17e-9028a2ff22fa"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:BorisPhilipp/TCC-SpellcasterHollow.git&quot;,
+    &quot;accountId&quot;: &quot;1ee9c738-91e9-487f-b17e-9028a2ff22fa&quot;
   }
-}]]></component>
+}</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Assets/_Project/Scripts/Player/MouseLook.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
