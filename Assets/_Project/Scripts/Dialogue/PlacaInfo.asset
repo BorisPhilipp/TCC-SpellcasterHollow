@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22c12233cd5afeabea0870e528efc7fc, type: 3}
   m_Name: PlacaInfo
   m_EditorClassIdentifier: Assembly-CSharp::DialogueText
-  speakerName: 
+  speakerName: Placa abandonada
   paragraphs:
-  - "A escrita \xE9 antiga demais para mim decifrar... hsauhsuahuashuhduashdahsudhauhsduhasudhuahsuhdusahuahushuashuhasuhaushuashuasuhasuhasuh"
+  - "A escrita \xE9 antiga demais para mim decifrar. "
+  showRepeatDialogue: 1
+  repeatDialogue: "A escrita \xE9 antiga demais para mim decifrar."

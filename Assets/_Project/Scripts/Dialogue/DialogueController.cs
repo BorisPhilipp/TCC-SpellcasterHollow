@@ -9,32 +9,49 @@ public class DialogueController : MonoBehaviour
     
     private Queue<string> paragraphs = new Queue<string>();
 
-    private bool conversationEnded;
-
     private string p;
 
     public void DisplayNextParagraph(DialogueText dialogueText)
     {
-        if (paragraphs.Count == 0)
+        // Se tiver falars na fila, ela avança para o proximo.
+        if (paragraphs.Count > 0)
         {
-            if (!conversationEnded)
+            p = paragraphs.Dequeue();
+            NPCDialogueText.text = p;
+
+            if (paragraphs.Count == 0)
             {
-                StartConversation(dialogueText);
+                dialogueText.hasBeenCompleted = true;
             }
-            else
-            {
-                EndConversation();
-                return;
-            }
+            return;
         }
-        
+
+        // Fila vazia + painel ainda aberto: o jogador leu a última fala e está pedindo para fechar
+        if (gameObject.activeSelf)
+        {
+            EndConversation();
+            return;
+        }
+
+        // Fila vazia + painel fechado: o jogador está tentando iniciar uma conversa nova
+        if (dialogueText.hasBeenCompleted)
+        {
+            if (dialogueText.showRepeatDialogue)
+            {
+                ShowRepeatDialogue(dialogueText);
+            }
+            // Se showRepeatDialogue for falso, não abre o painel
+            return;
+        }
+
+        StartConversation(dialogueText);
+
         p = paragraphs.Dequeue();
-        
         NPCDialogueText.text = p;
 
         if (paragraphs.Count == 0)
         {
-            conversationEnded = true;
+            dialogueText.hasBeenCompleted = true;
         }
     }
 
@@ -52,11 +69,22 @@ public class DialogueController : MonoBehaviour
             paragraphs.Enqueue(dialogueText.paragraphs[i]);
         }
     }
+    
+    /// SE o jogador já concluiu o dialogo, aparecerá o dialogo de repetição.
+    private void ShowRepeatDialogue(DialogueText dialogueText)
+    {
+        if (!gameObject.activeSelf)
+        {
+            gameObject.SetActive(true);
+        }
+
+        NPCNameText.text = dialogueText.speakerName;
+        NPCDialogueText.text = dialogueText.repeatDialogue;
+    }
 
     private void EndConversation()
     {
         paragraphs.Clear();
-        conversationEnded = true;
 
         if (gameObject.activeSelf)
         {
