@@ -1,16 +1,9 @@
 using UnityEngine;
 
-public class Enemy : NPC, ITalkable
+public class Enemy : NPC
 {
-    [SerializeField] private DialogueText dialogueText;
-    [SerializeField] private DialogueController dialogueController;
     public override void Interact()
     {
-        Talk(dialogueText);
-    }
-
-    public void Talk(DialogueText dialogueText)
-    {
-        dialogueController.DisplayNextParagraph(dialogueText);
+        //dialogos movidos para Villager
     }
 }
