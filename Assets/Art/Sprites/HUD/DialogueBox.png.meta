@@ -97,7 +97,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 2DialogueBox_0
+      name: DialogueBox
       rect:
         serializedVersion: 2
         x: 0
@@ -132,7 +132,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      2DialogueBox_0: 858434480
+      DialogueBox: 858434480
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
