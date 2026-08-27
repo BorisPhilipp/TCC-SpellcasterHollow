@@ -4,10 +4,10 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
     [Header("UI")]
-    public GameObject MainMenuScreen;
-    public GameObject PauseScreen;
-    public GameObject OptionsScreen;
-    public GameObject CertainScreen;
+    public GameObject mainMenuScreen;
+    public GameObject pauseScreen;
+    public GameObject optionsScreen;
+    public GameObject certainScreen;
 
     [Header("Scripts do jogador")]
     public MouseLook mouseLook;  // Main camera do player aqui
@@ -18,10 +18,10 @@ public class PauseMenu : MonoBehaviour
 
     void Start()
     {
-        MainMenuScreen.SetActive(false);
-        PauseScreen.SetActive(false);
-        OptionsScreen.SetActive(false);
-        CertainScreen.SetActive(false);
+        mainMenuScreen.SetActive(false);
+        pauseScreen.SetActive(false);
+        optionsScreen.SetActive(false);
+        certainScreen.SetActive(false);
     }
 
     void Update()
@@ -41,7 +41,7 @@ public class PauseMenu : MonoBehaviour
 
     private void Pause() // pausa movimento de tudo
     {
-        PauseScreen.SetActive(true);
+        pauseScreen.SetActive(true);
         Time.timeScale = 0f;
         isPaused = true;
 
@@ -53,7 +53,7 @@ public class PauseMenu : MonoBehaviour
 
     private void Resume() // retorna movimento de tudo
     {
-        PauseScreen.SetActive(false);
+        pauseScreen.SetActive(false);
         Time.timeScale = 1f;
         isPaused = false;
 
@@ -97,10 +97,10 @@ public class PauseMenu : MonoBehaviour
     {
         Debug.Log("Tela de Play Selecionada");
         SceneManager.LoadScene("AmbTestes");
-        MainMenuScreen.SetActive(false);
-        PauseScreen.SetActive(false);
-        OptionsScreen.SetActive(false);
-        CertainScreen.SetActive(false);
+        mainMenuScreen.SetActive(false);
+        pauseScreen.SetActive(false);
+        optionsScreen.SetActive(false);
+        certainScreen.SetActive(false);
     }
     
     public void PauseToGame()
@@ -112,39 +112,38 @@ public class PauseMenu : MonoBehaviour
     public void BackToPauseScreen()
     {
         Debug.Log("Voltando para tela de Pause");
-        MainMenuScreen.SetActive(false);
-        PauseScreen.SetActive(true);
-        OptionsScreen.SetActive(false);
-        CertainScreen.SetActive(false);
+        mainMenuScreen.SetActive(false);
+        pauseScreen.SetActive(true);
+        optionsScreen.SetActive(false);
+        certainScreen.SetActive(false);
     }
 
     public void OptionsButton()
     {
-
         Debug.Log("Tela de Config Selecionada");
-        MainMenuScreen.SetActive(false);
-        PauseScreen.SetActive(false);
-        OptionsScreen.SetActive(true);
-        CertainScreen.SetActive(false);
+        mainMenuScreen.SetActive(false);
+        pauseScreen.SetActive(false);
+        optionsScreen.SetActive(true);
+        certainScreen.SetActive(false);
     }
 
     public void QuitToMenuButton()
     {
         Debug.Log("Indo para tela de escolher");
-        MainMenuScreen.SetActive(false);
-        PauseScreen.SetActive(false);
-        OptionsScreen.SetActive(false);
-        CertainScreen.SetActive(true);
+        mainMenuScreen.SetActive(false);
+        pauseScreen.SetActive(false);
+        optionsScreen.SetActive(false);
+        certainScreen.SetActive(true);
     }
     
     public void QuitToMainMenuButton()
     {
         Debug.Log("Retornando para tela de Menu");
-        PauseScreen.SetActive(false);
-        OptionsScreen.SetActive(false);
-        CertainScreen.SetActive(false);
+        pauseScreen.SetActive(false);
+        optionsScreen.SetActive(false);
+        certainScreen.SetActive(false);
         SceneManager.LoadScene("MainMenu");
-        MainMenuScreen.SetActive(true);
+        mainMenuScreen.SetActive(true);
     }
 
     public void ExitGame()
