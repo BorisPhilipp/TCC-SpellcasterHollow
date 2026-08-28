@@ -1591,10 +1591,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed968d4e0782cfc408d29ad4669c3cb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
-  MainMenuScreen: {fileID: 674951798}
-  PauseScreen: {fileID: 364133024}
-  OptionsScreen: {fileID: 532604070}
-  CertainScreen: {fileID: 493185402}
+  mainMenuScreen: {fileID: 674951798}
+  pauseScreen: {fileID: 364133024}
+  optionsScreen: {fileID: 532604070}
+  certainScreen: {fileID: 493185402}
   mouseLook: {fileID: 1798787937}
   playerController: {fileID: 940708742}
   playerSpellCaster: {fileID: 940708745}
@@ -4475,6 +4475,8 @@ MonoBehaviour:
   playerCamera: {fileID: 1798787934}
   spellCastPoint: {fileID: 1631349907}
   spellUI: {fileID: 370130698}
+  notEnoughManaSound: {fileID: 8300000, guid: 054b36336178984dea49bba7444b8a4f, type: 3}
+  spellSwitchSound: {fileID: 8300000, guid: 5bf574adcd2ce624b9630d4e154bb655, type: 3}
 --- !u!54 &940708746
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6767,6 +6769,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1398369039}
   m_CullTransparentMesh: 1
+--- !u!1 &1432829657
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1432829659}
+  - component: {fileID: 1432829658}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1432829658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1432829657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03c682b410923803fb28015dd5603560, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  audioMixer: {fileID: 24100000, guid: 65b702567b1b47d25a10ddbbdd21075e, type: 2}
+  musicGroup: {fileID: -1349325305406109437, guid: 65b702567b1b47d25a10ddbbdd21075e, type: 2}
+  sfxGroup: {fileID: -5892327643850926726, guid: 65b702567b1b47d25a10ddbbdd21075e, type: 2}
+  uiGroup: {fileID: 2796737691085050078, guid: 65b702567b1b47d25a10ddbbdd21075e, type: 2}
+  ambientGroup: {fileID: 7286924506235523457, guid: 65b702567b1b47d25a10ddbbdd21075e, type: 2}
+  musicCrossfadeDuration: 1.5
+  ambientCrossfadeDuration: 1.5
+  sfxPoolInitialSize: 16
+  masterVolume: 1
+  musicVolume: 0.7
+  sfxVolume: 1
+  uiVolume: 1
+  ambientVolume: 0.6
+--- !u!4 &1432829659
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1432829657}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.39263, y: -2, z: -2.44769}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1453130879
 GameObject:
   m_ObjectHideFlags: 0
@@ -7383,6 +7442,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1631349907}
   - component: {fileID: 1631349908}
+  - component: {fileID: 1631349911}
+  - component: {fileID: 1631349910}
+  - component: {fileID: 1631349909}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -7425,9 +7487,9 @@ MonoBehaviour:
   currentCooldown: 0
   manaCost: 5
   castEffect: {fileID: 0}
-  castSound: {fileID: 0}
+  castSound: {fileID: 8300000, guid: 723f9782553e1198fb613f0138817f34, type: 3}
   hitEffect: {fileID: 0}
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: ff28c905d9fbda41ab2a578b6134ae56, type: 3}
   projectilePrefab: {fileID: 7759995004920909434, guid: 01634b79dea81f15f97353963890042f, type: 3}
   projectileSpeed: 30
   projectileLifetime: 1.5
@@ -7436,6 +7498,105 @@ MonoBehaviour:
   aoeRadius: 0
   piercing: 0
   maxPierceTargets: 3
+  homing: 0
+  homingStrength: 5
+--- !u!114 &1631349909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1631349906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3fa612086bbd6d9eb59e6f8e516b1e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileSpell
+  spellName: Magia Negra
+  spellIcon: {fileID: 0}
+  baseDamage: 30
+  damageType: 4
+  cooldownTime: 0
+  currentCooldown: 0
+  manaCost: 25
+  castEffect: {fileID: 0}
+  castSound: {fileID: 8300000, guid: 723f9782553e1198fb613f0138817f34, type: 3}
+  hitEffect: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: ff28c905d9fbda41ab2a578b6134ae56, type: 3}
+  projectilePrefab: {fileID: 7759995004920909434, guid: e54bcfa4a4451fecdbb900b94e203010, type: 3}
+  projectileSpeed: 80
+  projectileLifetime: 0.5
+  useGravity: 0
+  hasAOE: 0
+  aoeRadius: 0
+  piercing: 0
+  maxPierceTargets: 1
+  homing: 0
+  homingStrength: 5
+--- !u!114 &1631349910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1631349906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3fa612086bbd6d9eb59e6f8e516b1e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileSpell
+  spellName: Raio
+  spellIcon: {fileID: 0}
+  baseDamage: 30
+  damageType: 2
+  cooldownTime: 0
+  currentCooldown: 0
+  manaCost: 25
+  castEffect: {fileID: 0}
+  castSound: {fileID: 8300000, guid: 723f9782553e1198fb613f0138817f34, type: 3}
+  hitEffect: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: ff28c905d9fbda41ab2a578b6134ae56, type: 3}
+  projectilePrefab: {fileID: 7759995004920909434, guid: 4eb7a584d57dfd215a31d4e13323d903, type: 3}
+  projectileSpeed: 80
+  projectileLifetime: 0.5
+  useGravity: 0
+  hasAOE: 0
+  aoeRadius: 0
+  piercing: 0
+  maxPierceTargets: 1
+  homing: 0
+  homingStrength: 5
+--- !u!114 &1631349911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1631349906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3fa612086bbd6d9eb59e6f8e516b1e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileSpell
+  spellName: Bola de Gelo
+  spellIcon: {fileID: 0}
+  baseDamage: 30
+  damageType: 1
+  cooldownTime: 0
+  currentCooldown: 0
+  manaCost: 2
+  castEffect: {fileID: 0}
+  castSound: {fileID: 8300000, guid: 723f9782553e1198fb613f0138817f34, type: 3}
+  hitEffect: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: ff28c905d9fbda41ab2a578b6134ae56, type: 3}
+  projectilePrefab: {fileID: 7759995004920909434, guid: 78a20bc4f07a690acaea3d2cee125c0c, type: 3}
+  projectileSpeed: 50
+  projectileLifetime: 0.5
+  useGravity: 0
+  hasAOE: 0
+  aoeRadius: 0
+  piercing: 0
+  maxPierceTargets: 1
   homing: 0
   homingStrength: 5
 --- !u!1 &1657485747
@@ -8765,7 +8926,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1804140463}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 370130691}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1804140463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10524,3 +10697,4 @@ SceneRoots:
   - {fileID: 765537565}
   - {fileID: 159895492}
   - {fileID: 577646137}
+  - {fileID: 1432829659}

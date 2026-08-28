@@ -11459,7 +11459,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &644555177
 Transform:
   m_ObjectHideFlags: 0
@@ -18211,6 +18211,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1232313636}
   m_CullTransparentMesh: 1
+--- !u!1 &1241713861
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1241713863}
+  - component: {fileID: 1241713862}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1241713862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241713861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03c682b410923803fb28015dd5603560, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  audioMixer: {fileID: 24100000, guid: 65b702567b1b47d25a10ddbbdd21075e, type: 2}
+  musicGroup: {fileID: -1349325305406109437, guid: 65b702567b1b47d25a10ddbbdd21075e, type: 2}
+  sfxGroup: {fileID: -5892327643850926726, guid: 65b702567b1b47d25a10ddbbdd21075e, type: 2}
+  uiGroup: {fileID: 2796737691085050078, guid: 65b702567b1b47d25a10ddbbdd21075e, type: 2}
+  ambientGroup: {fileID: 7286924506235523457, guid: 65b702567b1b47d25a10ddbbdd21075e, type: 2}
+  musicCrossfadeDuration: 1.5
+  ambientCrossfadeDuration: 1.5
+  sfxPoolInitialSize: 16
+  masterVolume: 1
+  musicVolume: 0.7
+  sfxVolume: 1
+  uiVolume: 1
+  ambientVolume: 0.6
+--- !u!4 &1241713863
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241713861}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.39263, y: -2, z: -2.44769}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1243504026
 GameObject:
   m_ObjectHideFlags: 0
@@ -20019,3 +20076,4 @@ SceneRoots:
   - {fileID: 1145416252}
   - {fileID: 561357672}
   - {fileID: 644555177}
+  - {fileID: 1241713863}

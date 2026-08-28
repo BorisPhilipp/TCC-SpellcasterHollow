@@ -180,7 +180,7 @@ public class SpellProjectile : MonoBehaviour
         
         if (hitSoundClip != null)
         {
-            AudioSource.PlayClipAtPoint(hitSoundClip, transform.position);
+            AudioManager.Instance?.PlaySFX(hitSoundClip, transform.position);
         }
         
         if (shouldDestroy)

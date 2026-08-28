@@ -23,6 +23,10 @@ public class PlayerSpellCaster : MonoBehaviour
     [Header("UI")]
     public SpellUI spellUI; // referência para a UI dos feitiços
     
+    [Header("Áudio")]
+    public AudioClip notEnoughManaSound; // tocado quando falta mana para conjurar
+    public AudioClip spellSwitchSound;   // tocado ao trocar de feitiço
+    
     private void Start()
     {
         // Inicializa todos os feitiços
@@ -116,7 +120,12 @@ public class PlayerSpellCaster : MonoBehaviour
             if (currentMana < currentSpell.manaCost)
             {
                 Debug.Log("Mana insuficiente!");
-                // Adicionar som de erro aqui
+                AudioManager.Instance?.PlayUISound(notEnoughManaSound);
+                
+                if (spellUI != null)
+                {
+                    spellUI.ShowNotEnoughMana();
+                }
             }
         }
     }
@@ -228,6 +237,8 @@ public class PlayerSpellCaster : MonoBehaviour
     /// </summary>
     private void UpdateCurrentSpellUI()
     {
+        AudioManager.Instance?.PlayUISound(spellSwitchSound);
+        
         if (spellUI != null && availableSpells.Count > 0)
         {
             spellUI.UpdateCurrentSpell(availableSpells[currentSpellIndex]);

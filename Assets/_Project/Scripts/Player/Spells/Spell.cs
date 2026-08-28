@@ -1,9 +1,7 @@
 using UnityEngine;
 
-/// <summary>
 /// Classe base abstrata para todos os feitiços do jogo.
 /// Define propriedades comuns e comportamento básico que todos os feitiços devem ter.
-/// </summary>
 public abstract class Spell : MonoBehaviour
 {
     [Header("Informações Básicas do Feitiço")]
@@ -40,40 +38,30 @@ public abstract class Spell : MonoBehaviour
         Holy        // Dano sagrado
     }
     
-    /// <summary>
     /// Inicializa o feitiço com referências necessárias
-    /// </summary>
     public virtual void Initialize(PlayerSpellCaster spellCaster, Camera cam)
     {
         caster = spellCaster;
         playerCamera = cam;
     }
     
-    /// <summary>
     /// Verifica se o feitiço pode ser conjurado
-    /// </summary>
     public virtual bool CanCast()
     {
         return currentCooldown <= 0f && caster.CurrentMana >= manaCost;
     }
     
-    /// <summary>
     /// Método abstrato que deve ser implementado por cada feitiço específico
-    /// </summary>
     public abstract void Cast();
     
-    /// <summary>
     /// Inicia o cooldown do feitiço
-    /// </summary>
     protected virtual void StartCooldown()
     {
         currentCooldown = cooldownTime;
         caster.ConsumeMana(manaCost);
     }
     
-    /// <summary>
     /// Atualiza o cooldown do feitiço
-    /// </summary>
     public virtual void UpdateCooldown()
     {
         if (currentCooldown > 0f)
@@ -82,18 +70,14 @@ public abstract class Spell : MonoBehaviour
         }
     }
     
-    /// <summary>
     /// Retorna o progresso do cooldown (0 = pronto, 1 = acabou de usar)
-    /// </summary>
     public float GetCooldownProgress()
     {
         if (cooldownTime <= 0f) return 0f;
         return Mathf.Clamp01(currentCooldown / cooldownTime);
     }
     
-    /// <summary>
     /// Reproduz efeito visual no ponto de conjuração
-    /// </summary>
     protected void PlayCastEffect()
     {
         if (castEffect != null)
@@ -103,13 +87,11 @@ public abstract class Spell : MonoBehaviour
         
         if (castSound != null && caster != null)
         {
-            AudioSource.PlayClipAtPoint(castSound, playerCamera.transform.position);
+            AudioManager.Instance?.PlaySFX(castSound, playerCamera.transform.position);
         }
     }
     
-    /// <summary>
     /// Reproduz efeito visual no ponto de impacto
-    /// </summary>
     protected void PlayHitEffect(Vector3 position, Quaternion rotation)
     {
         if (hitEffect != null)
@@ -119,7 +101,7 @@ public abstract class Spell : MonoBehaviour
         
         if (hitSound != null)
         {
-            AudioSource.PlayClipAtPoint(hitSound, position);
+            AudioManager.Instance?.PlaySFX(hitSound, position);
         }
     }
 }
