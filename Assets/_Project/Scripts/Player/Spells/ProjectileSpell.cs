@@ -11,35 +11,40 @@ public class ProjectileSpell : Spell
     public float projectileSpeed = 20f;
     public float projectileLifetime = 5f;
     public bool useGravity = false;
-    
+
     [Header("Área de Efeito")]
     public bool hasAOE = false;
     public float aoeRadius = 0f;
-    
+
     [Header("Efeitos Adicionais")]
     public bool piercing = false; // projétil atravessa inimigos
     public int maxPierceTargets = 3;
     public bool homing = false; // projétil busca inimigos
     public float homingStrength = 5f;
-    
+
     public override void Cast()
     {
         if (!CanCast()) return;
-        
+        if (projectilePrefab == null)
+        {
+            Debug.LogWarning($"[ProjectileSpell] '{spellName}' não tem projectilePrefab configurado.");
+            return;
+        }
+
         StartCooldown();
         PlayCastEffect();
-        
-        // Cria o projétil
+
+        // Cria o projétil (via pool, quando disponível, para evitar Instantiate/Destroy constante)
         Vector3 spawnPosition = playerCamera.transform.position + playerCamera.transform.forward * 0.5f;
-        GameObject projectile = Instantiate(projectilePrefab, spawnPosition, playerCamera.transform.rotation);
-        
+        GameObject projectile = VFXPoolManager.SpawnOrInstantiate(projectilePrefab, spawnPosition, playerCamera.transform.rotation);
+
         // Configura o componente do projétil
         SpellProjectile spellProj = projectile.GetComponent<SpellProjectile>();
         if (spellProj == null)
         {
             spellProj = projectile.AddComponent<SpellProjectile>();
         }
-        
+
         spellProj.Initialize(
             baseDamage,
             damageType,
@@ -59,9 +64,11 @@ public class ProjectileSpell : Spell
 }
 
 /// <summary>
-/// Componente que controla o comportamento do projétil mágico
+/// Componente que controla o comportamento do projétil mágico.
+/// Implementa IPoolable para poder ser reaproveitado pelo VFXPoolManager
+/// em vez de ser destruído/instanciado a cada disparo.
 /// </summary>
-public class SpellProjectile : MonoBehaviour
+public class SpellProjectile : MonoBehaviour, IPoolable
 {
     private float damage;
     private Spell.DamageType damageType;
@@ -76,12 +83,13 @@ public class SpellProjectile : MonoBehaviour
     private int currentPierceCount = 0;
     private bool isHoming;
     private float homingStrength;
-    
+
     private Rigidbody rb;
     private Transform currentTarget;
+    private Coroutine lifetimeRoutine;
     private const string ENEMY_TAG = "Enemy";
-    
-    public void Initialize(float dmg, Spell.DamageType type, float spd, float life, bool gravity, 
+
+    public void Initialize(float dmg, Spell.DamageType type, float spd, float life, bool gravity,
                           bool aoe, float aoeRad, GameObject hitEffect, AudioClip hitSound,
                           bool piercing, int maxPierce, bool homing, float homingStr)
     {
@@ -95,9 +103,11 @@ public class SpellProjectile : MonoBehaviour
         hitSoundClip = hitSound;
         isPiercing = piercing;
         maxPierceTargets = maxPierce;
+        currentPierceCount = 0;
         isHoming = homing;
         homingStrength = homingStr;
-        
+        currentTarget = null;
+
         // Configura Rigidbody
         rb = GetComponent<Rigidbody>();
         if (rb == null)
@@ -107,17 +117,24 @@ public class SpellProjectile : MonoBehaviour
         rb.useGravity = gravity;
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         rb.linearVelocity = transform.forward * speed;
-        
-        // Destrói após o tempo de vida
-        Destroy(gameObject, lifetime);
-        
+
+        // Autodestrói/despawna após o tempo de vida
+        if (lifetimeRoutine != null) StopCoroutine(lifetimeRoutine);
+        lifetimeRoutine = StartCoroutine(DespawnAfterLifetime());
+
         // Se for homing, encontra o alvo mais próximo
         if (isHoming)
         {
             FindNearestEnemy();
         }
     }
-    
+
+    private System.Collections.IEnumerator DespawnAfterLifetime()
+    {
+        yield return new WaitForSeconds(lifetime);
+        Despawn();
+    }
+
     private void FixedUpdate()
     {
         if (isHoming && currentTarget != null)
@@ -127,12 +144,12 @@ public class SpellProjectile : MonoBehaviour
             transform.forward = rb.linearVelocity.normalized;
         }
     }
-    
+
     private void FindNearestEnemy()
     {
         GameObject[] enemies = GameObject.FindGameObjectsWithTag(ENEMY_TAG);
         float closestDistance = Mathf.Infinity;
-        
+
         foreach (GameObject enemy in enemies)
         {
             float distance = Vector3.Distance(transform.position, enemy.transform.position);
@@ -143,15 +160,15 @@ public class SpellProjectile : MonoBehaviour
             }
         }
     }
-    
+
     private void OnTriggerEnter(Collider other)
     {
         // Ignora o próprio jogador
         if (other.CompareTag("Player"))
             return;
-        
-        bool shouldDestroy = true;
-        
+
+        bool shouldDespawn = true;
+
         // Aplica dano se atingir um inimigo
         if (other.CompareTag(ENEMY_TAG))
         {
@@ -163,32 +180,33 @@ public class SpellProjectile : MonoBehaviour
             {
                 ApplyDamage(other.gameObject);
             }
-            
+
             // Se for piercing, não destrói imediatamente
             if (isPiercing)
             {
                 currentPierceCount++;
-                shouldDestroy = currentPierceCount >= maxPierceTargets;
+                shouldDespawn = currentPierceCount >= maxPierceTargets;
             }
         }
-        
-        // Efeito de impacto
+
+        // Efeito de impacto (pooled quando possível)
         if (hitEffectPrefab != null)
         {
-            Instantiate(hitEffectPrefab, transform.position, Quaternion.identity);
+            VFXPoolManager.SpawnEffect(hitEffectPrefab, transform.position, Quaternion.identity, 2f);
         }
-        
+
         if (hitSoundClip != null)
         {
-            AudioManager.Instance?.PlaySFX(hitSoundClip, transform.position);
+            float pitch = 1f + Random.Range(-0.05f, 0.05f);
+            AudioManager.Instance?.PlaySFX(hitSoundClip, transform.position, 1f, pitch);
         }
-        
-        if (shouldDestroy)
+
+        if (shouldDespawn)
         {
-            Destroy(gameObject);
+            Despawn();
         }
     }
-    
+
     private void ApplyDamage(GameObject target)
     {
         EnemyHealth enemyHealth = target.GetComponent<EnemyHealth>();
@@ -197,17 +215,56 @@ public class SpellProjectile : MonoBehaviour
             enemyHealth.TakeDamage(damage, damageType);
         }
     }
-    
+
     private void ApplyAOEDamage(Vector3 center)
     {
         Collider[] hitColliders = Physics.OverlapSphere(center, aoeRadius);
-        
+
         foreach (Collider col in hitColliders)
         {
             if (col.CompareTag(ENEMY_TAG))
             {
                 ApplyDamage(col.gameObject);
             }
+        }
+    }
+
+    private void Despawn()
+    {
+        if (lifetimeRoutine != null)
+        {
+            StopCoroutine(lifetimeRoutine);
+            lifetimeRoutine = null;
+        }
+
+        if (VFXPoolManager.Instance != null)
+        {
+            VFXPoolManager.Instance.Despawn(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    public void OnSpawn()
+    {
+        currentPierceCount = 0;
+        currentTarget = null;
+    }
+
+    public void OnDespawn()
+    {
+        if (lifetimeRoutine != null)
+        {
+            StopCoroutine(lifetimeRoutine);
+            lifetimeRoutine = null;
+        }
+
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
         }
     }
 }

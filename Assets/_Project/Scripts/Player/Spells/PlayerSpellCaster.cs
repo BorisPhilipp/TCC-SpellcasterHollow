@@ -11,22 +11,22 @@ public class PlayerSpellCaster : MonoBehaviour
     public float maxMana = 100f;
     public float currentMana = 100f;
     public float manaRegenRate = 5f; // mana por segundo
-    
+
     [Header("Feitiços Disponíveis")]
     public List<Spell> availableSpells = new List<Spell>();
     private int currentSpellIndex = 0;
-    
+
     [Header("Referências")]
     public Camera playerCamera;
     public Transform spellCastPoint; // ponto de onde os feitiços são lançados
-    
+
     [Header("UI")]
     public SpellUI spellUI; // referência para a UI dos feitiços
-    
+
     [Header("Áudio")]
     public AudioClip notEnoughManaSound; // tocado quando falta mana para conjurar
     public AudioClip spellSwitchSound;   // tocado ao trocar de feitiço
-    
+
     private void Start()
     {
         // Inicializa todos os feitiços
@@ -37,10 +37,10 @@ public class PlayerSpellCaster : MonoBehaviour
                 spell.Initialize(this, playerCamera);
             }
         }
-        
+
         // Inicializa a mana
         currentMana = maxMana;
-        
+
         // Atualiza a UI inicial
         if (spellUI != null)
         {
@@ -52,7 +52,7 @@ public class PlayerSpellCaster : MonoBehaviour
             }
         }
     }
-    
+
     private void Update()
     {
         HandleSpellCasting();
@@ -60,7 +60,7 @@ public class PlayerSpellCaster : MonoBehaviour
         UpdateSpellCooldowns();
         RegenerateMana();
     }
-    
+
     /// <summary>
     /// Gerencia a conjuração de feitiços
     /// </summary>
@@ -72,14 +72,14 @@ public class PlayerSpellCaster : MonoBehaviour
             CastCurrentSpell();
         }
     }
-    
+
     /// <summary>
     /// Gerencia a troca entre feitiços
     /// </summary>
     private void HandleSpellSwitching()
     {
         if (availableSpells.Count <= 1) return;
-        
+
         // Troca com scroll do mouse
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         if (scroll > 0f)
@@ -90,7 +90,7 @@ public class PlayerSpellCaster : MonoBehaviour
         {
             SwitchToPreviousSpell();
         }
-        
+
         // Troca direta com teclas numéricas (1-9)
         for (int i = 0; i < Mathf.Min(9, availableSpells.Count); i++)
         {
@@ -100,17 +100,18 @@ public class PlayerSpellCaster : MonoBehaviour
             }
         }
     }
-    
+
     /// <summary>
     /// Conjura o feitiço atual
     /// </summary>
     public void CastCurrentSpell()
     {
         if (availableSpells.Count == 0) return;
-        
+
         Spell currentSpell = availableSpells[currentSpellIndex];
-        
-        if (currentSpell != null && currentSpell.CanCast())
+        if (currentSpell == null) return;
+
+        if (currentSpell.CanCast())
         {
             currentSpell.Cast();
         }
@@ -121,15 +122,16 @@ public class PlayerSpellCaster : MonoBehaviour
             {
                 Debug.Log("Mana insuficiente!");
                 AudioManager.Instance?.PlayUISound(notEnoughManaSound);
-                
+
                 if (spellUI != null)
                 {
                     spellUI.ShowNotEnoughMana();
                 }
             }
+            // Se não é falta de mana, a causa é cooldown — sem feedback sonoro/visual específico por enquanto
         }
     }
-    
+
     /// <summary>
     /// Troca para o próximo feitiço
     /// </summary>
@@ -138,7 +140,7 @@ public class PlayerSpellCaster : MonoBehaviour
         currentSpellIndex = (currentSpellIndex + 1) % availableSpells.Count;
         UpdateCurrentSpellUI();
     }
-    
+
     /// <summary>
     /// Troca para o feitiço anterior
     /// </summary>
@@ -151,7 +153,7 @@ public class PlayerSpellCaster : MonoBehaviour
         }
         UpdateCurrentSpellUI();
     }
-    
+
     /// <summary>
     /// Troca para um feitiço específico por índice
     /// </summary>
@@ -163,7 +165,7 @@ public class PlayerSpellCaster : MonoBehaviour
             UpdateCurrentSpellUI();
         }
     }
-    
+
     /// <summary>
     /// Atualiza todos os cooldowns dos feitiços
     /// </summary>
@@ -176,14 +178,14 @@ public class PlayerSpellCaster : MonoBehaviour
                 spell.UpdateCooldown();
             }
         }
-        
+
         // Atualiza UI do cooldown
         if (spellUI != null && availableSpells.Count > 0)
         {
             spellUI.UpdateCooldown(availableSpells[currentSpellIndex]);
         }
     }
-    
+
     /// <summary>
     /// Regenera mana ao longo do tempo
     /// </summary>
@@ -193,14 +195,14 @@ public class PlayerSpellCaster : MonoBehaviour
         {
             currentMana += manaRegenRate * Time.deltaTime;
             currentMana = Mathf.Min(currentMana, maxMana);
-            
+
             if (spellUI != null)
             {
                 spellUI.UpdateManaBar(currentMana, maxMana);
             }
         }
     }
-    
+
     /// <summary>
     /// Consome mana
     /// </summary>
@@ -208,13 +210,13 @@ public class PlayerSpellCaster : MonoBehaviour
     {
         currentMana -= amount;
         currentMana = Mathf.Max(currentMana, 0f);
-        
+
         if (spellUI != null)
         {
             spellUI.UpdateManaBar(currentMana, maxMana);
         }
     }
-    
+
     /// <summary>
     /// Adiciona um novo feitiço ao arsenal do jogador
     /// </summary>
@@ -224,27 +226,27 @@ public class PlayerSpellCaster : MonoBehaviour
         {
             availableSpells.Add(newSpell);
             newSpell.Initialize(this, playerCamera);
-            
+
             if (spellUI != null)
             {
                 spellUI.UpdateSpellList(availableSpells);
             }
         }
     }
-    
+
     /// <summary>
     /// Atualiza a UI do feitiço atual
     /// </summary>
     private void UpdateCurrentSpellUI()
     {
         AudioManager.Instance?.PlayUISound(spellSwitchSound);
-        
+
         if (spellUI != null && availableSpells.Count > 0)
         {
             spellUI.UpdateCurrentSpell(availableSpells[currentSpellIndex]);
         }
     }
-    
+
     /// <summary>
     /// Retorna o feitiço atual
     /// </summary>
@@ -256,7 +258,7 @@ public class PlayerSpellCaster : MonoBehaviour
         }
         return null;
     }
-    
+
     /// <summary>
     /// Propriedade pública para acesso à mana atual
     /// </summary>
