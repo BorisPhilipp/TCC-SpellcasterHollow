@@ -1,2 +1,16 @@
 fileFormatVersion: 2
 guid: 03c682b410923803fb28015dd5603560
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - audioMixer: {instanceID: 0}
+  - musicGroup: {instanceID: 0}
+  - sfxGroup: {instanceID: 0}
+  - uiGroup: {instanceID: 0}
+  - ambientGroup: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
