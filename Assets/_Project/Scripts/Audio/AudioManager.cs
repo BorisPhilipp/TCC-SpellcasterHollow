@@ -7,7 +7,7 @@ using UnityEngine.Audio;
      Responsável por: Música (com crossfade), Ambiente (loop com crossfade),
      SFX posicionais (feitiços, inimigos, impactos, mundo) via pooling de AudioSources,
      e sons de UI/HUD (cliques, troca de feitiço, erro de mana etc).
-    
+
     - Uso típico:
        AudioManager.Instance.PlaySFX(hitClip, hitPosition);
        AudioManager.Instance.PlayUISound(clickClip);
@@ -66,7 +66,11 @@ public class AudioManager : MonoBehaviour
 
     private void Awake()
     {
-        // Padrão Singleton: garante uma única instância persistente entre cenas
+        // Padrão Singleton: garante uma única instância.
+        // A persistência entre cenas (DontDestroyOnLoad) já é garantida
+        // pelo GameSystemsRoot no objeto pai — não repetimos aqui, e
+        // principalmente NÃO desparentamos este objeto do GameSystems,
+        // para manter a hierarquia organizada.
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -74,8 +78,6 @@ public class AudioManager : MonoBehaviour
         }
 
         Instance = this;
-        transform.SetParent(null);
-        DontDestroyOnLoad(gameObject);
 
         LoadVolumePrefs();
         SetupMusicSources();
@@ -159,7 +161,7 @@ public class AudioManager : MonoBehaviour
     // ---------------------------------------------------------------
 
     #region Música
-    
+
     /// Toca uma faixa de música com crossfade suave em relação à faixa atual.
     /// Ideal para trocas de área, entrada em combate, tema de boss etc.
     public void PlayMusic(AudioClip clip, bool loop = true, float fadeDuration = -1f)
@@ -196,11 +198,10 @@ public class AudioManager : MonoBehaviour
         activeMusicSource.Stop();
         activeMusicSource.volume = 0f;
 
-        // Alterna qual source é a "ativa" para a próxima troca
         (activeMusicSource, inactiveMusicSource) = (inactiveMusicSource, activeMusicSource);
         musicFadeRoutine = null;
     }
-    
+
     /// Para a música atual com um fade suave.
     public void StopMusic(float fadeDuration = 1f)
     {
@@ -215,7 +216,7 @@ public class AudioManager : MonoBehaviour
     // ---------------------------------------------------------------
 
     #region Ambiente
-    
+
     /// Toca um som de ambiente em loop, com crossfade em relação ao ambiente atual.
     /// Ideal para transições de bioma/sala no Spellcaster Hollow.
     public void PlayAmbient(AudioClip clip, float fadeDuration = -1f)
@@ -234,7 +235,6 @@ public class AudioManager : MonoBehaviour
         float half = duration * 0.5f;
         float startVolume = ambientSource.volume;
 
-        // Fade-out do ambiente atual (se houver)
         float t = 0f;
         while (t < half && ambientSource.isPlaying)
         {
@@ -247,7 +247,6 @@ public class AudioManager : MonoBehaviour
         ambientSource.loop = true;
         ambientSource.Play();
 
-        // Fade-in do novo ambiente
         float targetVolume = ambientVolume * masterVolume;
         t = 0f;
         while (t < half)
@@ -288,10 +287,8 @@ public class AudioManager : MonoBehaviour
     // ---------------------------------------------------------------
 
     #region SFX
-    
+
     /// Toca um efeito sonoro posicional em 3D no mundo.
-    /// Use para: cast/impacto de feitiços (AOESpell, ProjectileSpell, RaycastSpell, SummonSpell),
-    /// sons de inimigos, ambiente interativo etc.
     public AudioSource PlaySFX(AudioClip clip, Vector3 position, float volumeScale = 1f, float pitch = 1f)
     {
         if (clip == null) return null;
@@ -308,7 +305,7 @@ public class AudioManager : MonoBehaviour
         StartCoroutine(ReturnToPoolAfter(src, SafeClipDuration(clip, pitch)));
         return src;
     }
-    
+
     /// Toca um efeito sonoro 2D, sem posição no mundo (ex: aviso global, trovão distante).
     public AudioSource PlaySFX2D(AudioClip clip, float volumeScale = 1f, float pitch = 1f)
     {
@@ -358,9 +355,8 @@ public class AudioManager : MonoBehaviour
     // ---------------------------------------------------------------
 
     #region UI
-    
-    /// Toca um som de interface: clique, troca de feitiço (SwitchToSpell),
-    /// mana insuficiente (ShowNotEnoughMana), abrir/fechar menu etc.
+
+    /// Toca um som de interface: clique, troca de feitiço, mana insuficiente etc.
     public void PlayUISound(AudioClip clip, float volumeScale = 1f)
     {
         if (clip == null) return;
@@ -412,9 +408,7 @@ public class AudioManager : MonoBehaviour
         RefreshLoopingSourcesVolume();
         PlayerPrefs.SetFloat(PREF_AMBIENT, ambientVolume);
     }
-    
-    /// Ajusta o volume de uma AudioMixerGroup exposta (converte linear 0-1 para dB).
-    /// Sem efeito se nenhum AudioMixer foi atribuído no Inspector.
+
     private void ApplyMixerVolume(string exposedParam, float linearValue)
     {
         if (audioMixer == null) return;
@@ -432,8 +426,6 @@ public class AudioManager : MonoBehaviour
         RefreshLoopingSourcesVolume();
     }
 
-    // Sem Mixer, o volume de música/ambiente é aplicado direto na AudioSource
-    // (apenas quando não há um fade em andamento, para não sobrescrever a transição)
     private void RefreshLoopingSourcesVolume()
     {
         if (musicFadeRoutine == null && activeMusicSource != null)
