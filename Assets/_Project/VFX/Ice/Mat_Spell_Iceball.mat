@@ -50,8 +50,9 @@ Material:
     - _RefractionAmount: -0.22
     - _Smoothness: 0.6
     m_Colors:
-    - _Color: {r: 1.6444094, g: 3.031433, b: 2.9666188, a: 1}
-    - _FresnelColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 1.8298835, g: 2.6390157, b: 2.601814, a: 1}
+    - _FresnelColor: {r: 4.287094, g: 4.287094, b: 4.287094, a: 1}
+    - _IceTiling: {r: 3, g: 3, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &8025052393633196282
