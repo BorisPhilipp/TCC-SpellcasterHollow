@@ -5,9 +5,12 @@ using UnityEngine.SceneManagement;
 
 namespace Project.Core.Loading
 {
+    /// <summary>
     /// Responsável exclusivamente pela lógica de carregamento de cenas:
     /// controle de estado, SceneManager.LoadSceneAsync e progresso.
-    /// Não sabe nada sobre UI - apenas expõe eventos que a UI pode escutar.
+    /// Não sabe nada sobre UI - apenas expõe eventos que a UI pode escutar,
+    /// incluindo um mecanismo para segurar a ativação da cena (usado pelo fade).
+    /// </summary>
     public class LoadingManager : MonoBehaviour
     {
         public static LoadingManager Instance { get; private set; }
@@ -15,21 +18,19 @@ namespace Project.Core.Loading
         public LoadingState State { get; private set; } = LoadingState.Idle;
         public bool IsLoading => State == LoadingState.Loading;
 
-        /// Disparado quando um carregamento começa.
         public event Action OnLoadStarted;
-
-        /// Disparado a cada frame com o progresso normalizado (0 a 1).
         public event Action<float> OnLoadProgress;
-        
-        /// Disparado quando o carregamento chega a 100% e está pronto para
-        /// ativar a cena. Ponto de extensão para um futuro fade: algo pode
-        /// escutar este evento e atrasar a ativação real da cena.
-        public event Action OnLoadReadyToActivate;
 
-        /// Disparado depois que a nova cena foi ativada.
+        /// <summary>
+        /// Disparado quando o carregamento chegou a 100%. Quem escutar este
+        /// evento pode chamar RequestActivationHold() para atrasar a troca
+        /// de cena (ex: aguardar um fade terminar de cobrir a tela).
+        /// </summary>
+        public event Action OnLoadReadyToActivate;
         public event Action OnLoadCompleted;
 
         private AsyncOperation _currentOperation;
+        private int _activationHoldCount;
 
         private void Awake()
         {
@@ -41,10 +42,7 @@ namespace Project.Core.Loading
 
             Instance = this;
         }
-        
-        /// Solicita o carregamento assíncrono de uma cena pelo nome.
-        /// Ignorado silenciosamente (com aviso no Console) se já houver
-        /// um carregamento em andamento.
+
         public void LoadScene(string sceneName)
         {
             if (IsLoading)
@@ -57,21 +55,30 @@ namespace Project.Core.Loading
             StartCoroutine(LoadSceneRoutine(sceneName));
         }
 
+        /// <summary>
+        /// Pede para adiar a ativação da cena carregada. Deve ser
+        /// obrigatoriamente pareado com uma chamada a ReleaseActivationHold(),
+        /// senão o carregamento nunca conclui.
+        /// </summary>
+        public void RequestActivationHold()
+        {
+            _activationHoldCount++;
+        }
+
+        public void ReleaseActivationHold()
+        {
+            _activationHoldCount = Mathf.Max(0, _activationHoldCount - 1);
+        }
+
         private IEnumerator LoadSceneRoutine(string sceneName)
         {
             State = LoadingState.Loading;
+            _activationHoldCount = 0;
             OnLoadStarted?.Invoke();
 
             _currentOperation = SceneManager.LoadSceneAsync(sceneName);
-
-            // Trava a ativação da cena até estarmos prontos (isso é o que
-            // permite, no futuro, sincronizar com um fade antes de mostrar
-            // a nova cena).
             _currentOperation.allowSceneActivation = false;
 
-            // Unity reporta progresso de 0 a 0.9 durante o carregamento e
-            // trava em 0.9 até allowSceneActivation ser true. Por isso
-            // normalizamos dividindo por 0.9.
             while (_currentOperation.progress < 0.9f)
             {
                 float normalizedProgress = Mathf.Clamp01(_currentOperation.progress / 0.9f);
@@ -82,12 +89,17 @@ namespace Project.Core.Loading
             OnLoadProgress?.Invoke(1f);
             OnLoadReadyToActivate?.Invoke();
 
-            // Por enquanto ativamos imediatamente. Quando o fade existir,
-            // este ponto pode esperar um sinal externo (ex: fade concluído)
-            // antes de liberar a ativação.
+            // Dá um frame para quem escutou o evento acima chamar
+            // RequestActivationHold() antes de checarmos o contador.
+            yield return null;
+
+            while (_activationHoldCount > 0)
+            {
+                yield return null;
+            }
+
             _currentOperation.allowSceneActivation = true;
 
-            // Espera a ativação de fato acontecer.
             while (!_currentOperation.isDone)
             {
                 yield return null;

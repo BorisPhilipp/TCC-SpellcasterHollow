@@ -149,6 +149,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Project.Bootstrap.GameBootstrapper
   gameSystemsPrefab: {fileID: 787524606118959668, guid: 775e7476d6feb8bca9f73981a8a1f999, type: 3}
+  loadInitialSceneOnStart: 1
+  initialSceneName: MainMenu
 --- !u!4 &276528090
 Transform:
   m_ObjectHideFlags: 0

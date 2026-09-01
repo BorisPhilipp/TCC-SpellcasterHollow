@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using Project.Core.Loading;
 
 public class PauseMenu : MonoBehaviour
 {
@@ -10,13 +10,17 @@ public class PauseMenu : MonoBehaviour
     public GameObject certainScreen;
 
     [Header("Scripts do jogador")]
-    public MouseLook mouseLook;  // Main camera do player aqui
-    public PlayerController playerController;  // Componente do Player
-    public PlayerSpellCaster playerSpellCaster;  // Aqui tbm
+    public MouseLook mouseLook;
+    public PlayerController playerController;
+    public PlayerSpellCaster playerSpellCaster;
+
+    [Header("Cenas")]
+    [SerializeField] private string gameplaySceneName = "Debug_0Level";
+    [SerializeField] private string mainMenuSceneName = "MainMenu";
 
     private bool isPaused = false;
 
-    void Start()
+    private void Start()
     {
         mainMenuScreen.SetActive(false);
         pauseScreen.SetActive(false);
@@ -24,7 +28,7 @@ public class PauseMenu : MonoBehaviour
         certainScreen.SetActive(false);
     }
 
-    void Update()
+    private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
@@ -39,7 +43,7 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    private void Pause() // pausa movimento de tudo
+    private void Pause()
     {
         pauseScreen.SetActive(true);
         Time.timeScale = 0f;
@@ -51,7 +55,7 @@ public class PauseMenu : MonoBehaviour
         Cursor.visible = true;
     }
 
-    private void Resume() // retorna movimento de tudo
+    private void Resume()
     {
         pauseScreen.SetActive(false);
         Time.timeScale = 1f;
@@ -63,7 +67,7 @@ public class PauseMenu : MonoBehaviour
         Cursor.visible = false;
     }
 
-    private void SetPlayerScriptsEnabled(bool state) // Habilita ou desabilita os scripts do jogador
+    private void SetPlayerScriptsEnabled(bool state)
     {
         if (mouseLook != null)
         {
@@ -93,16 +97,30 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Prepara a cena atual antes de qualquer troca de cena: garante que o
+    /// tempo volte ao normal e o cursor fique num estado neutro. Chamado
+    /// antes de qualquer LoadingManager.LoadScene disparado por este menu.
+    /// </summary>
+    private void PrepareForSceneTransition()
+    {
+        Time.timeScale = 1f;
+        isPaused = false;
+    }
+
     public void MainMenuPlayButton()
     {
+        if (LoadingManager.Instance == null)
+        {
+            Debug.LogError("[PauseMenu] LoadingManager não encontrado.");
+            return;
+        }
+
         Debug.Log("Tela de Play Selecionada");
-        SceneManager.LoadScene("AmbTestes");
-        mainMenuScreen.SetActive(false);
-        pauseScreen.SetActive(false);
-        optionsScreen.SetActive(false);
-        certainScreen.SetActive(false);
+        PrepareForSceneTransition();
+        LoadingManager.Instance.LoadScene(gameplaySceneName);
     }
-    
+
     public void PauseToGame()
     {
         Resume();
@@ -129,26 +147,38 @@ public class PauseMenu : MonoBehaviour
 
     public void QuitToMenuButton()
     {
-        Debug.Log("Indo para tela de escolher");
+        Debug.Log("Indo para tela de confirmação de saída");
         mainMenuScreen.SetActive(false);
         pauseScreen.SetActive(false);
         optionsScreen.SetActive(false);
         certainScreen.SetActive(true);
     }
-    
+
     public void QuitToMainMenuButton()
     {
+        if (LoadingManager.Instance == null)
+        {
+            Debug.LogError("[PauseMenu] LoadingManager não encontrado.");
+            return;
+        }
+
         Debug.Log("Retornando para tela de Menu");
+        PrepareForSceneTransition();
+
         pauseScreen.SetActive(false);
         optionsScreen.SetActive(false);
         certainScreen.SetActive(false);
-        SceneManager.LoadScene("MainMenu");
-        mainMenuScreen.SetActive(true);
+
+        LoadingManager.Instance.LoadScene(mainMenuSceneName);
     }
 
     public void ExitGame()
     {
         Debug.Log("Saindo do jogo");
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
     }
 }
