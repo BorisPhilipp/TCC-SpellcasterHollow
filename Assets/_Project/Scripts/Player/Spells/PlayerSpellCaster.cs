@@ -27,7 +27,6 @@ public class PlayerSpellCaster : MonoBehaviour
 
     private void Start()
     {
-        // Inicializa todos os feitiços
         foreach (Spell spell in availableSpells)
         {
             if (spell != null)
@@ -36,17 +35,18 @@ public class PlayerSpellCaster : MonoBehaviour
             }
         }
 
-        // Inicializa a mana
         currentMana = maxMana;
 
-        // Atualiza a UI inicial
         if (spellUI != null)
         {
             spellUI.Initialize(this);
             spellUI.UpdateManaBar(currentMana, maxMana);
+            spellUI.UpdateSpellList(availableSpells);   // NOVO: popula a lista de slots
+
             if (availableSpells.Count > 0)
             {
                 spellUI.UpdateCurrentSpell(availableSpells[currentSpellIndex]);
+                spellUI.HighlightSlot(currentSpellIndex);   // NOVO: destaca o slot inicial
             }
         }
     }
@@ -220,6 +220,7 @@ public class PlayerSpellCaster : MonoBehaviour
         if (spellUI != null && availableSpells.Count > 0)
         {
             spellUI.UpdateCurrentSpell(availableSpells[currentSpellIndex]);
+            spellUI.HighlightSlot(currentSpellIndex); 
         }
     }
     
