@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 
-/// <summary>
 /// Guarda a configuração de "spritesheet" pixel art para um ParticleSystem
 /// e permite aplicar automaticamente (via botão no Inspector, veja
 /// PixelSpriteParticleSetupEditor) os ajustes corretos para o efeito não
@@ -15,7 +14,6 @@
 /// 3. Clique em "Aplicar Configuração Pixel Art" no Inspector.
 /// 4. Repita para fumaça, brasas, etc., e agrupe tudo num prefab com
 ///    SpellImpactVFX na raiz.
-/// </summary>
 [RequireComponent(typeof(ParticleSystem))]
 [RequireComponent(typeof(ParticleSystemRenderer))]
 public class PixelSpriteParticleSetup : MonoBehaviour

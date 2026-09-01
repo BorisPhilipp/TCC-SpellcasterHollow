@@ -1,9 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
-/// Sistema de saúde para inimigos com suporte a diferentes tipos de dano e resistências
-/// </summary>
+// Sistema de saúde para inimigos com suporte a diferentes tipos de dano e resistências
 public class EnemyHealth : MonoBehaviour
 {
     [Header("Saúde")]
@@ -37,9 +35,7 @@ public class EnemyHealth : MonoBehaviour
         currentHealth = maxHealth;
     }
     
-    /// <summary>
-    /// Aplica dano ao inimigo, considerando resistências
-    /// </summary>
+    // Aplica dano ao inimigo, considerando resistências
     public void TakeDamage(float damage, Spell.DamageType damageType)
     {
         if (isDead) return;
@@ -62,9 +58,7 @@ public class EnemyHealth : MonoBehaviour
         }
     }
     
-    /// <summary>
-    /// Calcula o dano final baseado no tipo e resistências
-    /// </summary>
+    // Calcula o dano final baseado no tipo e resistências
     private float CalculateDamage(float baseDamage, Spell.DamageType damageType)
     {
         float resistance = 0f;
@@ -99,9 +93,7 @@ public class EnemyHealth : MonoBehaviour
         return baseDamage * damageMultiplier;
     }
     
-    /// <summary>
-    /// Mostra efeito visual de dano
-    /// </summary>
+    // Mostra efeito visual de dano
     private void ShowDamageEffect(float damage, Spell.DamageType damageType)
     {
         // Efeito de partículas
@@ -123,9 +115,7 @@ public class EnemyHealth : MonoBehaviour
         }
     }
     
-    /// <summary>
-    /// Retorna cor baseada no tipo de dano
-    /// </summary>
+    // Retorna cor baseada no tipo de dano
     private Color GetDamageColor(Spell.DamageType damageType)
     {
         switch (damageType)
@@ -146,10 +136,7 @@ public class EnemyHealth : MonoBehaviour
                 return Color.white;
         }
     }
-    
-    /// <summary>
-    /// Mata o inimigo
-    /// </summary>
+    // Mata o inimigo
     private void Die()
     {
         if (isDead) return;
@@ -169,9 +156,7 @@ public class EnemyHealth : MonoBehaviour
         Destroy(gameObject, 0.1f);
     }
     
-    /// <summary>
-    /// Cura o inimigo (para mecânicas especiais)
-    /// </summary>
+    // Cura o inimigo (para mecânicas especiais)
     public void Heal(float amount)
     {
         if (isDead) return;
@@ -180,17 +165,13 @@ public class EnemyHealth : MonoBehaviour
         currentHealth = Mathf.Min(currentHealth, maxHealth);
     }
     
-    /// <summary>
-    /// Retorna a porcentagem de vida atual (0-1)
-    /// </summary>
+    // Retorna a porcentagem de vida atual (0-1)
     public float GetHealthPercentage()
     {
         return currentHealth / maxHealth;
     }
     
-    /// <summary>
-    /// Verifica se o inimigo está vivo
-    /// </summary>
+    // Verifica se o inimigo está vivo
     public bool IsAlive()
     {
         return !isDead;

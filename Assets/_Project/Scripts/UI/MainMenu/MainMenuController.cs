@@ -2,7 +2,7 @@ using UnityEngine;
 using Project.Core.Loading;
 using Project.UI.Global;
 
-namespace Project.UI.MainMenu
+namespace _Project.Scripts.UI.MainMenu
 {
     /// <summary>
     /// Controla apenas a navegação própria da cena MainMenu: iniciar o

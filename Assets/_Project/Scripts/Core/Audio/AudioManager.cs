@@ -68,9 +68,7 @@ public class AudioManager : MonoBehaviour
     {
         // Padrão Singleton: garante uma única instância.
         // A persistência entre cenas (DontDestroyOnLoad) já é garantida
-        // pelo GameSystemsRoot no objeto pai — não repetimos aqui, e
-        // principalmente NÃO desparentamos este objeto do GameSystems,
-        // para manter a hierarquia organizada.
+        // pelo GameSystemsRoot no objeto pai.
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -283,7 +281,7 @@ public class AudioManager : MonoBehaviour
     #endregion
 
     // ---------------------------------------------------------------
-    // SFX (feitiços, inimigos, impactos, mundo) — via pooling
+    // SFX (feitiços, inimigos, impactos, mundo)
     // ---------------------------------------------------------------
 
     #region SFX

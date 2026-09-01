@@ -1,9 +1,7 @@
 using UnityEngine;
 
-/// <summary>
-/// Feitiço de raycast instantâneo - atinge o alvo imediatamente
-/// Exemplo: Raio Laser, Raio Relâmpago, Raio de Luz
-/// </summary>
+// Feitiço de raycast instantâneo - atinge o alvo imediatamente
+// Exemplo: Raio Laser, Raio Relâmpago, Raio de Luz
 public class RaycastSpell : Spell
 {
     [Header("Configurações de Raycast")]
@@ -45,9 +43,7 @@ public class RaycastSpell : Spell
         }
     }
     
-    /// <summary>
-    /// Dispara um único raio
-    /// </summary>
+    // Dispara um único raio
     private void CastSingleRay()
     {
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
@@ -76,9 +72,7 @@ public class RaycastSpell : Spell
         }
     }
     
-    /// <summary>
-    /// Dispara um raio que penetra múltiplos inimigos
-    /// </summary>
+    // Dispara um raio que penetra múltiplos inimigos
     private void CastPenetratingRay()
     {
         Vector3 startPoint = playerCamera.transform.position;
@@ -127,9 +121,7 @@ public class RaycastSpell : Spell
         DrawBeam(startPoint, endPoint);
     }
     
-    /// <summary>
-    /// Raio que salta entre inimigos próximos (Chain Lightning)
-    /// </summary>
+    // Raio que salta entre inimigos próximos (Chain Lightning)
     private void CastChainLightning()
     {
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
@@ -171,9 +163,7 @@ public class RaycastSpell : Spell
         }
     }
     
-    /// <summary>
-    /// Encontra o inimigo mais próximo, excluindo o alvo anterior
-    /// </summary>
+    // Encontra o inimigo mais próximo, excluindo o alvo anterior
     private Transform FindNearestEnemy(Vector3 position, Transform exclude, float range)
     {
         Collider[] nearbyColliders = Physics.OverlapSphere(position, range, hitLayers);
@@ -196,9 +186,7 @@ public class RaycastSpell : Spell
         return nearest;
     }
     
-    /// <summary>
-    /// Desenha o efeito visual do raio
-    /// </summary>
+    // Desenha o efeito visual do raio
     private void DrawBeam(Vector3 start, Vector3 end)
     {
         if (beamPrefab != null)

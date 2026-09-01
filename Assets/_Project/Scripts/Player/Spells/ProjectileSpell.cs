@@ -1,9 +1,7 @@
 using UnityEngine;
 
-/// <summary>
-/// Feitiço que dispara um projétil com física
-/// Exemplo: Bola de Fogo, Raio de Gelo, etc.
-/// </summary>
+// Feitiço que dispara um projétil com física
+// Exemplo: Bola de Fogo, Raio de Gelo, etc.
 public class ProjectileSpell : Spell
 {
     [Header("Configurações do Projétil")]
@@ -63,11 +61,9 @@ public class ProjectileSpell : Spell
     }
 }
 
-/// <summary>
-/// Componente que controla o comportamento do projétil mágico.
-/// Implementa IPoolable para poder ser reaproveitado pelo VFXPoolManager
-/// em vez de ser destruído/instanciado a cada disparo.
-/// </summary>
+// Componente que controla o comportamento do projétil mágico.
+// Implementa IPoolable para poder ser reaproveitado pelo VFXPoolManager
+// em vez de ser destruído/instanciado a cada disparo.
 public class SpellProjectile : MonoBehaviour, IPoolable
 {
     private float damage;

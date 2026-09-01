@@ -5,12 +5,10 @@ using Project.Core.Loading;
 
 namespace Project.Bootstrap
 {
-    /// <summary>
-    /// Garante que o GameSystems exista antes de qualquer coisa acontecer.
-    /// Pode ser usado tanto na cena Bootstrap (ponto de entrada real do
-    /// jogo) quanto em qualquer outra cena que precise ser testável
-    /// diretamente pelo Editor (ex: MainMenu) sem passar pela Bootstrap.
-    /// </summary>
+    // Garante que o GameSystems exista antes de qualquer coisa acontecer.
+    // Pode ser usado tanto na cena Bootstrap (ponto de entrada real do
+    // jogo) quanto em qualquer outra cena que precise ser testável
+    // diretamente pelo Editor (ex: MainMenu) sem passar pela Bootstrap.
     public class GameBootstrapper : MonoBehaviour
     {
         [SerializeField] private GameSystemsRoot gameSystemsPrefab;

@@ -1,9 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-/// <summary>
-/// Feitiço que invoca criaturas ou objetos para auxiliar o jogador
-/// </summary>
+// Feitiço que invoca criaturas ou objetos para auxiliar o jogador
 public class SummonSpell : Spell
 {
     [Header("Configurações de Invocação")]
@@ -89,10 +87,8 @@ public class SummonSpell : Spell
             rotationSpeed
         );
     }
-
-    /// <summary>
-    /// Calcula onde invocar a criatura
-    /// </summary>
+    
+    // Calcula onde invocar a criatura
     private Vector3 CalculateSummonPosition()
     {
         Vector3 forward = playerCamera.transform.forward;
@@ -110,10 +106,7 @@ public class SummonSpell : Spell
 
         return position;
     }
-
-    /// <summary>
-    /// Destroi todas as invocações ativas
-    /// </summary>
+    // Destroi todas as invocações ativas
     public void DismissAllSummons()
     {
         foreach (GameObject summon in activeSummons)
@@ -127,9 +120,7 @@ public class SummonSpell : Spell
     }
 }
 
-/// <summary>
-/// Componente para controlar uma criatura invocada
-/// </summary>
+// Componente para controlar uma criatura invocada
 public class SummonedCreature : MonoBehaviour
 {
     private Transform owner;
@@ -151,12 +142,10 @@ public class SummonedCreature : MonoBehaviour
 
     private Transform currentTarget;
     private Vector3 orbitAngle;
-
-    /// <summary>
-    /// Inicializa a criatura invocada. Os parâmetros de combate/movimento vêm diretamente
-    /// do SummonSpell que a invocou, para que cada tipo de invocação possa ter seus próprios valores
-    /// (antes ficavam presos nos valores padrão do componente, ignorando o que era configurado no feitiço).
-    /// </summary>
+    
+    // Inicializa a criatura invocada. Os parâmetros de combate/movimento vêm diretamente
+    // do SummonSpell que a invocou, para que cada tipo de invocação possa ter seus próprios valores
+    // (antes ficavam presos nos valores padrão do componente, ignorando o que era configurado no feitiço).
     public void Initialize(Transform ownerTransform, SummonSpell.SummonBehavior behaviorType,
                           float duration, float dmg, Spell.DamageType type,
                           bool follow, float followDist,

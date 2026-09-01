@@ -70,7 +70,7 @@ public class DialogueController : MonoBehaviour
         }
     }
     
-    /// SE o jogador já concluiu o dialogo, aparecerá o dialogo de repetição.
+    // SE o jogador já concluiu o dialogo, aparecerá o dialogo de repetição.
     private void ShowRepeatDialogue(DialogueText dialogueText)
     {
         if (!gameObject.activeSelf)

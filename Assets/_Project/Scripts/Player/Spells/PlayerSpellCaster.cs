@@ -1,10 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-/// <summary>
-/// Gerencia o sistema de conjuração de feitiços do jogador.
-/// Controla mana, seleção de feitiços e execução de habilidades.
-/// </summary>
+// Gerencia o sistema de conjuração de feitiços do jogador.
+// Controla mana, seleção de feitiços e execução de habilidades.
 public class PlayerSpellCaster : MonoBehaviour
 {
     [Header("Sistema de Mana")]
@@ -60,10 +58,8 @@ public class PlayerSpellCaster : MonoBehaviour
         UpdateSpellCooldowns();
         RegenerateMana();
     }
-
-    /// <summary>
-    /// Gerencia a conjuração de feitiços
-    /// </summary>
+    
+    // Gerencia a conjuração de feitiços
     private void HandleSpellCasting()
     {
         // Conjurar feitiço atual (botão esquerdo do mouse ou Fire1)
@@ -72,10 +68,8 @@ public class PlayerSpellCaster : MonoBehaviour
             CastCurrentSpell();
         }
     }
-
-    /// <summary>
-    /// Gerencia a troca entre feitiços
-    /// </summary>
+    
+    // Gerencia a troca entre feitiços
     private void HandleSpellSwitching()
     {
         if (availableSpells.Count <= 1) return;
@@ -101,9 +95,7 @@ public class PlayerSpellCaster : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Conjura o feitiço atual
-    /// </summary>
+    // Conjura o feitiço atual
     public void CastCurrentSpell()
     {
         if (availableSpells.Count == 0) return;
@@ -131,19 +123,15 @@ public class PlayerSpellCaster : MonoBehaviour
             // Se não é falta de mana, a causa é cooldown — sem feedback sonoro/visual específico por enquanto
         }
     }
-
-    /// <summary>
-    /// Troca para o próximo feitiço
-    /// </summary>
+    
+    // Troca para o próximo feitiço
     public void SwitchToNextSpell()
     {
         currentSpellIndex = (currentSpellIndex + 1) % availableSpells.Count;
         UpdateCurrentSpellUI();
     }
-
-    /// <summary>
-    /// Troca para o feitiço anterior
-    /// </summary>
+    
+    // Troca para o feitiço anterior
     public void SwitchToPreviousSpell()
     {
         currentSpellIndex--;
@@ -153,10 +141,8 @@ public class PlayerSpellCaster : MonoBehaviour
         }
         UpdateCurrentSpellUI();
     }
-
-    /// <summary>
-    /// Troca para um feitiço específico por índice
-    /// </summary>
+    
+    // Troca para um feitiço específico por índice
     public void SwitchToSpell(int index)
     {
         if (index >= 0 && index < availableSpells.Count)
@@ -165,10 +151,8 @@ public class PlayerSpellCaster : MonoBehaviour
             UpdateCurrentSpellUI();
         }
     }
-
-    /// <summary>
-    /// Atualiza todos os cooldowns dos feitiços
-    /// </summary>
+    
+    // Atualiza todos os cooldowns dos feitiços
     private void UpdateSpellCooldowns()
     {
         foreach (Spell spell in availableSpells)
@@ -185,10 +169,8 @@ public class PlayerSpellCaster : MonoBehaviour
             spellUI.UpdateCooldown(availableSpells[currentSpellIndex]);
         }
     }
-
-    /// <summary>
-    /// Regenera mana ao longo do tempo
-    /// </summary>
+    
+    // Regenera mana ao longo do tempo
     private void RegenerateMana()
     {
         if (currentMana < maxMana)
@@ -202,10 +184,8 @@ public class PlayerSpellCaster : MonoBehaviour
             }
         }
     }
-
-    /// <summary>
-    /// Consome mana
-    /// </summary>
+    
+    // Consome mana
     public void ConsumeMana(float amount)
     {
         currentMana -= amount;
@@ -216,10 +196,8 @@ public class PlayerSpellCaster : MonoBehaviour
             spellUI.UpdateManaBar(currentMana, maxMana);
         }
     }
-
-    /// <summary>
-    /// Adiciona um novo feitiço ao arsenal do jogador
-    /// </summary>
+    
+    // Adiciona um novo feitiço ao arsenal do jogador
     public void AddSpell(Spell newSpell)
     {
         if (newSpell != null && !availableSpells.Contains(newSpell))
@@ -233,10 +211,8 @@ public class PlayerSpellCaster : MonoBehaviour
             }
         }
     }
-
-    /// <summary>
-    /// Atualiza a UI do feitiço atual
-    /// </summary>
+    
+    // Atualiza a UI do feitiço atual
     private void UpdateCurrentSpellUI()
     {
         AudioManager.Instance?.PlayUISound(spellSwitchSound);
@@ -246,10 +222,8 @@ public class PlayerSpellCaster : MonoBehaviour
             spellUI.UpdateCurrentSpell(availableSpells[currentSpellIndex]);
         }
     }
-
-    /// <summary>
-    /// Retorna o feitiço atual
-    /// </summary>
+    
+    // Retorna o feitiço atual
     public Spell GetCurrentSpell()
     {
         if (availableSpells.Count > 0)
@@ -258,9 +232,7 @@ public class PlayerSpellCaster : MonoBehaviour
         }
         return null;
     }
-
-    /// <summary>
-    /// Propriedade pública para acesso à mana atual
-    /// </summary>
+    
+    // Propriedade pública para acesso à mana atual
     public float CurrentMana => currentMana;
 }

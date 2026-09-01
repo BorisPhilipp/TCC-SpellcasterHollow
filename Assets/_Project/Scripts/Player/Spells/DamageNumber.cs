@@ -2,12 +2,10 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
-/// <summary>
-/// Componente para exibir números de dano flutuantes.
-/// Implementa IPoolable para poder ser reaproveitado pelo VFXPoolManager
-/// (números de dano aparecem com muita frequência em combate, então poolar
-/// evita picos de Instantiate/Destroy).
-/// </summary>
+// Componente para exibir números de dano flutuantes.
+// Implementa IPoolable para poder ser reaproveitado pelo VFXPoolManager
+// (números de dano aparecem com muita frequência em combate, então poolar
+// evita picos de Instantiate/Destroy).
 [RequireComponent(typeof(TextMeshPro))]
 public class DamageNumber : MonoBehaviour, IPoolable
 {
@@ -66,10 +64,8 @@ public class DamageNumber : MonoBehaviour, IPoolable
             Despawn();
         }
     }
-
-    /// <summary>
-    /// Define o valor de dano e cor
-    /// </summary>
+    
+    // Define o valor de dano e cor
     public void SetDamage(float damage, Color color)
     {
         if (textMesh == null)
@@ -82,10 +78,8 @@ public class DamageNumber : MonoBehaviour, IPoolable
         float scale = Mathf.Lerp(1f, 1.5f, damage / 100f);
         transform.localScale = Vector3.one * scale;
     }
-
-    /// <summary>
-    /// Define como dano crítico (maior e animação diferente)
-    /// </summary>
+    
+    // Define como dano crítico (maior e animação diferente)
     public void SetCritical(float damage, Color color)
     {
         SetDamage(damage, color);

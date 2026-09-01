@@ -2,16 +2,14 @@
 using UnityEngine;
 using UnityEditor;
 
-/// <summary>
-/// IMPORTANTE: este arquivo precisa ficar dentro de uma pasta chamada "Editor"
-/// em algum lugar do seu projeto Unity (ex: Assets/Scripts/Editor/), senão o
-/// build vai falhar. Ele já foi entregue dentro de uma pasta "Editor/".
-///
-/// Adiciona um botão ao Inspector do PixelSpriteParticleSetup que configura
-/// automaticamente o ParticleSystem para pixel art: corrige o import da
-/// textura (filtro Point, sem compressão), liga o módulo Texture Sheet
-/// Animation com a grade informada, e ajusta o Renderer para Billboard.
-/// </summary>
+// IMPORTANTE: este arquivo precisa ficar dentro de uma pasta chamada "Editor"
+// em algum lugar do seu projeto Unity (ex: Assets/Scripts/Editor/), senão o
+// build vai falhar. Ele já foi entregue dentro de uma pasta "Editor/".
+//
+// Adiciona um botão ao Inspector do PixelSpriteParticleSetup que configura
+// automaticamente o ParticleSystem para pixel art: corrige o import da
+// textura (filtro Point, sem compressão), liga o módulo Texture Sheet
+// Animation com a grade informada, e ajusta o Renderer para Billboard.
 [CustomEditor(typeof(PixelSpriteParticleSetup))]
 public class PixelSpriteParticleSetupEditor : Editor
 {

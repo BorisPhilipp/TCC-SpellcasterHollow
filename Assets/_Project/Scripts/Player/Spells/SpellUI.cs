@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
 
-/// Gerencia a interface do usuário para o sistema de feitiços
+// Gerencia a interface do usuário para o sistema de feitiços
 public class SpellUI : MonoBehaviour
 {
     [Header("Barra de Mana")]
@@ -53,7 +53,7 @@ public class SpellUI : MonoBehaviour
         }
     }
     
-    /// Atualiza a barra de mana
+    // Atualiza a barra de mana
     public void UpdateManaBar(float currentMana, float maxMana)
     {
         if (manaSlider != null)
@@ -75,7 +75,7 @@ public class SpellUI : MonoBehaviour
         }
     }
     
-    /// Atualiza a exibição do feitiço atual
+    // Atualiza a exibição do feitiço atual
     public void UpdateCurrentSpell(Spell spell)
     {
         if (spell == null) return;
@@ -103,7 +103,7 @@ public class SpellUI : MonoBehaviour
         }
     }
     
-    /// Atualiza o visual do cooldown
+    // Atualiza o visual do cooldown
     public void UpdateCooldown(Spell spell)
     {
         if (spell == null) return;
@@ -128,7 +128,7 @@ public class SpellUI : MonoBehaviour
         }
     }
     
-    /// Atualiza a lista de feitiços disponíveis
+    // Atualiza a lista de feitiços disponíveis
     public void UpdateSpellList(List<Spell> spells)
     {
         // Limpa slots existentes
@@ -156,7 +156,7 @@ public class SpellUI : MonoBehaviour
         }
     }
     
-    /// Mostra indicador de mana insuficiente
+    // Mostra indicador de mana insuficiente
     public void ShowNotEnoughMana()
     {
         if (notEnoughManaIndicator != null)
@@ -167,7 +167,7 @@ public class SpellUI : MonoBehaviour
     }
 }
 
-/// Componente para um slot individual de feitiço na UI
+// Componente para um slot individual de feitiço na UI
 public class SpellSlot : MonoBehaviour
 {
     public Image spellIcon;

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-/// Classe base abstrata para todos os feitiços do jogo.
-/// Define propriedades comuns e comportamento básico que todos os feitiços devem ter.
+// Classe base abstrata para todos os feitiços do jogo.
+// Define propriedades comuns e comportamento básico que todos os feitiços devem ter.
 public abstract class Spell : MonoBehaviour
 {
     [Header("Informações Básicas do Feitiço")]
@@ -44,31 +44,31 @@ public abstract class Spell : MonoBehaviour
         Holy        // Dano sagrado
     }
 
-    /// Inicializa o feitiço com referências necessárias
+    // Inicializa o feitiço com referências necessárias
     public virtual void Initialize(PlayerSpellCaster spellCaster, Camera cam)
     {
         caster = spellCaster;
         playerCamera = cam;
     }
 
-    /// Verifica se o feitiço pode ser conjurado
+    // Verifica se o feitiço pode ser conjurado
     public virtual bool CanCast()
     {
         if (caster == null || playerCamera == null) return false;
         return currentCooldown <= 0f && caster.CurrentMana >= manaCost;
     }
 
-    /// Método abstrato que deve ser implementado por cada feitiço específico
+    // Método abstrato que deve ser implementado por cada feitiço específico
     public abstract void Cast();
 
-    /// Inicia o cooldown do feitiço
+    // Inicia o cooldown do feitiço
     protected virtual void StartCooldown()
     {
         currentCooldown = cooldownTime;
         caster.ConsumeMana(manaCost);
     }
 
-    /// Atualiza o cooldown do feitiço
+    // Atualiza o cooldown do feitiço
     public virtual void UpdateCooldown()
     {
         if (currentCooldown > 0f)
@@ -78,14 +78,14 @@ public abstract class Spell : MonoBehaviour
         }
     }
 
-    /// Retorna o progresso do cooldown (0 = pronto, 1 = acabou de usar)
+    // Retorna o progresso do cooldown (0 = pronto, 1 = acabou de usar)
     public float GetCooldownProgress()
     {
         if (cooldownTime <= 0f) return 0f;
         return Mathf.Clamp01(currentCooldown / cooldownTime);
     }
 
-    /// Reproduz efeito visual no ponto de conjuração (via pool de VFX, quando disponível)
+    // Reproduz efeito visual no ponto de conjuração (via pool de VFX, quando disponível)
     protected void PlayCastEffect()
     {
         if (castEffect != null && playerCamera != null)
@@ -100,7 +100,7 @@ public abstract class Spell : MonoBehaviour
         }
     }
 
-    /// Reproduz efeito visual no ponto de impacto (via pool de VFX, quando disponível)
+    // Reproduz efeito visual no ponto de impacto (via pool de VFX, quando disponível)
     protected void PlayHitEffect(Vector3 position, Quaternion rotation)
     {
         if (hitEffect != null)

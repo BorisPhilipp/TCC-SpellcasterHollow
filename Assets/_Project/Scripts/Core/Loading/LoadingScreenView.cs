@@ -6,12 +6,10 @@ using TMPro;
 
 namespace Project.Core.Loading
 {
-    /// <summary>
-    /// Responsável pela interface da tela de loading: barra, percentual,
-    /// dicas e o fade de entrada/saída. Não conhece SceneManager - apenas
-    /// reage aos eventos do LoadingManager e, quando necessário, pede para
-    /// segurar a ativação da cena até o fade terminar.
-    /// </summary>
+    // Responsável pela interface da tela de loading: barra, percentual,
+    // dicas e o fade de entrada/saída. Não conhece SceneManager - apenas
+    // reage aos eventos do LoadingManager e, quando necessário, pede para
+    // segurar a ativação da cena até o fade terminar.
     public class LoadingScreenView : MonoBehaviour
     {
         [Header("Referências de UI")]

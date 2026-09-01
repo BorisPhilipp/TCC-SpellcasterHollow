@@ -1,10 +1,8 @@
 using UnityEngine;
 using System.Collections;
 
-/// <summary>
-/// Feitiço que cria uma área de efeito no local alvo
-/// Exemplo: Explosão de Fogo, Nevasca, Círculo Sagrado
-/// </summary>
+// Feitiço que cria uma área de efeito no local alvo
+// Exemplo: Explosão de Fogo, Nevasca, Círculo Sagrado
 public class AOESpell : Spell
 {
     [Header("Configurações de AOE")]
@@ -66,10 +64,8 @@ public class AOESpell : Spell
                 break;
         }
     }
-
-    /// <summary>
-    /// AOE de dano instantâneo
-    /// </summary>
+    
+    // AOE de dano instantâneo
     private void CastInstantAOE(Vector3 position)
     {
         // Efeito visual (pooled quando possível, evita Instantiate/Destroy repetido)
@@ -80,10 +76,8 @@ public class AOESpell : Spell
         // Aplica dano a todos na área
         ApplyDamageInRadius(position, baseDamage);
     }
-
-    /// <summary>
-    /// AOE com dano ao longo do tempo
-    /// </summary>
+    
+    // AOE com dano ao longo do tempo
     private void CastDoTAOE(Vector3 position)
     {
         GameObject aoeObject = new GameObject("DoT_AOE");
@@ -92,10 +86,8 @@ public class AOESpell : Spell
         DoTArea dotArea = aoeObject.AddComponent<DoTArea>();
         dotArea.Initialize(position, radius, baseDamage, damageType, duration, tickRate, aoePrefab, hitEffect);
     }
-
-    /// <summary>
-    /// AOE persistente
-    /// </summary>
+    
+    // AOE persistente
     private void CastPersistentAOE(Vector3 position)
     {
         GameObject aoeObject = new GameObject("Persistent_AOE");
@@ -104,10 +96,8 @@ public class AOESpell : Spell
         PersistentArea persistentArea = aoeObject.AddComponent<PersistentArea>();
         persistentArea.Initialize(position, radius, baseDamage, damageType, duration, aoePrefab);
     }
-
-    /// <summary>
-    /// Aplica dano a todos os inimigos em um raio
-    /// </summary>
+    
+    // Aplica dano a todos os inimigos em um raio
     private void ApplyDamageInRadius(Vector3 center, float damage)
     {
         Collider[] hitColliders = Physics.OverlapSphere(center, radius);
@@ -128,10 +118,8 @@ public class AOESpell : Spell
             }
         }
     }
-
-    /// <summary>
-    /// Visualiza o raio da área no editor
-    /// </summary>
+    
+    // Visualiza o raio da área no editor
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
@@ -139,9 +127,7 @@ public class AOESpell : Spell
     }
 }
 
-/// <summary>
-/// Componente para áreas de dano ao longo do tempo
-/// </summary>
+// Componente para áreas de dano ao longo do tempo
 public class DoTArea : MonoBehaviour
 {
     private Vector3 center;
@@ -202,9 +188,7 @@ public class DoTArea : MonoBehaviour
     }
 }
 
-/// <summary>
-/// Componente para áreas persistentes que causam dano ao entrar
-/// </summary>
+// Componente para áreas persistentes que causam dano ao entrar
 public class PersistentArea : MonoBehaviour
 {
     private float radius;
