@@ -5250,8 +5250,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   mainMenuScreen: {fileID: 5504551}
-  optionsScreen: {fileID: 1077861299}
-  certainScreen: {fileID: 2133097155}
   gameplaySceneName: Debug_0Level
 --- !u!1 &187774705
 GameObject:
@@ -5557,10 +5555,10 @@ RectTransform:
   - {fileID: 759101700}
   m_Father: {fileID: 1019658117}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 320.85577, y: -328.5334}
-  m_SizeDelta: {x: 641.71155, y: 115.41335}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &285520550
 MonoBehaviour:
@@ -12154,10 +12152,10 @@ RectTransform:
   - {fileID: 263429418}
   m_Father: {fileID: 1019658117}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 320.85577, y: -57.706676}
-  m_SizeDelta: {x: 641.71155, y: 115.41335}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &999722987
 MonoBehaviour:
@@ -17489,7 +17487,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1192552083
 Transform:
   m_ObjectHideFlags: 0
@@ -17997,10 +17995,10 @@ RectTransform:
   - {fileID: 596940928}
   m_Father: {fileID: 1019658117}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 320.85577, y: -193.12004}
-  m_SizeDelta: {x: 641.71155, y: 115.41335}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1428131946
 MonoBehaviour:

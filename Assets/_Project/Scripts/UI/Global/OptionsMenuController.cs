@@ -4,14 +4,6 @@ using UnityEngine.Events;
 
 namespace Project.UI.Global
 {
-    /// <summary>
-    /// Painel de opções global e único, vivendo dentro do GameSystems.
-    /// Qualquer cena (MainMenu, Pause, etc.) pode abrir/fechar este painel
-    /// através de OptionsMenuController.Instance.
-    /// Responsabilidade: mostrar/esconder o painel, navegar entre as abas
-    /// (Audio/Video/Gameplay) e refletir os valores de volume no AudioManager.
-    /// Não sabe quem o chamou.
-    /// </summary>
     public class OptionsMenuController : MonoBehaviour
     {
         public static OptionsMenuController Instance { get; private set; }
@@ -30,7 +22,7 @@ namespace Project.UI.Global
         [SerializeField] private Slider uiVolumeSlider;
         [SerializeField] private Slider ambientVolumeSlider;
 
-        private const int AUDIO_TAB_INDEX = 0;
+        private const int NO_TAB_SELECTED = -1;
 
         private void Awake()
         {
@@ -47,7 +39,7 @@ namespace Project.UI.Global
         private void Start()
         {
             InitializeAudioSliders();
-            ShowTab(AUDIO_TAB_INDEX);
+            ShowTab(NO_TAB_SELECTED);
         }
 
         private void InitializeAudioSliders()
@@ -75,7 +67,8 @@ namespace Project.UI.Global
 
         /// <summary>
         /// Alterna qual aba está visível. Índices: 0 = Audio, 1 = Video, 2 = Gameplay.
-        /// Chamado diretamente pelos botões de aba no Inspector (argumento estático por botão).
+        /// Passe -1 (ou use NO_TAB_SELECTED) para esconder todas as abas,
+        /// deixando visíveis apenas os botões de seleção.
         /// </summary>
         public void ShowTab(int index)
         {
@@ -90,16 +83,18 @@ namespace Project.UI.Global
             }
         }
 
-        /// <summary>Abre o painel de opções na aba de Áudio. Pode ser chamado de qualquer cena.</summary>
+        /// <summary>
+        /// Abre o painel de opções mostrando apenas os botões de aba
+        /// (Audio/Video/Gameplay), sem selecionar nenhuma automaticamente.
+        /// </summary>
         public void Open()
         {
             canvasGroup.alpha = 1f;
             canvasGroup.blocksRaycasts = true;
             canvasGroup.interactable = true;
-            ShowTab(AUDIO_TAB_INDEX);
+            ShowTab(NO_TAB_SELECTED);
         }
 
-        /// <summary>Fecha o painel de opções.</summary>
         public void Close()
         {
             canvasGroup.alpha = 0f;
