@@ -7664,7 +7664,6 @@ GameObject:
   - component: {fileID: 370130694}
   - component: {fileID: 370130693}
   - component: {fileID: 370130697}
-  - component: {fileID: 370130698}
   m_Layer: 5
   m_Name: Canvas - Menus
   m_TagString: Untagged
@@ -7773,59 +7772,6 @@ MonoBehaviour:
   playerController: {fileID: 940708742}
   playerSpellCaster: {fileID: 940708745}
   mainMenuSceneName: MainMenu
---- !u!114 &370130698
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370130691}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6885bcd0c9b97edaa1725da563d661c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpellUI
-  manaSlider: {fileID: 0}
-  manaText: {fileID: 0}
-  manaFillImage: {fileID: 0}
-  manaColorGradient:
-    serializedVersion: 2
-    key0: {r: 0.8490566, g: 0.06007475, b: 0.06007475, a: 1}
-    key1: {r: 0.8509804, g: 0.05882353, b: 0.05882353, a: 1}
-    key2: {r: 0.019981511, g: 0.22734126, b: 0.97788, a: 0}
-    key3: {r: 0.034961164, g: 0.2243191, b: 0.96129715, a: 0}
-    key4: {r: 0, g: 0.23137255, b: 1, a: 0}
-    key5: {r: 0, g: 0, b: 0, a: 0}
-    key6: {r: 0, g: 0, b: 0, a: 0}
-    key7: {r: 0, g: 0, b: 0, a: 0}
-    ctime0: 0
-    ctime1: 4048
-    ctime2: 14071
-    ctime3: 62837
-    ctime4: 65535
-    ctime5: 0
-    ctime6: 0
-    ctime7: 0
-    atime0: 0
-    atime1: 65535
-    atime2: 0
-    atime3: 0
-    atime4: 0
-    atime5: 0
-    atime6: 0
-    atime7: 0
-    m_Mode: 0
-    m_ColorSpace: -1
-    m_NumColorKeys: 5
-    m_NumAlphaKeys: 2
-  currentSpellIcon: {fileID: 0}
-  currentSpellName: {fileID: 0}
-  cooldownOverlay: {fileID: 0}
-  cooldownText: {fileID: 0}
-  spellListContainer: {fileID: 1631349907}
-  spellSlotPrefab: {fileID: 1631349906}
-  notEnoughManaIndicator: {fileID: 0}
-  indicatorDuration: 0.5
 --- !u!1 &411009703
 GameObject:
   m_ObjectHideFlags: 0
@@ -17449,9 +17395,10 @@ MonoBehaviour:
   manaRegenRate: 8
   availableSpells:
   - {fileID: 1631349908}
+  - {fileID: 1631349908}
   playerCamera: {fileID: 1798787934}
   spellCastPoint: {fileID: 1631349907}
-  spellUI: {fileID: 370130698}
+  spellUI: {fileID: 8271406617226728783}
   notEnoughManaSound: {fileID: 8300000, guid: 054b36336178984dea49bba7444b8a4f, type: 3}
   spellSwitchSound: {fileID: 8300000, guid: 5bf574adcd2ce624b9630d4e154bb655, type: 3}
 --- !u!54 &940708746
@@ -17516,7 +17463,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
   currentHealth: 100
-  healthBarView: {fileID: 0}
+  healthBarView: {fileID: 2462585263826420804}
   hurtSound: {fileID: 0}
   deathSound: {fileID: 0}
 --- !u!114 &940708749
@@ -34586,7 +34533,7 @@ MonoBehaviour:
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -35321,6 +35268,7 @@ GameObject:
   - component: {fileID: 631045523032677961}
   - component: {fileID: 1269586664296624569}
   - component: {fileID: 8271406617226728782}
+  - component: {fileID: 8271406617226728783}
   m_Layer: 0
   m_Name: Canvas - HUD
   m_TagString: Untagged
@@ -36190,7 +36138,7 @@ MonoBehaviour:
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -36343,6 +36291,59 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &8271406617226728783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3339775080577054318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6885bcd0c9b97edaa1725da563d661c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpellUI
+  manaSlider: {fileID: 822578288491278291}
+  manaText: {fileID: 0}
+  manaFillImage: {fileID: 4704331523915735011}
+  manaColorGradient:
+    serializedVersion: 2
+    key0: {r: 0.8490566, g: 0.06007475, b: 0.06007475, a: 1}
+    key1: {r: 0.8509804, g: 0.05882353, b: 0.05882353, a: 1}
+    key2: {r: 0.019981511, g: 0.22734126, b: 0.97788, a: 0}
+    key3: {r: 0.034961164, g: 0.2243191, b: 0.96129715, a: 0}
+    key4: {r: 0, g: 0.23137255, b: 1, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 4048
+    ctime2: 14071
+    ctime3: 62837
+    ctime4: 65535
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 5
+    m_NumAlphaKeys: 2
+  currentSpellIcon: {fileID: 0}
+  currentSpellName: {fileID: 0}
+  cooldownOverlay: {fileID: 0}
+  cooldownText: {fileID: 0}
+  spellListContainer: {fileID: 1631349907}
+  spellSlotPrefab: {fileID: 1631349906}
+  notEnoughManaIndicator: {fileID: 0}
+  indicatorDuration: 0.5
 --- !u!222 &8664944207389784391
 CanvasRenderer:
   m_ObjectHideFlags: 0
