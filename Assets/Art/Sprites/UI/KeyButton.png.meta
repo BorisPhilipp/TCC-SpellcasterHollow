@@ -1249,7 +1249,7 @@ TextureImporter:
         width: 416
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1258,6 +1258,50 @@ TextureImporter:
       bones: []
       spriteID: f2d57b939e66593d3b8983927e7f7edb
       internalID: -197262822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IdleKeyButton_Blank
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85fe06667c8e429d0ba30b9c19c5fe72
+      internalID: -395042634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DownKeyButton_Blank
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1d64964ed7d808b59f1520f49ed37da
+      internalID: 641228972
       vertices: []
       indices: 
       edges: []
@@ -1281,6 +1325,7 @@ TextureImporter:
       AllKeys: -197262822
       DownKeyButton_A: -593425422
       DownKeyButton_B: -553381002
+      DownKeyButton_Blank: 641228972
       DownKeyButton_C: 1920931471
       DownKeyButton_D: 447121867
       DownKeyButton_DownKeyButton: 751000491
@@ -1309,6 +1354,7 @@ TextureImporter:
       IDLE: 209835897
       IdleKeyButton_A: -2031852302
       IdleKeyButton_B: -1391997122
+      IdleKeyButton_Blank: -395042634
       IdleKeyButton_C: 498711401
       IdleKeyButton_D: 2007223694
       IdleKeyButton_E: -248293526

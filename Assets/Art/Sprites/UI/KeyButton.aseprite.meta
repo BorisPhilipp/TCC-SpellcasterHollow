@@ -1303,7 +1303,7 @@ ScriptedImporter:
       cellRect:
         x: 0
         y: 0
-        width: 416
+        width: 432
         height: 31
       spriteId: 16ce4d1f4baa61129988ca1a4231421f
     linkedCells: []
@@ -1339,5 +1339,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 416, y: 32}
+  canvasSize: {x: 432, y: 32}
   previousTextureSize: {x: 512, y: 64}
