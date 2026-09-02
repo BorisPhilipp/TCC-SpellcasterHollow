@@ -15,9 +15,9 @@ public class ProjectileSpell : Spell
     public float aoeRadius = 0f;
 
     [Header("Efeitos Adicionais")]
-    public bool piercing = false; // projétil atravessa inimigos
+    public bool piercing = false;
     public int maxPierceTargets = 3;
-    public bool homing = false; // projétil busca inimigos
+    public bool homing = false;
     public float homingStrength = 5f;
 
     public override void Cast()
@@ -32,11 +32,9 @@ public class ProjectileSpell : Spell
         StartCooldown();
         PlayCastEffect();
 
-        // Cria o projétil (via pool, quando disponível, para evitar Instantiate/Destroy constante)
         Vector3 spawnPosition = playerCamera.transform.position + playerCamera.transform.forward * 0.5f;
         GameObject projectile = VFXPoolManager.SpawnOrInstantiate(projectilePrefab, spawnPosition, playerCamera.transform.rotation);
 
-        // Configura o componente do projétil
         SpellProjectile spellProj = projectile.GetComponent<SpellProjectile>();
         if (spellProj == null)
         {
@@ -58,12 +56,21 @@ public class ProjectileSpell : Spell
             homing,
             homingStrength
         );
+
+        // Hook de extensão: subclasses (ex: IceSpell) podem anexar
+        // comportamento adicional ao projétil recém-configurado, sem
+        // precisar duplicar toda a lógica de spawn acima.
+        OnProjectileConfigured(spellProj);
     }
+
+    /// <summary>
+    /// Chamado após o projétil ser instanciado e inicializado. Vazio por
+    /// padrão - não afeta feitiços que não sobrescrevem este método.
+    /// </summary>
+    protected virtual void OnProjectileConfigured(SpellProjectile projectile) { }
 }
 
 // Componente que controla o comportamento do projétil mágico.
-// Implementa IPoolable para poder ser reaproveitado pelo VFXPoolManager
-// em vez de ser destruído/instanciado a cada disparo.
 public class SpellProjectile : MonoBehaviour, IPoolable
 {
     private float damage;
@@ -79,6 +86,11 @@ public class SpellProjectile : MonoBehaviour, IPoolable
     private int currentPierceCount = 0;
     private bool isHoming;
     private float homingStrength;
+
+    // NOVO: callback opcional, disparado quando o projétil acerta um
+    // inimigo diretamente (não em AOE splash). Usado por feitiços como
+    // IceSpell para aplicar efeitos de status sem modificar esta classe.
+    private System.Action<GameObject> onHitEnemy;
 
     private Rigidbody rb;
     private Transform currentTarget;
@@ -104,7 +116,6 @@ public class SpellProjectile : MonoBehaviour, IPoolable
         homingStrength = homingStr;
         currentTarget = null;
 
-        // Configura Rigidbody
         rb = GetComponent<Rigidbody>();
         if (rb == null)
         {
@@ -114,15 +125,23 @@ public class SpellProjectile : MonoBehaviour, IPoolable
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         rb.linearVelocity = transform.forward * speed;
 
-        // Autodestrói/despawna após o tempo de vida
         if (lifetimeRoutine != null) StopCoroutine(lifetimeRoutine);
         lifetimeRoutine = StartCoroutine(DespawnAfterLifetime());
 
-        // Se for homing, encontra o alvo mais próximo
         if (isHoming)
         {
             FindNearestEnemy();
         }
+    }
+
+    /// <summary>
+    /// Define um callback chamado quando este projétil acerta um inimigo
+    /// diretamente. Usado por feitiços que precisam aplicar efeitos além
+    /// de dano (ex: lentidão), sem exigir uma subclasse de SpellProjectile.
+    /// </summary>
+    public void SetOnHitEnemyCallback(System.Action<GameObject> callback)
+    {
+        onHitEnemy = callback;
     }
 
     private System.Collections.IEnumerator DespawnAfterLifetime()
@@ -159,13 +178,11 @@ public class SpellProjectile : MonoBehaviour, IPoolable
 
     private void OnTriggerEnter(Collider other)
     {
-        // Ignora o próprio jogador
         if (other.CompareTag("Player"))
             return;
 
         bool shouldDespawn = true;
 
-        // Aplica dano se atingir um inimigo
         if (other.CompareTag(ENEMY_TAG))
         {
             if (hasAOE)
@@ -177,7 +194,9 @@ public class SpellProjectile : MonoBehaviour, IPoolable
                 ApplyDamage(other.gameObject);
             }
 
-            // Se for piercing, não destrói imediatamente
+            // NOVO: dispara o callback de efeito de status, se houver.
+            onHitEnemy?.Invoke(other.gameObject);
+
             if (isPiercing)
             {
                 currentPierceCount++;
@@ -185,7 +204,6 @@ public class SpellProjectile : MonoBehaviour, IPoolable
             }
         }
 
-        // Efeito de impacto (pooled quando possível)
         if (hitEffectPrefab != null)
         {
             VFXPoolManager.SpawnEffect(hitEffectPrefab, transform.position, Quaternion.identity, 2f);
@@ -262,5 +280,10 @@ public class SpellProjectile : MonoBehaviour, IPoolable
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
+
+        // NOVO: limpa o callback ao voltar para o pool, evitando que um
+        // efeito de status "vaze" para o próximo disparo que reaproveitar
+        // este mesmo objeto.
+        onHitEnemy = null;
     }
 }

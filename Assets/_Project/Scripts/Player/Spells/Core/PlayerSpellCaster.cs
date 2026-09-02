@@ -8,7 +8,7 @@ public class PlayerSpellCaster : MonoBehaviour
     [Header("Sistema de Mana")]
     public float maxMana = 100f;
     public float currentMana = 100f;
-    public float manaRegenRate = 5f; // mana por segundo
+    public float manaRegenRate = 5f;
 
     [Header("Feitiços Disponíveis")]
     public List<Spell> availableSpells = new List<Spell>();
@@ -16,14 +16,21 @@ public class PlayerSpellCaster : MonoBehaviour
 
     [Header("Referências")]
     public Camera playerCamera;
-    public Transform spellCastPoint; // ponto de onde os feitiços são lançados
+    public Transform spellCastPoint;
 
     [Header("UI")]
-    public SpellUI spellUI; // referência para a UI dos feitiços
+    public SpellUI spellUI;
 
     [Header("Áudio")]
-    public AudioClip notEnoughManaSound; // tocado quando falta mana para conjurar
-    public AudioClip spellSwitchSound;   // tocado ao trocar de feitiço
+    public AudioClip notEnoughManaSound;
+    public AudioClip spellSwitchSound;
+
+    [Header("Canalização (segurar o botão)")]
+    [Tooltip("Tempo mínimo segurando o botão para diferenciar clique rápido de canalização.")]
+    public float channelTapThreshold = 0.25f;
+
+    private bool isChanneling = false;
+    private float fireButtonHeldTime = 0f;
 
     private void Start()
     {
@@ -41,12 +48,12 @@ public class PlayerSpellCaster : MonoBehaviour
         {
             spellUI.Initialize(this);
             spellUI.UpdateManaBar(currentMana, maxMana);
-            spellUI.UpdateSpellList(availableSpells);   // NOVO: popula a lista de slots
+            spellUI.UpdateSpellList(availableSpells);
 
             if (availableSpells.Count > 0)
             {
                 spellUI.UpdateCurrentSpell(availableSpells[currentSpellIndex]);
-                spellUI.HighlightSlot(currentSpellIndex);   // NOVO: destaca o slot inicial
+                spellUI.HighlightSlot(currentSpellIndex);
             }
         }
     }
@@ -58,23 +65,71 @@ public class PlayerSpellCaster : MonoBehaviour
         UpdateSpellCooldowns();
         RegenerateMana();
     }
-    
-    // Gerencia a conjuração de feitiços
+
+    // Gerencia a conjuração de feitiços, diferenciando clique rápido de
+    // canalização (segurar o botão) de forma genérica - funciona para
+    // qualquer feitiço que implemente IChanneledSpell, sem lógica
+    // específica de nenhum feitiço em particular aqui.
     private void HandleSpellCasting()
     {
-        // Conjurar feitiço atual (botão esquerdo do mouse ou Fire1)
+        Spell currentSpell = GetCurrentSpell();
+        IChanneledSpell channeled = currentSpell as IChanneledSpell;
+
+        if (channeled == null)
+        {
+            // Comportamento original: clique único = conjuração imediata.
+            if (Input.GetButtonDown("Fire1"))
+            {
+                CastCurrentSpell();
+            }
+            return;
+        }
+
         if (Input.GetButtonDown("Fire1"))
         {
-            CastCurrentSpell();
+            fireButtonHeldTime = 0f;
+        }
+
+        if (Input.GetButton("Fire1"))
+        {
+            fireButtonHeldTime += Time.deltaTime;
+
+            if (!isChanneling && fireButtonHeldTime >= channelTapThreshold)
+            {
+                if (channeled.CanBeginChannel())
+                {
+                    isChanneling = true;
+                    channeled.BeginChannel();
+                }
+            }
+            else if (isChanneling)
+            {
+                channeled.ChannelTick(Time.deltaTime);
+            }
+        }
+
+        if (Input.GetButtonUp("Fire1"))
+        {
+            if (isChanneling)
+            {
+                isChanneling = false;
+                channeled.EndChannel();
+            }
+            else if (fireButtonHeldTime < channelTapThreshold)
+            {
+                // Botão solto antes do limiar de canalização = clique rápido.
+                CastCurrentSpell();
+            }
+
+            fireButtonHeldTime = 0f;
         }
     }
-    
-    // Gerencia a troca entre feitiços
+
     private void HandleSpellSwitching()
     {
+        if (isChanneling) return; // não permite trocar de feitiço durante canalização
         if (availableSpells.Count <= 1) return;
 
-        // Troca com scroll do mouse
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         if (scroll > 0f)
         {
@@ -85,7 +140,6 @@ public class PlayerSpellCaster : MonoBehaviour
             SwitchToPreviousSpell();
         }
 
-        // Troca direta com teclas numéricas (1-9)
         for (int i = 0; i < Mathf.Min(9, availableSpells.Count); i++)
         {
             if (Input.GetKeyDown(KeyCode.Alpha1 + i))
@@ -95,7 +149,6 @@ public class PlayerSpellCaster : MonoBehaviour
         }
     }
 
-    // Conjura o feitiço atual
     public void CastCurrentSpell()
     {
         if (availableSpells.Count == 0) return;
@@ -109,7 +162,6 @@ public class PlayerSpellCaster : MonoBehaviour
         }
         else
         {
-            // Feedback de que não pode conjurar (pouca mana ou em cooldown)
             if (currentMana < currentSpell.manaCost)
             {
                 Debug.Log("Mana insuficiente!");
@@ -120,18 +172,15 @@ public class PlayerSpellCaster : MonoBehaviour
                     spellUI.ShowNotEnoughMana();
                 }
             }
-            // Se não é falta de mana, a causa é cooldown — sem feedback sonoro/visual específico por enquanto
         }
     }
-    
-    // Troca para o próximo feitiço
+
     public void SwitchToNextSpell()
     {
         currentSpellIndex = (currentSpellIndex + 1) % availableSpells.Count;
         UpdateCurrentSpellUI();
     }
-    
-    // Troca para o feitiço anterior
+
     public void SwitchToPreviousSpell()
     {
         currentSpellIndex--;
@@ -141,8 +190,7 @@ public class PlayerSpellCaster : MonoBehaviour
         }
         UpdateCurrentSpellUI();
     }
-    
-    // Troca para um feitiço específico por índice
+
     public void SwitchToSpell(int index)
     {
         if (index >= 0 && index < availableSpells.Count)
@@ -151,8 +199,7 @@ public class PlayerSpellCaster : MonoBehaviour
             UpdateCurrentSpellUI();
         }
     }
-    
-    // Atualiza todos os cooldowns dos feitiços
+
     private void UpdateSpellCooldowns()
     {
         foreach (Spell spell in availableSpells)
@@ -163,14 +210,12 @@ public class PlayerSpellCaster : MonoBehaviour
             }
         }
 
-        // Atualiza UI do cooldown
         if (spellUI != null && availableSpells.Count > 0)
         {
             spellUI.UpdateCooldown(availableSpells[currentSpellIndex]);
         }
     }
-    
-    // Regenera mana ao longo do tempo
+
     private void RegenerateMana()
     {
         if (currentMana < maxMana)
@@ -184,8 +229,7 @@ public class PlayerSpellCaster : MonoBehaviour
             }
         }
     }
-    
-    // Consome mana
+
     public void ConsumeMana(float amount)
     {
         currentMana -= amount;
@@ -196,8 +240,7 @@ public class PlayerSpellCaster : MonoBehaviour
             spellUI.UpdateManaBar(currentMana, maxMana);
         }
     }
-    
-    // Adiciona um novo feitiço ao arsenal do jogador
+
     public void AddSpell(Spell newSpell)
     {
         if (newSpell != null && !availableSpells.Contains(newSpell))
@@ -211,8 +254,7 @@ public class PlayerSpellCaster : MonoBehaviour
             }
         }
     }
-    
-    // Atualiza a UI do feitiço atual
+
     private void UpdateCurrentSpellUI()
     {
         AudioManager.Instance?.PlayUISound(spellSwitchSound);
@@ -220,11 +262,10 @@ public class PlayerSpellCaster : MonoBehaviour
         if (spellUI != null && availableSpells.Count > 0)
         {
             spellUI.UpdateCurrentSpell(availableSpells[currentSpellIndex]);
-            spellUI.HighlightSlot(currentSpellIndex); 
+            spellUI.HighlightSlot(currentSpellIndex);
         }
     }
-    
-    // Retorna o feitiço atual
+
     public Spell GetCurrentSpell()
     {
         if (availableSpells.Count > 0)
@@ -233,7 +274,6 @@ public class PlayerSpellCaster : MonoBehaviour
         }
         return null;
     }
-    
-    // Propriedade pública para acesso à mana atual
+
     public float CurrentMana => currentMana;
 }
