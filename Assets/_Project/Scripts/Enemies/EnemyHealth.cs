@@ -74,14 +74,8 @@ public class EnemyHealth : MonoBehaviour
             case Spell.DamageType.Lightning:
                 resistance = lightningResistance;
                 break;
-            case Spell.DamageType.Arcane:
-                resistance = arcaneResistance;
-                break;
             case Spell.DamageType.Dark:
                 resistance = darkResistance;
-                break;
-            case Spell.DamageType.Holy:
-                resistance = holyResistance;
                 break;
         }
         
@@ -121,17 +115,15 @@ public class EnemyHealth : MonoBehaviour
         switch (damageType)
         {
             case Spell.DamageType.Fire:
-                return new Color(1f, 0.3f, 0f); // Laranja
+                return new Color(1f, 0.3f, 0f);
             case Spell.DamageType.Ice:
-                return new Color(0.3f, 0.7f, 1f); // Azul claro
+                return new Color(0.3f, 0.7f, 1f);
             case Spell.DamageType.Lightning:
-                return new Color(1f, 1f, 0.3f); // Amarelo
-            case Spell.DamageType.Arcane:
-                return new Color(0.8f, 0.3f, 1f); // Roxo
+                return new Color(1f, 1f, 0.3f);
+            case Spell.DamageType.Wind:
+                return new Color(0.7f, 1f, 0.7f); // Verde claro
             case Spell.DamageType.Dark:
-                return new Color(0.3f, 0f, 0.5f); // Roxo escuro
-            case Spell.DamageType.Holy:
-                return new Color(1f, 1f, 0.8f); // Dourado
+                return new Color(0.3f, 0f, 0.5f);
             default:
                 return Color.white;
         }

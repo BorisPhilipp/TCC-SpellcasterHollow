@@ -39,9 +39,8 @@ public abstract class Spell : MonoBehaviour
         Fire,       // Dano de fogo
         Ice,        // Dano de gelo
         Lightning,  // Dano elétrico
-        Arcane,     // Dano arcano
+        Wind,       // Força de vento
         Dark,       // Dano sombrio
-        Holy        // Dano sagrado
     }
 
     // Inicializa o feitiço com referências necessárias
