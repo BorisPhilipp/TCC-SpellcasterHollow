@@ -8386,6 +8386,37 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.16
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &477385475
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 477385476}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &477385476
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 477385475}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15, y: 0, z: 7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &498166323
 GameObject:
   m_ObjectHideFlags: 0
@@ -16179,6 +16210,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 811829293}
+  - component: {fileID: 811829294}
   m_Layer: 0
   m_Name: Degrau
   m_TagString: Untagged
@@ -16205,6 +16237,38 @@ Transform:
   - {fileID: 1174966419}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &811829294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 811829292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 25082c7c793c9627080248ff50f16e53, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1 &849380463
 GameObject:
   m_ObjectHideFlags: 0
@@ -17301,6 +17365,7 @@ GameObject:
   - component: {fileID: 940708747}
   - component: {fileID: 940708746}
   - component: {fileID: 940708748}
+  - component: {fileID: 940708749}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -17454,6 +17519,20 @@ MonoBehaviour:
   healthBarView: {fileID: 0}
   hurtSound: {fileID: 0}
   deathSound: {fileID: 0}
+--- !u!114 &940708749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940708741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3608bac2558adcd0cad4f6d340ade8f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMovementTester
+  targetEnemy: {fileID: 2081820683}
+  destination: {fileID: 477385476}
 --- !u!1 &956570441
 GameObject:
   m_ObjectHideFlags: 0
@@ -24085,7 +24164,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Villager
   _interactSprite: {fileID: 882071955}
   dialogueText: {fileID: 11400000, guid: 346195fe9b780d9819385759643cad3c, type: 2}
-  dialogueController: {fileID: 0}
+  dialogueController: {fileID: 4653593129416706329}
 --- !u!1 &1228736049
 GameObject:
   m_ObjectHideFlags: 0
@@ -32853,6 +32932,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1917192516}
+  - component: {fileID: 1917192517}
   m_Layer: 0
   m_Name: Plataformas
   m_TagString: Untagged
@@ -32883,6 +32963,38 @@ Transform:
   - {fileID: 411009707}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1917192517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917192515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 878eed484c902996aa362a29bbb82457, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1 &1933891960
 GameObject:
   m_ObjectHideFlags: 0
@@ -33874,6 +33986,8 @@ GameObject:
   - component: {fileID: 2081820679}
   - component: {fileID: 2081820678}
   - component: {fileID: 2081820682}
+  - component: {fileID: 2081820684}
+  - component: {fileID: 2081820683}
   m_Layer: 0
   m_Name: NPC_Test_Red
   m_TagString: Untagged
@@ -33990,6 +34104,41 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _interactSprite: {fileID: 1874974434}
+--- !u!114 &2081820683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081820677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f08475abcfcfd668c8000f16b9d2dead, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
+  baseSpeed: 3.5
+--- !u!195 &2081820684
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081820677}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 1
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!1 &2116986409
 GameObject:
   m_ObjectHideFlags: 0
@@ -36383,3 +36532,4 @@ SceneRoots:
   - {fileID: 354396356}
   - {fileID: 475264859}
   - {fileID: 221944026}
+  - {fileID: 477385476}
