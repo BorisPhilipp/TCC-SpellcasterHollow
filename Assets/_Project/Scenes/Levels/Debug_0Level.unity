@@ -32119,7 +32119,7 @@ MonoBehaviour:
   damageType: 4
   cooldownTime: 1
   currentCooldown: 0
-  manaCost: 10
+  manaCost: 75
   castEffect: {fileID: 0}
   castSound: {fileID: 8300000, guid: 4356ddc975d597693a57e84450504c6d, type: 3}
   hitEffect: {fileID: 0}
@@ -64859,7 +64859,7 @@ Transform:
   m_GameObject: {fileID: 2081820677}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.763, y: 0.32999998, z: 0.74796}
+  m_LocalPosition: {x: -3.763, y: 0.32999998, z: 17.49796}
   m_LocalScale: {x: 0.35, y: 0.35, z: 0.35}
   m_ConstrainProportionsScale: 1
   m_Children:
