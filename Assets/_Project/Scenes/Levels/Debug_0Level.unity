@@ -7387,14 +7387,14 @@ MonoBehaviour:
   damageType: 0
   cooldownTime: 1
   currentCooldown: 0
-  manaCost: 10
+  manaCost: 15
   castEffect: {fileID: 0}
   castSound: {fileID: 8300000, guid: be33bb683102be7cf803839859c3c8b8, type: 3}
   hitEffect: {fileID: 0}
   hitSound: {fileID: 0}
   effectFallbackLifetime: 2
   pitchVariation: 0.02
-  healAmount: 15
+  healAmount: 25
   playerHealth: {fileID: 940708748}
 --- !u!1 &300938355
 GameObject:
@@ -26233,7 +26233,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 811829292}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
   m_Name: 
@@ -32372,6 +32372,7 @@ GameObject:
   - component: {fileID: 940708746}
   - component: {fileID: 940708748}
   - component: {fileID: 940708749}
+  - component: {fileID: 940708750}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -32452,7 +32453,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSpellCaster
   maxMana: 100
   currentMana: 100
-  manaRegenRate: 8
+  manaRegenRate: 4
   availableSpells:
   - {fileID: 1019249666}
   - {fileID: 1131422706}
@@ -32545,6 +32546,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovementTester
   targetEnemy: {fileID: 2081820683}
   destination: {fileID: 477385476}
+--- !u!114 &940708750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940708741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5629c88a749294baafc0f92a900948d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthTester
+  playerHealth: {fileID: 940708748}
+  testDamageAmount: 20
 --- !u!1 &956570441
 GameObject:
   m_ObjectHideFlags: 0
@@ -63585,7 +63600,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1917192515}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
   m_Name: 
@@ -64745,6 +64760,9 @@ GameObject:
   - component: {fileID: 2081820682}
   - component: {fileID: 2081820684}
   - component: {fileID: 2081820683}
+  - component: {fileID: 2081820686}
+  - component: {fileID: 2081820685}
+  - component: {fileID: 2081820687}
   m_Layer: 0
   m_Name: NPC_Test_Red
   m_TagString: Enemy
@@ -64881,7 +64899,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2081820677}
-  m_Enabled: 0
+  m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
@@ -64896,6 +64914,65 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &2081820685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081820677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cf9d918897c16fe99b5f57d787c7a75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+  attackRange: 2
+  damage: 10
+  attackCooldown: 1.5
+  attackSound: {fileID: 8300000, guid: 2ca79a940bf80bf3b9e50e22fc270d4a, type: 3}
+--- !u!114 &2081820686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081820677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e732618ebd91b67a1b3edb1aa17ec10e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 100
+  fireResistance: 0
+  iceResistance: 0
+  lightningResistance: 0
+  arcaneResistance: 0
+  darkResistance: 0
+  holyResistance: 0
+  deathEffect: {fileID: 0}
+  damageEffect: {fileID: 0}
+  showDamageNumbers: 1
+  damageNumberPrefab: {fileID: 0}
+  onDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  onTakeDamage:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &2081820687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081820677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e576bb6b9b6293034bdf408969d106eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAIController
+  detectionRange: 12
+  decisionInterval: 0.2
 --- !u!1 &2116986409
 GameObject:
   m_ObjectHideFlags: 0

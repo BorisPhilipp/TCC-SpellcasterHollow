@@ -23,6 +23,14 @@ public class EnemyMovement : MonoBehaviour
         agent.speed = baseSpeed;
     }
 
+    public void Stop() // para o movimento do inimigo.
+    {
+        if (agent.enabled && agent.isOnNavMesh)
+        {
+            agent.ResetPath();
+        }
+    }
+
     /// <summary>Move o inimigo até um destino, respeitando o multiplicador de velocidade atual.</summary>
     public void MoveTo(Vector3 destination)
     {
@@ -56,12 +64,8 @@ public class EnemyMovement : MonoBehaviour
         agent.speed = baseSpeed;
         slowRoutine = null;
     }
-
-    /// <summary>
-    /// Empurra o inimigo na direção informada, desabilitando o NavMeshAgent
-    /// temporariamente (Agent e forças físicas não se combinam bem).
-    /// force = distância total percorrida durante o knockback.
-    /// </summary>
+    
+    // force = distância total percorrida durante o knockback. (desliga o navmesh, senão a fisica não funciona)
     public void ApplyKnockback(Vector3 direction, float force, float duration)
     {
         if (knockbackRoutine != null)
