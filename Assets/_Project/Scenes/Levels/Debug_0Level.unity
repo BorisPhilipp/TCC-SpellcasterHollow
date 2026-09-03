@@ -65374,13 +65374,13 @@ RectTransform:
   m_Children:
   - {fileID: 837292225}
   - {fileID: 967730991}
-  - {fileID: 2081826489}
   - {fileID: 1300675601}
   - {fileID: 1150148062}
   - {fileID: 1793102855}
   - {fileID: 1513851374}
   - {fileID: 1468445696}
   - {fileID: 496006913}
+  - {fileID: 2081826489}
   m_Father: {fileID: 3253738087229157492}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -66227,15 +66227,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.9771199, g: 1, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: -794893460, guid: 3f58bfc6b0c7ee3ecb83bc49674dde1d, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -66243,7 +66243,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 0.1
 --- !u!222 &2081826491
 CanvasRenderer:
   m_ObjectHideFlags: 0
