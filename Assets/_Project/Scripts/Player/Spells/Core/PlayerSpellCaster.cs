@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using System.Collections.Generic;
 
 // Gerencia o sistema de conjuração de feitiços do jogador.
@@ -21,6 +22,8 @@ public class PlayerSpellCaster : MonoBehaviour
     [Header("UI")]
     public SpellUI spellUI;
 
+    public event Action<int> OnCurrentSpellIndexChanged;
+    
     [Header("Áudio")]
     public AudioClip notEnoughManaSound;
     public AudioClip spellSwitchSound;
@@ -48,13 +51,16 @@ public class PlayerSpellCaster : MonoBehaviour
         {
             spellUI.Initialize(this);
             spellUI.UpdateManaBar(currentMana, maxMana);
-            spellUI.UpdateSpellList(availableSpells);
 
             if (availableSpells.Count > 0)
             {
-                spellUI.UpdateCurrentSpell(availableSpells[currentSpellIndex]);
-                spellUI.HighlightSlot(currentSpellIndex);
+                OnCurrentSpellIndexChanged?.Invoke(currentSpellIndex);
             }
+        }
+        
+        if (availableSpells.Count > 0)
+        {
+            OnCurrentSpellIndexChanged?.Invoke(currentSpellIndex);
         }
     }
 
@@ -209,11 +215,6 @@ public class PlayerSpellCaster : MonoBehaviour
                 spell.UpdateCooldown();
             }
         }
-
-        if (spellUI != null && availableSpells.Count > 0)
-        {
-            spellUI.UpdateCooldown(availableSpells[currentSpellIndex]);
-        }
     }
 
     private void RegenerateMana()
@@ -247,23 +248,13 @@ public class PlayerSpellCaster : MonoBehaviour
         {
             availableSpells.Add(newSpell);
             newSpell.Initialize(this, playerCamera);
-
-            if (spellUI != null)
-            {
-                spellUI.UpdateSpellList(availableSpells);
-            }
         }
     }
 
     private void UpdateCurrentSpellUI()
     {
         AudioManager.Instance?.PlayUISound(spellSwitchSound);
-
-        if (spellUI != null && availableSpells.Count > 0)
-        {
-            spellUI.UpdateCurrentSpell(availableSpells[currentSpellIndex]);
-            spellUI.HighlightSlot(currentSpellIndex);
-        }
+        OnCurrentSpellIndexChanged?.Invoke(currentSpellIndex);
     }
 
     public Spell GetCurrentSpell()
