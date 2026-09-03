@@ -44885,6 +44885,7 @@ MonoBehaviour:
   playerHealth: {fileID: 940708748}
   playerControlLock: {fileID: 940708751}
   gameOverScreen: {fileID: 349655382}
+  pauseController: {fileID: 370130697}
 --- !u!1 &1374723064
 GameObject:
   m_ObjectHideFlags: 0

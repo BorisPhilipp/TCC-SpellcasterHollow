@@ -1,14 +1,10 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Project.Core.Loading;
+using Project.UI.Pause;
 
 namespace Project.UI.GameOver
 {
-    /// <summary>
-    /// Reage à morte do jogador: trava os controles, exibe a tela de Game
-    /// Over e permite reiniciar a fase inteira. Fica na cena de gameplay
-    /// (não é global) - cada fase tem a sua própria instância.
-    /// </summary>
     public class GameOverController : MonoBehaviour
     {
         [Header("Jogador")]
@@ -17,6 +13,10 @@ namespace Project.UI.GameOver
 
         [Header("UI")]
         [SerializeField] private GameObject gameOverScreen;
+
+        [Header("Sistemas")]
+        [Tooltip("Desabilitado automaticamente ao morrer, para impedir que Esc abra o Pause sobre a tela de Game Over.")]
+        [SerializeField] private PauseController pauseController;
 
         private void Start()
         {
@@ -52,9 +52,13 @@ namespace Project.UI.GameOver
 
             playerControlLock?.Lock();
             Time.timeScale = 0f;
+
+            if (pauseController != null)
+            {
+                pauseController.enabled = false;
+            }
         }
 
-        /// <summary>Ligado ao botão "Tentar Novamente" da tela de Game Over.</summary>
         public void RestartLevel()
         {
             Time.timeScale = 1f;
