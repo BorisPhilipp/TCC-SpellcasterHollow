@@ -13294,6 +13294,81 @@ RectTransform:
   m_AnchoredPosition: {x: -0.5, y: 0.5}
   m_SizeDelta: {x: 1.3859863, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &450818546
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 450818547}
+  - component: {fileID: 450818549}
+  - component: {fileID: 450818548}
+  m_Layer: 5
+  m_Name: Background
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &450818547
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 450818546}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5587595362697679562}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 277.9999, y: 85.12342}
+  m_SizeDelta: {x: 465, y: 116.9}
+  m_Pivot: {x: 0, y: 0}
+--- !u!114 &450818548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 450818546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 2100000, guid: 99fc0c75b9c5f7559909c74db27be732, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &450818549
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 450818546}
+  m_CullTransparentMesh: 1
 --- !u!1 &467321176
 GameObject:
   m_ObjectHideFlags: 0
@@ -13306,7 +13381,7 @@ GameObject:
   - component: {fileID: 467321180}
   - component: {fileID: 467321179}
   - component: {fileID: 467321178}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Canvas - HUD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18493,7 +18568,7 @@ GameObject:
   - component: {fileID: 496006913}
   - component: {fileID: 496006915}
   - component: {fileID: 496006914}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HealIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18516,7 +18591,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 438, y: 202}
+  m_AnchoredPosition: {x: 420.13235, y: 202}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &496006914
@@ -26557,7 +26632,7 @@ GameObject:
   - component: {fileID: 837292225}
   - component: {fileID: 837292227}
   - component: {fileID: 837292226}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26595,8 +26670,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.050714534, b: 0.3207547, a: 1}
+  m_Material: {fileID: 2100000, guid: 99fc0c75b9c5f7559909c74db27be732, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -26604,7 +26679,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 0}
-  m_Type: 1
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -32947,7 +33022,7 @@ GameObject:
   - component: {fileID: 956570442}
   - component: {fileID: 956570444}
   - component: {fileID: 956570443}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HUD_Original
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32962,13 +33037,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 956570441}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 960, y: 540, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 467321177}
-  m_Father: {fileID: 1892784035}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &956570443
 MonoBehaviour:
@@ -33160,7 +33235,7 @@ GameObject:
   - component: {fileID: 967730991}
   - component: {fileID: 967730993}
   - component: {fileID: 967730992}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SlotFrame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39080,7 +39155,7 @@ GameObject:
   - component: {fileID: 1150148062}
   - component: {fileID: 1150148064}
   - component: {fileID: 1150148063}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: IceIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45037,7 +45112,7 @@ GameObject:
   - component: {fileID: 1300675601}
   - component: {fileID: 1300675603}
   - component: {fileID: 1300675604}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: FireIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45223,7 +45298,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1352962984}
   - component: {fileID: 1352962985}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: GameOverController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50893,7 +50968,7 @@ GameObject:
   - component: {fileID: 1468445696}
   - component: {fileID: 1468445698}
   - component: {fileID: 1468445697}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: DarkIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50916,7 +50991,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 358, y: 202}
+  m_AnchoredPosition: {x: 340.13235, y: 202}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &1468445697
@@ -51389,7 +51464,7 @@ GameObject:
   - component: {fileID: 1513851374}
   - component: {fileID: 1513851376}
   - component: {fileID: 1513851375}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LightningIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58520,7 +58595,7 @@ GameObject:
   - component: {fileID: 1793102855}
   - component: {fileID: 1793102857}
   - component: {fileID: 1793102856}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: WindIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64597,7 +64672,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1892784035}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64618,7 +64693,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4715751029456168647}
-  - {fileID: 956570442}
   - {fileID: 370130696}
   - {fileID: 1352962984}
   m_Father: {fileID: 0}
@@ -65353,7 +65427,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2015485947}
   - component: {fileID: 2015485948}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SpellSlotUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66188,7 +66262,7 @@ GameObject:
   - component: {fileID: 2081826489}
   - component: {fileID: 2081826491}
   - component: {fileID: 2081826490}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Highlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66234,8 +66308,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -794893460, guid: 3f58bfc6b0c7ee3ecb83bc49674dde1d, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 613285589, guid: b76436a70a2b9eb05888dbdcc2992a17, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -71538,7 +71612,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!222 &1164504339059782185
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -71926,7 +72000,7 @@ GameObject:
   - component: {fileID: 4715751029456168647}
   - component: {fileID: 6268429039191381098}
   - component: {fileID: 7288465232601031624}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HUD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72044,7 +72118,7 @@ GameObject:
   - component: {fileID: 1269586664296624569}
   - component: {fileID: 8271406617226728782}
   - component: {fileID: 8271406617226728783}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Canvas - HUD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72370,6 +72444,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 450818547}
   - {fileID: 3299140182803937603}
   - {fileID: 6335140010853029839}
   - {fileID: 4791223395089447970}
@@ -73037,5 +73112,6 @@ SceneRoots:
   - {fileID: 280865225}
   - {fileID: 354396356}
   - {fileID: 475264859}
+  - {fileID: 956570442}
   - {fileID: 221944026}
   - {fileID: 477385476}
