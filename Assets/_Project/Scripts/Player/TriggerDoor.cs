@@ -1,15 +1,16 @@
-using System;
 using UnityEngine;
 
 public class TriggerDoor : MonoBehaviour, IInteractable
 {
     private Animator _doorAnimator;
 
-    // Controla se o jogador está dentro da área do Trigger
-    private bool _playerInRange = false;
-
     // Controla o estado atual da porta
     private bool _isOpen = false;
+
+    // Referência ao InputHandler do jogador, obtida uma única vez quando
+    // ele entra no trigger (não usa Find nem GetComponent por frame).
+    // Null enquanto nenhum jogador estiver na área.
+    private InputHandler _playerInputHandler;
 
     void Start()
     {
@@ -18,33 +19,40 @@ public class TriggerDoor : MonoBehaviour, IInteractable
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == ("Player"))
+        if (!other.CompareTag("Player")) return;
+
+        InputHandler handler = other.transform.root.GetComponentInChildren<InputHandler>();
+        if (handler == null) return;
+        
+        if (_playerInputHandler == handler) return;
+
+        UnsubscribeFromInput();
+        _playerInputHandler = handler;
+        _playerInputHandler.OnInteractPerformed += Interact;
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (!other.CompareTag("Player")) return;
+        UnsubscribeFromInput();
+    }
+
+    private void OnDisable()
+    {
+        // Segurança: se a porta for desativada/destruída enquanto o
+        // jogador ainda estiver dentro do trigger, evita inscrição órfã.
+        UnsubscribeFromInput();
+    }
+
+    private void UnsubscribeFromInput()
+    {
+        if (_playerInputHandler != null)
         {
-            _playerInRange = true;
-            
-            // _doorAnimator.SetTrigger("Open"); //caso lembre voltar a esse comportamento.
+            _playerInputHandler.OnInteractPerformed -= Interact;
+            _playerInputHandler = null;
         }
     }
 
-    private void OnTriggerExit(Collider other) //
-    {
-        if (other.tag == ("Player"))
-        {
-            _playerInRange = false;
-            
-            // _doorAnimator.SetTrigger("Closed"); //caso lembre voltar a esse comportamento.
-        }
-    }
-
-    void Update()
-    {
-        // Só permite interagir com a porta se o jogador estiver dentro do Trigger
-        if (_playerInRange && Input.GetKeyDown(KeyCode.E))
-        {
-            Interact();
-        }
-    }
-    
     // Abre e Fecha da porta
     public void Interact()
     {

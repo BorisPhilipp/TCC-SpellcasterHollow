@@ -12,6 +12,9 @@ namespace Project.UI.Pause
         [Header("Jogador")]
         [SerializeField] private PlayerControlLock playerControlLock;
 
+        [Header("Input")]
+        [SerializeField] private InputHandler inputHandler;
+
         [Header("Cenas")]
         [SerializeField] private string mainMenuSceneName = "MainMenu";
 
@@ -22,13 +25,26 @@ namespace Project.UI.Pause
             pauseScreen.SetActive(false);
         }
 
-        private void Update()
+        private void OnEnable()
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (inputHandler != null)
             {
-                if (isPaused) Resume();
-                else Pause();
+                inputHandler.OnPausePerformed += HandlePausePerformed;
             }
+        }
+
+        private void OnDisable()
+        {
+            if (inputHandler != null)
+            {
+                inputHandler.OnPausePerformed -= HandlePausePerformed;
+            }
+        }
+
+        private void HandlePausePerformed()
+        {
+            if (isPaused) Resume();
+            else Pause();
         }
 
         private void Pause()
@@ -60,7 +76,7 @@ namespace Project.UI.Pause
         public void QuitToMainMenuButton()
         {
             ConfirmationDialogController.Instance?.Show(
-                "Tem certeza que deseja sair para o Menu Principal? O progresso não salvo será perdido.",
+                "Deseja desistir mesmo, Feiticeiro?",
                 onConfirm: GoToMainMenu
             );
         }

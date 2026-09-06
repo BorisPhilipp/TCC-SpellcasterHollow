@@ -39,6 +39,8 @@ public class EnemyAIController : MonoBehaviour
     private void Start()
     {
         // Busca o jogador uma única vez (Start, não Update) - evita Find repetido.
+        GameObject[] allPlayerTagged = GameObject.FindGameObjectsWithTag("Player");
+
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
         if (playerObject != null)
         {

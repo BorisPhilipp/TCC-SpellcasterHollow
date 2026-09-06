@@ -6,7 +6,7 @@ using UnityEngine.AI;
 // temporários (lentidão, empurrão) aplicados por feitiços. Não sabe nada
 // sobre dano ou vida - isso é responsabilidade do EnemyHealth.
 [RequireComponent(typeof(NavMeshAgent))]
-public class EnemyMovement : MonoBehaviour
+public class EnemyMovement : MonoBehaviour, IEnemyMovable
 {
     [Header("Movimento")]
     [Tooltip("Velocidade base do inimigo, antes de qualquer efeito de lentidão.")]
@@ -107,4 +107,7 @@ public class EnemyMovement : MonoBehaviour
 
     public bool IsSlowed => currentSpeedMultiplier < 1f;
     public bool IsBeingKnockedBack => knockbackRoutine != null;
+
+    // Exposto para o EnemySpriteAnimator decidir entre Idle/Walk e qual direção mostrar.
+    public Vector3 Velocity => agent.velocity;
 }

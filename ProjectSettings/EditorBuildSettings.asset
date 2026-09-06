@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/MainMenu.unity
     guid: d526e8b16f6ab5111b186a25c088ebc1
   - enabled: 1
-    path: Assets/_Project/Scenes/Levels/Debug_0Level.unity
+    path: Assets/_Project/Scenes/Levels/Debug_0Level/Debug_0Level.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 25e9653868b44b6b3bff6c913d5b7a7c, type: 3}

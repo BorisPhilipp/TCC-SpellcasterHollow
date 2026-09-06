@@ -1,5 +1,4 @@
 using UnityEngine;
-using System;
 using System.Collections.Generic;
 
 // Gerencia o sistema de conjuração de feitiços do jogador.
@@ -22,8 +21,9 @@ public class PlayerSpellCaster : MonoBehaviour
     [Header("UI")]
     public SpellUI spellUI;
 
-    public event Action<int> OnCurrentSpellIndexChanged;
-    
+    [Header("Input")]
+    [SerializeField] private InputHandler inputHandler;
+
     [Header("Áudio")]
     public AudioClip notEnoughManaSound;
     public AudioClip spellSwitchSound;
@@ -34,6 +34,9 @@ public class PlayerSpellCaster : MonoBehaviour
 
     private bool isChanneling = false;
     private float fireButtonHeldTime = 0f;
+
+    private bool attackStartedThisFrame = false;
+    private bool attackCanceledThisFrame = false;
 
     private void Start()
     {
@@ -51,23 +54,70 @@ public class PlayerSpellCaster : MonoBehaviour
         {
             spellUI.Initialize(this);
             spellUI.UpdateManaBar(currentMana, maxMana);
-
-            if (availableSpells.Count > 0)
-            {
-                OnCurrentSpellIndexChanged?.Invoke(currentSpellIndex);
-            }
         }
-        
+
         if (availableSpells.Count > 0)
         {
             OnCurrentSpellIndexChanged?.Invoke(currentSpellIndex);
         }
     }
 
+    private void OnEnable()
+    {
+        if (inputHandler != null)
+        {
+            inputHandler.OnAttackStarted += HandleAttackStarted;
+            inputHandler.OnAttackCanceled += HandleAttackCanceled;
+            inputHandler.OnSpellScrollPerformed += HandleSpellScroll;
+            inputHandler.OnSpellSlotSelected += HandleSpellSlotSelected;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (inputHandler != null)
+        {
+            inputHandler.OnAttackStarted -= HandleAttackStarted;
+            inputHandler.OnAttackCanceled -= HandleAttackCanceled;
+            inputHandler.OnSpellScrollPerformed -= HandleSpellScroll;
+            inputHandler.OnSpellSlotSelected -= HandleSpellSlotSelected;
+        }
+    }
+
+    private void HandleAttackStarted()
+    {
+        attackStartedThisFrame = true;
+    }
+
+    private void HandleAttackCanceled()
+    {
+        attackCanceledThisFrame = true;
+    }
+
+    private void HandleSpellScroll(float value)
+    {
+        if (isChanneling) return; // não permite trocar de feitiço durante canalização
+        if (availableSpells.Count <= 1) return;
+
+        if (value > 0f)
+        {
+            SwitchToNextSpell();
+        }
+        else if (value < 0f)
+        {
+            SwitchToPreviousSpell();
+        }
+    }
+
+    private void HandleSpellSlotSelected(int index)
+    {
+        if (isChanneling) return; // não permite trocar de feitiço durante canalização
+        SwitchToSpell(index);
+    }
+
     private void Update()
     {
         HandleSpellCasting();
-        HandleSpellSwitching();
         UpdateSpellCooldowns();
         RegenerateMana();
     }
@@ -81,22 +131,26 @@ public class PlayerSpellCaster : MonoBehaviour
         Spell currentSpell = GetCurrentSpell();
         IChanneledSpell channeled = currentSpell as IChanneledSpell;
 
+        bool isAttackHeld = inputHandler != null && inputHandler.IsAttackHeld;
+
         if (channeled == null)
         {
             // Comportamento original: clique único = conjuração imediata.
-            if (Input.GetButtonDown("Fire1"))
+            if (attackStartedThisFrame)
             {
                 CastCurrentSpell();
             }
+            attackStartedThisFrame = false;
+            attackCanceledThisFrame = false;
             return;
         }
 
-        if (Input.GetButtonDown("Fire1"))
+        if (attackStartedThisFrame)
         {
             fireButtonHeldTime = 0f;
         }
 
-        if (Input.GetButton("Fire1"))
+        if (isAttackHeld)
         {
             fireButtonHeldTime += Time.deltaTime;
 
@@ -114,7 +168,7 @@ public class PlayerSpellCaster : MonoBehaviour
             }
         }
 
-        if (Input.GetButtonUp("Fire1"))
+        if (attackCanceledThisFrame)
         {
             if (isChanneling)
             {
@@ -129,30 +183,9 @@ public class PlayerSpellCaster : MonoBehaviour
 
             fireButtonHeldTime = 0f;
         }
-    }
 
-    private void HandleSpellSwitching()
-    {
-        if (isChanneling) return; // não permite trocar de feitiço durante canalização
-        if (availableSpells.Count <= 1) return;
-
-        float scroll = Input.GetAxis("Mouse ScrollWheel");
-        if (scroll > 0f)
-        {
-            SwitchToNextSpell();
-        }
-        else if (scroll < 0f)
-        {
-            SwitchToPreviousSpell();
-        }
-
-        for (int i = 0; i < Mathf.Min(9, availableSpells.Count); i++)
-        {
-            if (Input.GetKeyDown(KeyCode.Alpha1 + i))
-            {
-                SwitchToSpell(i);
-            }
-        }
+        attackStartedThisFrame = false;
+        attackCanceledThisFrame = false;
     }
 
     public void CastCurrentSpell()
@@ -267,4 +300,11 @@ public class PlayerSpellCaster : MonoBehaviour
     }
 
     public float CurrentMana => currentMana;
+
+    /// <summary>
+    /// Disparado sempre que o feitiço atualmente selecionado muda (por índice).
+    /// Usado por sistemas de UI desacoplados (ex: SpellSlotUI) que só precisam
+    /// reagir à mudança, sem consultar o PlayerSpellCaster a cada frame.
+    /// </summary>
+    public event System.Action<int> OnCurrentSpellIndexChanged;
 }

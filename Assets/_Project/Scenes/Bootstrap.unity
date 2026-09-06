@@ -278,6 +278,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &804089798 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4698542399262915816, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+  m_PrefabInstance: {fileID: 1569041412}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e56d33290671bb4c9550799aefbb6a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Core.GameSystemsRoot
 --- !u!114 &1320850728 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5337839002640640789, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
@@ -318,7 +329,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c9f1267590664d318adc681e76cb354, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Project.Bootstrap.GameBootstrapper
-  gameSystemsPrefab: {fileID: 0}
+  gameSystemsPrefab: {fileID: 804089798}
   loadInitialSceneOnStart: 1
   initialSceneName: MainMenu
 --- !u!4 &1461207350
@@ -408,6 +419,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1999946808706696051, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2423296105443530754, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -446,15 +461,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4056442641474138784, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 489.72314
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4056442641474138784, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.00001
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4056442641474138784, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 871.733
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4056442641474138784, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
       propertyPath: m_LocalRotation.w
@@ -483,6 +498,34 @@ PrefabInstance:
     - target: {fileID: 4056442641474138784, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069172125829590635, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: m_TargetGraphic
+      value: 
+      objectReference: {fileID: 1569041415}
+    - target: {fileID: 4069172125829590635, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: m_Colors.m_NormalColor.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069172125829590635, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: m_Colors.m_NormalColor.g
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069172125829590635, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: m_Colors.m_NormalColor.r
+      value: 0.30980393
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069172125829590635, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.b
+      value: 0.042986836
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069172125829590635, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.g
+      value: 0.042986836
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069172125829590635, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.r
+      value: 0.3962264
       objectReference: {fileID: 0}
     - target: {fileID: 4584558106972193793, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
       propertyPath: m_AnchorMax.y
@@ -692,6 +735,50 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8099146035248665505, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8099146035248665505, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8099146035248665505, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8099146035248665505, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8402691984466233606, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: tips.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8402691984466233606, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: 'tips.Array.data[0]'
+      value: "\"Eu at\xE9 te ajudaria... mas levei uma flechada no joelho.\""
+      objectReference: {fileID: 0}
+    - target: {fileID: 8402691984466233606, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: 'tips.Array.data[1]'
+      value: "\"Pressione as teclas num\xE9ricas para trocar de feiti\xE7o rapidamente.\""
+      objectReference: {fileID: 0}
+    - target: {fileID: 8402691984466233606, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: 'tips.Array.data[2]'
+      value: '"About that beer I owe ya''!"'
+      objectReference: {fileID: 0}
+    - target: {fileID: 8402691984466233606, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: 'tips.Array.data[3]'
+      value: '"OOOH JAMES EU QUERO UMA SALADA DE FRUTAS!"'
+      objectReference: {fileID: 0}
+    - target: {fileID: 8402691984466233606, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: 'tips.Array.data[4]'
+      value: '"OOOH JAMES EU QUERO UMA SALADA DE FRUTAS!"'
+      objectReference: {fileID: 0}
+    - target: {fileID: 8402691984466233606, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+      propertyPath: 'tips.Array.data[5]'
+      value: '"OOOH JAMES EU QUERO UMA SALADA DE FRUTAS!"'
+      objectReference: {fileID: 0}
     - target: {fileID: 9110840439484887229, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -721,6 +808,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1569041413}
   m_CullTransparentMesh: 1
+--- !u!114 &1569041415 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8099146035248665505, guid: 0634fdb4f67b38c34a14f46cb77b1a97, type: 3}
+  m_PrefabInstance: {fileID: 1569041412}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1978450684
 GameObject:
   m_ObjectHideFlags: 0

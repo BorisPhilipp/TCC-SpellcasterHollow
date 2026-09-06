@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 // Executa o ataque corpo a corpo do inimigo: cooldown, dano, alcance.
 // Não decide QUANDO atacar - isso é responsabilidade do EnemyAIController.
@@ -13,6 +14,10 @@ public class EnemyAttack : MonoBehaviour
 
     [Header("Áudio")]
     public AudioClip attackSound;
+
+    [Header("Eventos")]
+    [Tooltip("Disparado sempre que um ataque é executado com sucesso. Usado pelo EnemySpriteAnimator para acionar a animação de ataque quando ela existir.")]
+    public UnityEvent onAttack;
 
     private float cooldownTimer = 0f;
 
@@ -33,6 +38,7 @@ public class EnemyAttack : MonoBehaviour
 
     public void Attack(PlayerHealth target)
     {
+        
         if (!CanAttack() || target == null) return;
 
         target.TakeDamage(damage);
@@ -42,5 +48,7 @@ public class EnemyAttack : MonoBehaviour
         {
             AudioManager.Instance?.PlaySFX(attackSound, transform.position);
         }
+
+        onAttack?.Invoke();
     }
 }
