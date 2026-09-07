@@ -58,5 +58,6 @@ public class TriggerDoor : MonoBehaviour, IInteractable
     {
         _isOpen = !_isOpen;
         _doorAnimator.SetTrigger(_isOpen ? "Open" : "Closed");
+        InteractionEvents.RaiseInteractionPerformed();
     }
 }

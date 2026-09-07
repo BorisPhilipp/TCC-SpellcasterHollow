@@ -37,6 +37,10 @@ public class PlayerSpellCaster : MonoBehaviour
 
     private bool attackStartedThisFrame = false;
     private bool attackCanceledThisFrame = false;
+    
+    public event System.Action OnSpellCastPerformed;
+    public event System.Action OnChannelStarted;
+    public event System.Action OnChannelEnded;
 
     private void Start()
     {
@@ -160,6 +164,7 @@ public class PlayerSpellCaster : MonoBehaviour
                 {
                     isChanneling = true;
                     channeled.BeginChannel();
+                    OnChannelStarted?.Invoke();
                 }
             }
             else if (isChanneling)
@@ -174,10 +179,10 @@ public class PlayerSpellCaster : MonoBehaviour
             {
                 isChanneling = false;
                 channeled.EndChannel();
+                OnChannelEnded?.Invoke();
             }
             else if (fireButtonHeldTime < channelTapThreshold)
             {
-                // Botão solto antes do limiar de canalização = clique rápido.
                 CastCurrentSpell();
             }
 
@@ -198,6 +203,7 @@ public class PlayerSpellCaster : MonoBehaviour
         if (currentSpell.CanCast())
         {
             currentSpell.Cast();
+            OnSpellCastPerformed?.Invoke();
         }
         else
         {
@@ -300,11 +306,9 @@ public class PlayerSpellCaster : MonoBehaviour
     }
 
     public float CurrentMana => currentMana;
-
-    /// <summary>
-    /// Disparado sempre que o feitiço atualmente selecionado muda (por índice).
-    /// Usado por sistemas de UI desacoplados (ex: SpellSlotUI) que só precisam
-    /// reagir à mudança, sem consultar o PlayerSpellCaster a cada frame.
-    /// </summary>
+    
+    // Disparado sempre que o feitiço atualmente selecionado muda (por índice).
+    // Usado por sistemas de UI desacoplados (ex: SpellSlotUI) que só precisam
+    // reagir à mudança, sem consultar o PlayerSpellCaster a cada frame.
     public event System.Action<int> OnCurrentSpellIndexChanged;
 }
