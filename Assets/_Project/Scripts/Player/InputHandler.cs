@@ -6,38 +6,46 @@ public class InputHandler : MonoBehaviour
 {
     private GameInput inputHandler;
 
-    // ----- Pause -----
+    private const string PREF_BINDINGS_KEY = "input_binding_overrides";
+
+    // ... (todos os eventos/propriedades existentes permanecem idênticos) ...
+
     public event Action OnPausePerformed;
-    
-    // ----- Interact -----
     public event Action OnInteractPerformed;
-    
-    // ----- Jump -----
     public event Action OnJumpPerformed;
-
-    // ----- Move -----
     public Vector2 MoveInput { get; private set; }
-
-    // ----- Sprint -----
     public bool IsSprinting { get; private set; }
-
-    // ----- Look -----
     public Vector2 LookInput { get; private set; }
-
-    // ----- Attack -----
     public event Action OnAttackStarted;
     public event Action OnAttackCanceled;
     public bool IsAttackHeld { get; private set; }
-
-    // ----- Troca de feitiço -----
     public event Action<float> OnSpellScrollPerformed;
     public event Action<int> OnSpellSlotSelected;
+
+    /// <summary>Expõe o asset gerado para o sistema de rebind, sem vazar o New Input System para outros consumidores de gameplay.</summary>
+    public GameInput Actions => inputHandler;
 
     private void Awake()
     {
         inputHandler = new GameInput();
+        LoadBindingOverrides();
     }
 
+    private void LoadBindingOverrides()
+    {
+        string json = PlayerPrefs.GetString(PREF_BINDINGS_KEY, string.Empty);
+        if (!string.IsNullOrEmpty(json))
+        {
+            inputHandler.asset.LoadBindingOverridesFromJson(json);
+        }
+    }
+
+    /// <summary>Salva os rebinds atuais em PlayerPrefs. Chamado pelo KeybindingsController após cada rebind bem-sucedido ou reset.</summary>
+    public void SaveBindingOverrides()
+    {
+        string json = inputHandler.asset.SaveBindingOverridesAsJson();
+        PlayerPrefs.SetString(PREF_BINDINGS_KEY, json);
+    }
     private void OnEnable()
     {
         inputHandler.Player.Enable();
