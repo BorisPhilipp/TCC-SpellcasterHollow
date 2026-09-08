@@ -11,7 +11,7 @@ namespace _Project.Scripts.UI.MainMenu
         [SerializeField] private GameObject mainMenuScreen;
 
         [Header("Cenas")]
-        [SerializeField] private string gameplaySceneName = "AmbTestes";
+        [SerializeField] private string gameplaySceneName = "Level1";
 
         private void Start()
         {

@@ -397,7 +397,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   mainMenuScreen: {fileID: 5504551}
-  gameplaySceneName: Debug_0Level
+  gameplaySceneName: Level1
 --- !u!1 &263429417
 GameObject:
   m_ObjectHideFlags: 0
