@@ -1,9 +1,5 @@
 using UnityEngine;
 
-// Feitiço de Gelo: projétil que causa pouco dano e aplica lentidão
-// temporária no inimigo atingido. Reaproveita toda a lógica de disparo de
-// ProjectileSpell, apenas anexando um efeito de status ao projétil através
-// do hook OnProjectileConfigured - sem duplicar código de spawn.
 public class IceSpell : ProjectileSpell
 {
     [Header("Gelo - Efeito de Lentidão")]

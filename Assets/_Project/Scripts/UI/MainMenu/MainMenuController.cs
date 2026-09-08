@@ -1,16 +1,10 @@
 using UnityEngine;
 using Project.Core.Loading;
 using Project.UI.Global;
-
+// gerenciador do Menu Principal
 namespace _Project.Scripts.UI.MainMenu
 {
-    /// <summary>
-    /// Controla apenas a navegação própria da cena MainMenu: iniciar o
-    /// jogo, abrir o menu de opções global e pedir confirmação de saída.
-    /// Não possui mais painéis locais de Options/Confirmation - esses são
-    /// serviços globais compartilhados com o PauseMenu (ver OptionsMenuController
-    /// e ConfirmationDialogController).
-    /// </summary>
+
     public class MainMenuController : MonoBehaviour
     {
         [Header("UI")]
@@ -21,8 +15,7 @@ namespace _Project.Scripts.UI.MainMenu
 
         private void Start()
         {
-            // Único painel local restante - garante que esteja visível
-            // mesmo que tenha ficado desativado no Editor por engano.
+
             if (mainMenuScreen != null)
             {
                 mainMenuScreen.SetActive(true);
@@ -52,8 +45,7 @@ namespace _Project.Scripts.UI.MainMenu
             Debug.Log("Abrindo Configurações");
             OptionsMenuController.Instance.Open();
         }
-
-        /// <summary>Ligado ao botão "Sair do Jogo" da tela principal.</summary>
+        
         public void QuitToMenuButton()
         {
             if (ConfirmationDialogController.Instance == null)

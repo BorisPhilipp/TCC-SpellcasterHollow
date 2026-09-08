@@ -65,9 +65,6 @@ namespace Project.UI.Global
             slider.onValueChanged.AddListener(onChanged);
         }
         
-        // Alterna qual aba está visível. Índices: 0 = Audio, 1 = Video, 2 = Gameplay.
-        // Passe -1 (ou use NO_TAB_SELECTED) para esconder todas as abas,
-        // deixando visíveis apenas os botões de seleção.
         public void ShowTab(int index)
         {
             if (tabPanels == null) return;
@@ -81,8 +78,7 @@ namespace Project.UI.Global
             }
         }
         
-        // Abre o painel de opções mostrando apenas os botões de aba
-        // (Audio/Video/Gameplay), sem selecionar nenhuma automaticamente.
+
         public void Open()
         {
             canvasGroup.alpha = 1f;

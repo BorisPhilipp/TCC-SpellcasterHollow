@@ -1,9 +1,5 @@
 using UnityEngine;
 
-// Centraliza travar/destravar os controles do jogador (movimento, mira,
-// conjuração) e o estado do cursor. Usado tanto pelo PauseController
-// quanto pela mecânica de morte, evitando duplicar a mesma lógica de
-// habilitar/desabilitar scripts em mais de um lugar.
 public class PlayerControlLock : MonoBehaviour
 {
     private MouseLook mouseLook;

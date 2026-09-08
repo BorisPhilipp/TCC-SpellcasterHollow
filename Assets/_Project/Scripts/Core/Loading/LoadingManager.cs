@@ -2,13 +2,10 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+// Responsável pelo carregamento de cenas.
 namespace Project.Core.Loading
 {
-    // Responsável exclusivamente pela lógica de carregamento de cenas:
-    // controle de estado, SceneManager.LoadSceneAsync e progresso.
-    // Não sabe nada sobre UI - apenas expõe eventos que a UI pode escutar,
-    // incluindo um mecanismo para segurar a ativação da cena (usado pelo fade).
+
     public class LoadingManager : MonoBehaviour
     {
         public static LoadingManager Instance { get; private set; }
@@ -19,9 +16,6 @@ namespace Project.Core.Loading
         public event Action OnLoadStarted;
         public event Action<float> OnLoadProgress;
         
-        // Disparado quando o carregamento chegou a 100%. Quem escutar este
-        // evento pode chamar RequestActivationHold() para atrasar a troca
-        // de cena (ex: aguardar um fade terminar de cobrir a tela).
         public event Action OnLoadReadyToActivate;
         public event Action OnLoadCompleted;
 
@@ -51,9 +45,6 @@ namespace Project.Core.Loading
             StartCoroutine(LoadSceneRoutine(sceneName));
         }
         
-        // Pede para adiar a ativação da cena carregada. Deve ser
-        // obrigatoriamente pareado com uma chamada a ReleaseActivationHold(),
-        // senão o carregamento nunca conclui.
         public void RequestActivationHold()
         {
             _activationHoldCount++;
@@ -82,9 +73,7 @@ namespace Project.Core.Loading
 
             OnLoadProgress?.Invoke(1f);
             OnLoadReadyToActivate?.Invoke();
-
-            // Dá um frame para quem escutou o evento acima chamar
-            // RequestActivationHold() antes de checarmos o contador.
+            
             yield return null;
 
             while (_activationHoldCount > 0)

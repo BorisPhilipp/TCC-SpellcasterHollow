@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Classe base abstrata para todos os feitiços do jogo.
-// Define propriedades comuns e comportamento básico que todos os feitiços devem ter.
 public abstract class Spell : MonoBehaviour
 {
     [Header("Informações Básicas do Feitiço")]
@@ -40,7 +38,7 @@ public abstract class Spell : MonoBehaviour
         Ice,        // Dano de gelo
         Lightning,  // Dano elétrico
         Wind,       // Força de vento
-        Dark,       // Dano sombrio
+        Dark,       // Dano sombrio ou Trevas
     }
 
     // Inicializa o feitiço com referências necessárias
@@ -56,8 +54,6 @@ public abstract class Spell : MonoBehaviour
         if (caster == null || playerCamera == null) return false;
         return currentCooldown <= 0f && caster.CurrentMana >= manaCost;
     }
-
-    // Método abstrato que deve ser implementado por cada feitiço específico
     public abstract void Cast();
 
     // Inicia o cooldown do feitiço
@@ -77,14 +73,14 @@ public abstract class Spell : MonoBehaviour
         }
     }
 
-    // Retorna o progresso do cooldown (0 = pronto, 1 = acabou de usar)
+    // Retorna o progresso do cooldow
     public float GetCooldownProgress()
     {
         if (cooldownTime <= 0f) return 0f;
         return Mathf.Clamp01(currentCooldown / cooldownTime);
     }
 
-    // Reproduz efeito visual no ponto de conjuração (via pool de VFX, quando disponível)
+    // Reproduz efeito visual no ponto de conjuração 
     protected void PlayCastEffect()
     {
         if (castEffect != null && playerCamera != null)
@@ -99,7 +95,7 @@ public abstract class Spell : MonoBehaviour
         }
     }
 
-    // Reproduz efeito visual no ponto de impacto (via pool de VFX, quando disponível)
+    // Reproduz efeito visual no ponto de impacto
     protected void PlayHitEffect(Vector3 position, Quaternion rotation)
     {
         if (hitEffect != null)

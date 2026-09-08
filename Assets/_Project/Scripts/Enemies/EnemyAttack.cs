@@ -1,10 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-// Executa o ataque corpo a corpo do inimigo: cooldown, dano, alcance.
-// Não decide QUANDO atacar - isso é responsabilidade do EnemyAIController.
-// Apenas expõe CanAttack() e Attack(), para serem chamados por quem
-// controla o comportamento.
+// Executa o ataque corpo a corpo do inimigo
 public class EnemyAttack : MonoBehaviour
 {
     [Header("Ataque")]

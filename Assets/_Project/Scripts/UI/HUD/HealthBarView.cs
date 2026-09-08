@@ -2,9 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-// Responsável exclusivamente pela apresentação visual da barra de vida.
-// Não conhece PlayerHealth - apenas recebe valores prontos para exibir.
-// Mesmo padrão do SpellUI para a barra de mana.
+// mostra os valores de vida representados pela barra de vida.
 public class HealthBarView : MonoBehaviour
 {
     [Header("Barra de Vida")]

@@ -1,8 +1,6 @@
 using UnityEngine;
 using System.Collections;
 
-// Feitiço que cria uma área de efeito no local alvo
-// Exemplo: Explosão de Fogo, Nevasca, Círculo Sagrado
 public class AOESpell : Spell
 {
     [Header("Configurações de AOE")]
@@ -109,7 +107,6 @@ public class AOESpell : Spell
                 EnemyHealth enemyHealth = col.GetComponent<EnemyHealth>();
                 if (enemyHealth != null)
                 {
-                    // Opcional: aplicar falloff de dano baseado na distância
                     float distance = Vector3.Distance(center, col.transform.position);
                     float damageMultiplier = 1f - (distance / radius) * 0.5f; // dano reduz até 50% na borda
 
@@ -188,7 +185,6 @@ public class DoTArea : MonoBehaviour
     }
 }
 
-// Componente para áreas persistentes que causam dano ao entrar
 public class PersistentArea : MonoBehaviour
 {
     private float radius;
@@ -225,7 +221,7 @@ public class PersistentArea : MonoBehaviour
             EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
             if (enemyHealth != null)
             {
-                // Aplica dano a cada frame (pode ser ajustado com cooldown por inimigo)
+                // Aplica dano a cada frame
                 enemyHealth.TakeDamage(damage * Time.deltaTime, damageType);
             }
         }

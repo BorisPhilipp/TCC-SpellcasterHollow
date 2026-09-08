@@ -1,9 +1,5 @@
 using UnityEngine;
 
-// Feitiço de Fogo: clique rápido dispara um projétil (reaproveita
-// ProjectileSpell.Cast() sem alteração). Segurar o botão ativa um ataque
-// contínuo em cone de curto alcance, consumindo mana por segundo e
-// aplicando cooldown próprio ao ser interrompido.
 public class FireSpell : ProjectileSpell, IChanneledSpell
 {
     [Header("Fogo - Canalização (segurar o botão)")]

@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
-
-// Feitiço que invoca criaturas ou objetos para auxiliar o jogador
+// feitiço de invocar aliados. melhorar spells.cs primeiro
 public class SummonSpell : Spell
 {
     [Header("Configurações de Invocação")]
@@ -143,9 +142,6 @@ public class SummonedCreature : MonoBehaviour
     private Transform currentTarget;
     private Vector3 orbitAngle;
     
-    // Inicializa a criatura invocada. Os parâmetros de combate/movimento vêm diretamente
-    // do SummonSpell que a invocou, para que cada tipo de invocação possa ter seus próprios valores
-    // (antes ficavam presos nos valores padrão do componente, ignorando o que era configurado no feitiço).
     public void Initialize(Transform ownerTransform, SummonSpell.SummonBehavior behaviorType,
                           float duration, float dmg, Spell.DamageType type,
                           bool follow, float followDist,
@@ -229,7 +225,7 @@ public class SummonedCreature : MonoBehaviour
 
     private void UpdateDefensive()
     {
-        // Fica próximo ao dono e ataca inimigos que se aproximam
+        // Fica próximo ao joagodr e ataca inimigos que se aproximam
         if (shouldFollow)
         {
             FollowOwner();
@@ -240,7 +236,7 @@ public class SummonedCreature : MonoBehaviour
 
     private void UpdateOrbital()
     {
-        // Orbita ao redor do dono
+        // Orbita ao redor do jogador
         if (owner != null)
         {
             orbitAngle += Vector3.up * Time.deltaTime * 50f;

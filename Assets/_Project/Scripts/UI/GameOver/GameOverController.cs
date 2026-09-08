@@ -15,7 +15,7 @@ namespace Project.UI.GameOver
         [SerializeField] private GameObject gameOverScreen;
 
         [Header("Sistemas")]
-        [Tooltip("Desabilitado automaticamente ao morrer, para impedir que Esc abra o Pause sobre a tela de Game Over.")]
+        [Tooltip("Desabilitado automaticamente ao morrer.")]
         [SerializeField] private PauseController pauseController;
 
         private void Start()

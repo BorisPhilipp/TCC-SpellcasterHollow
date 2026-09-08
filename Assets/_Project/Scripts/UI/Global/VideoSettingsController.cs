@@ -1,13 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-
+// controlador da aba de Video das configs
 namespace Project.UI.Global
 {
-    // Controla exclusivamente a aba de Vídeo do OptionsMenu: qualidade
-    // gráfica (Baixo/Médio/Alto) e resolução de tela. Não sabe nada sobre
-    // navegação de abas nem sobre áudio - isso é responsabilidade do
-    // OptionsMenuController.
+
     public class VideoSettingsController : MonoBehaviour
     {
         [Header("UI")]
@@ -44,8 +41,7 @@ namespace Project.UI.Global
             qualityDropdown.SetValueWithoutNotify(savedIndex);
             qualityDropdown.onValueChanged.AddListener(SetQualityLevel);
         }
-
-        // Ligado ao evento OnValueChanged do QualityDropdown.
+        
         public void SetQualityLevel(int index)
         {
             QualitySettings.SetQualityLevel(index, true);
@@ -87,7 +83,6 @@ namespace Project.UI.Global
             resolutionDropdown.onValueChanged.AddListener(SetResolution);
         }
 
-        // Ligado ao evento OnValueChanged do ResolutionDropdown.
         public void SetResolution(int index)
         {
             if (_availableResolutions == null || index < 0 || index >= _availableResolutions.Length) return;
@@ -97,10 +92,6 @@ namespace Project.UI.Global
             PlayerPrefs.SetInt(PREF_RESOLUTION_INDEX, index);
         }
         
-        // Screen.resolutions retorna uma entrada por combinação de
-        // resolução E taxa de atualização (ex: 1920x1080@60 e 1920x1080@144
-        // aparecem separados). Para o dropdown, agrupamos por largura/altura
-        // apenas, evitando entradas duplicadas visualmente.
         private Resolution[] GetDistinctResolutions()
         {
             Resolution[] all = Screen.resolutions;

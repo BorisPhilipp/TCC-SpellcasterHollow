@@ -1,8 +1,5 @@
 using UnityEngine;
 
-// Feitiço de Cura: restaura vida do jogador. Reaproveita os campos
-// herdados de Spell (manaCost, cooldownTime, CanCast) sem precisar de
-// campos novos além de healAmount.
 public class HealSpell : Spell
 {
     [Header("Cura")]

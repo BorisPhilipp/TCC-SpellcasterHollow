@@ -1,10 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Controla o sprite da mão do jogador em primeira pessoa, reagindo aos
-// eventos de cast/canalização do PlayerSpellCaster e a interações bem-
-// sucedidas (via InteractionEvents). Não conhece dano, mana, cooldown
-// de feitiço específico ou lógica de interação — só troca a imagem.
+// gerenciador do visual da mão do jogador
 public class PlayerHandVisual : MonoBehaviour
 {
     private enum HandState { Idle, Fired, Spray }

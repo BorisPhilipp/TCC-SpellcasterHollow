@@ -3,8 +3,6 @@ using UnityEngine.UI;
 using TMPro;
 
 // Gerencia a interface do usuário para o sistema de feitiços.
-// Responsabilidade única: barra de mana + indicador de mana insuficiente.
-// Seleção/destaque de feitiço e cooldown por ícone ficam no SpellSlotUI.
 public class SpellUI : MonoBehaviour
 {
     [Header("Barra de Mana")]

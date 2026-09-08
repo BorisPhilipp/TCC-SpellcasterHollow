@@ -1,9 +1,5 @@
 using UnityEngine;
 
-// Feitiço de Escuridão: cria uma área que cresce gradualmente, puxa
-// inimigos para o centro e causa dano periódico, dissipando após uma
-// duração configurável. Segue o mesmo padrão de área auxiliar já usado em
-// AOESpell.cs (DoTArea/PersistentArea), com crescimento e atração.
 public class DarknessSpell : Spell
 {
     [Header("Escuridão - Posicionamento")]
@@ -68,9 +64,6 @@ public class DarknessSpell : Spell
     }
 }
 
-// Componente auxiliar que controla uma instância ativa do buraco negro:
-// crescimento gradual, atração de inimigos e dano periódico. Vive de
-// forma independente do feitiço que o criou.
 public class BlackHoleArea : MonoBehaviour
 {
     private float currentSize;
@@ -143,9 +136,6 @@ public class BlackHoleArea : MonoBehaviour
             EnemyMovement movement = col.GetComponent<EnemyMovement>();
             if (movement != null && !movement.IsBeingKnockedBack)
             {
-                // Reaproveita o mecanismo de knockback como um "puxão"
-                // contínuo: pequenos empurrões na direção do centro,
-                // reaplicados a cada frame enquanto o inimigo estiver no raio.
                 movement.ApplyKnockback(direction.normalized, pullForce * Time.deltaTime, 0.1f);
             }
         }

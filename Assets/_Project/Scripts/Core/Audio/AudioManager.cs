@@ -3,16 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-/*Gerenciador central de áudio do jogo (Singleton persistente).
-     Responsável por: Música (com crossfade), Ambiente (loop com crossfade),
-     SFX posicionais (feitiços, inimigos, impactos, mundo) via pooling de AudioSources,
-     e sons de UI/HUD (cliques, troca de feitiço, erro de mana etc).
-
-    - Uso típico:
-       AudioManager.Instance.PlaySFX(hitClip, hitPosition);
-       AudioManager.Instance.PlayUISound(clickClip);
-       AudioManager.Instance.PlayMusic(bossThemeClip);
-      AudioManager.Instance.PlayAmbient(caveAmbienceClip);*/
+// Gerenciador central de todos os Áudios do jogo.
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
@@ -66,9 +57,6 @@ public class AudioManager : MonoBehaviour
 
     private void Awake()
     {
-        // Padrão Singleton: garante uma única instância.
-        // A persistência entre cenas (DontDestroyOnLoad) já é garantida
-        // pelo GameSystemsRoot no objeto pai.
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -210,7 +198,7 @@ public class AudioManager : MonoBehaviour
     #endregion
 
     // ---------------------------------------------------------------
-    // AMBIENTE (loop contínuo — vento, gotejar, criaturas ao fundo etc.)
+    // AMBIENTE (loop contínuo)
     // ---------------------------------------------------------------
 
     #region Ambiente

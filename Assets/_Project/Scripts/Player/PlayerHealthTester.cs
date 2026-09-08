@@ -1,8 +1,7 @@
 using UnityEngine;
 
-// TEMPORÁRIO - simula dano ao jogador para testar PlayerHealth e HealSpell
-// antes de existir uma fonte real de dano (ataques de inimigos). Remover
-// quando o combate contra o jogador estiver implementado.
+// simula dano ao jogador para testar PlayerHealth e HealSpell
+
 public class PlayerHealthTester : MonoBehaviour
 {
     public PlayerHealth playerHealth;

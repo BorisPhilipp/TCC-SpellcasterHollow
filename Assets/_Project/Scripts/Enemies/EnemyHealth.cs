@@ -80,8 +80,8 @@ public class EnemyHealth : MonoBehaviour
         }
         
         // Fórmula de resistência:
-        // Resistência positiva reduz dano (0.5 = metade do dano)
-        // Resistência negativa aumenta dano (-0.5 = 150% do dano)
+        //  positiva reduz dano (0.5 = metade do dano)
+        //  negativa aumenta dano (-0.5 = 150% do dano)
         float damageMultiplier = 1f - resistance;
         
         return baseDamage * damageMultiplier;

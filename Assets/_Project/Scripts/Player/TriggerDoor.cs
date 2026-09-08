@@ -3,13 +3,9 @@ using UnityEngine;
 public class TriggerDoor : MonoBehaviour, IInteractable
 {
     private Animator _doorAnimator;
-
-    // Controla o estado atual da porta
+    
     private bool _isOpen = false;
 
-    // Referência ao InputHandler do jogador, obtida uma única vez quando
-    // ele entra no trigger (não usa Find nem GetComponent por frame).
-    // Null enquanto nenhum jogador estiver na área.
     private InputHandler _playerInputHandler;
 
     void Start()
@@ -39,8 +35,6 @@ public class TriggerDoor : MonoBehaviour, IInteractable
 
     private void OnDisable()
     {
-        // Segurança: se a porta for desativada/destruída enquanto o
-        // jogador ainda estiver dentro do trigger, evita inscrição órfã.
         UnsubscribeFromInput();
     }
 
@@ -52,8 +46,7 @@ public class TriggerDoor : MonoBehaviour, IInteractable
             _playerInputHandler = null;
         }
     }
-
-    // Abre e Fecha da porta
+    
     public void Interact()
     {
         _isOpen = !_isOpen;

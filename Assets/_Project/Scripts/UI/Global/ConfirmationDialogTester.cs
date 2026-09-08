@@ -3,10 +3,8 @@ using Project.UI.Global;
 
 namespace Project.Debugging
 {
-    /// <summary>
-    /// Script TEMPORÁRIO para validar o ConfirmationDialogController
-    /// antes da integração com MainMenu/Pause. Remover depois da Etapa 3/4.
-    /// </summary>
+    // para validar o ConfirmationDialogController
+    // funciona.
     public class ConfirmationDialogTester : MonoBehaviour
     {
         private void Update()

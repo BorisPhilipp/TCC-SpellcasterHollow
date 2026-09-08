@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// TEMPORÁRIO - só para validar EnemyMovement antes de integrar com os feitiços.
+// só para validar EnemyMovement antes de integrar com os feitiços.
 public class EnemyMovementTester : MonoBehaviour
 {
     public EnemyMovement targetEnemy;

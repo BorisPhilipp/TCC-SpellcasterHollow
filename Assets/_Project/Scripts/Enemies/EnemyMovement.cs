@@ -3,8 +3,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 // Controla a movimentação do inimigo via NavMeshAgent, incluindo efeitos
-// temporários (lentidão, empurrão) aplicados por feitiços. Não sabe nada
-// sobre dano ou vida - isso é responsabilidade do EnemyHealth.
+// temporários (lentidão, empurrão) aplicados por feitiços.
 [RequireComponent(typeof(NavMeshAgent))]
 public class EnemyMovement : MonoBehaviour, IEnemyMovable
 {
@@ -31,18 +30,14 @@ public class EnemyMovement : MonoBehaviour, IEnemyMovable
         }
     }
 
-    /// <summary>Move o inimigo até um destino, respeitando o multiplicador de velocidade atual.</summary>
+    //Move o inimigo até um destino, respeitando o multiplicador de velocidade atual.
     public void MoveTo(Vector3 destination)
     {
         if (!agent.enabled || knockbackRoutine != null) return; // durante knockback, ignora comandos de movimento
         agent.SetDestination(destination);
     }
-
-    /// <summary>
-    /// Reduz a velocidade do inimigo por um tempo determinado.
-    /// multiplier = 0.5 significa metade da velocidade normal.
-    /// Chamadas repetidas reiniciam a duração (não acumulam multiplicadores).
-    /// </summary>
+    
+    // Reduz a velocidade do inimigo por um tempo determinado.
     public void ApplySlow(float multiplier, float duration)
     {
         if (slowRoutine != null)
@@ -83,8 +78,7 @@ public class EnemyMovement : MonoBehaviour, IEnemyMovable
         Vector3 startPosition = transform.position;
         Vector3 targetPosition = startPosition + direction * force;
 
-        // Garante que o destino do knockback continua sobre o NavMesh,
-        // evitando empurrar o inimigo para fora da área navegável.
+        // Garante que o destino do knockback continua sobre o NavMesh. inimigo não funciona caso fique fora da NavMesh.
         if (NavMesh.SamplePosition(targetPosition, out NavMeshHit hit, force, NavMesh.AllAreas))
         {
             targetPosition = hit.position;

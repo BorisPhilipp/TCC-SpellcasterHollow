@@ -1,8 +1,5 @@
 using UnityEngine;
 
-// Feitiço de Vento: empurra inimigos para longe do jogador dentro de uma
-// área frontal em cone, causando pouco ou nenhum dano. Objetivo principal
-// é controle de espaço.
 public class WindSpell : Spell
 {
     [Header("Vento - Empurrão")]

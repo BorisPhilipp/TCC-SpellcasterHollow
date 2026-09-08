@@ -2,8 +2,6 @@ using UnityEngine;
 
 // Percepção e máquina de estados do inimigo: detecta o jogador, decide
 // entre perseguir ou atacar, e delega a execução para EnemyMovement
-// (locomoção) e EnemyAttack (dano). Não implementa lógica de movimento ou
-// dano diretamente - apenas orquestra os dois.
 [RequireComponent(typeof(EnemyMovement))]
 [RequireComponent(typeof(EnemyAttack))]
 [RequireComponent(typeof(EnemyHealth))]
@@ -38,7 +36,7 @@ public class EnemyAIController : MonoBehaviour
 
     private void Start()
     {
-        // Busca o jogador uma única vez (Start, não Update) - evita Find repetido.
+        // Busca o jogador uma única vez
         GameObject[] allPlayerTagged = GameObject.FindGameObjectsWithTag("Player");
 
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");

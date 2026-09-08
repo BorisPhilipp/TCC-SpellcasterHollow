@@ -3,13 +3,9 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-
+// Responsável pela interface da tela de loading
 namespace Project.Core.Loading
 {
-    // Responsável pela interface da tela de loading: barra, percentual,
-    // dicas e o fade de entrada/saída. Não conhece SceneManager - apenas
-    // reage aos eventos do LoadingManager e, quando necessário, pede para
-    // segurar a ativação da cena até o fade terminar.
     public class LoadingScreenView : MonoBehaviour
     {
         [Header("Referências de UI")]
@@ -74,15 +70,11 @@ namespace Project.Core.Loading
 
         private void HandleLoadReadyToActivate()
         {
-            // Caso comum: o carregamento demorou mais que o fade, então a
-            // tela já está 100% coberta - nada a segurar.
             if (canvasGroup.alpha >= 1f - 0.001f && _fadeRoutine == null)
             {
                 return;
             }
-
-            // Caso raro (cena muito leve, carrega mais rápido que o fade):
-            // segura a ativação até o fade terminar de cobrir a tela.
+            
             LoadingManager.Instance.RequestActivationHold();
             StartFade(1f, fadeInDuration, () => LoadingManager.Instance.ReleaseActivationHold());
         }

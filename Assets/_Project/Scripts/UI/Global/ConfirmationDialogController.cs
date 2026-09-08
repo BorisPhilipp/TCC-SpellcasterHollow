@@ -1,13 +1,9 @@
 using System;
 using UnityEngine;
 using TMPro;
-
+// controlador do sistema de confirmação de saida. (deseja sair? sim ou não.)
 namespace Project.UI.Global
 {
-    // Diálogo de confirmação global e único, vivendo dentro do GameSystems.
-    // Qualquer script pode chamar ConfirmationDialogController.Instance.Show(...)
-    // passando uma mensagem e callbacks - o diálogo não sabe o que está
-    // sendo confirmado, apenas mostra a pergunta e reporta a escolha.
     public class ConfirmationDialogController : MonoBehaviour
     {
         public static ConfirmationDialogController Instance { get; private set; }
@@ -31,8 +27,7 @@ namespace Project.UI.Global
             Close();
         }
         
-        // Exibe o diálogo com a mensagem informada. onCancel é opcional -
-        // se omitido, cancelar apenas fecha o diálogo sem efeito colateral.
+
         public void Show(string message, Action onConfirm, Action onCancel = null)
         {
             messageText.text = message;
@@ -43,8 +38,7 @@ namespace Project.UI.Global
             canvasGroup.blocksRaycasts = true;
             canvasGroup.interactable = true;
         }
-
-        // Ligado ao ConfirmButton no Inspector.
+        
         public void Confirm()
         {
             Close();
@@ -52,7 +46,6 @@ namespace Project.UI.Global
             ClearCallbacks();
         }
 
-        // Ligado ao CancelButton no Inspector.
         public void Cancel()
         {
             Close();

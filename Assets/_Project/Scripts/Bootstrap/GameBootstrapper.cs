@@ -5,10 +5,6 @@ using Project.Core.Loading;
 
 namespace Project.Bootstrap
 {
-    // Garante que o GameSystems exista antes de qualquer coisa acontecer.
-    // Pode ser usado tanto na cena Bootstrap (ponto de entrada real do
-    // jogo) quanto em qualquer outra cena que precise ser testável
-    // diretamente pelo Editor (ex: MainMenu) sem passar pela Bootstrap.
     public class GameBootstrapper : MonoBehaviour
     {
         [SerializeField] private GameSystemsRoot gameSystemsPrefab;
@@ -30,9 +26,7 @@ namespace Project.Bootstrap
         {
             if (!loadInitialSceneOnStart) yield break;
 
-            // Garante que todos os componentes do GameSystems (incluindo a
-            // LoadingScreenView) já executaram seu Start() e se inscreveram
-            // nos eventos do LoadingManager antes do primeiro carregamento.
+            // Garante que todos os componentes do GameSystems já executaram Start().
             yield return null;
 
             LoadInitialScene();
@@ -64,7 +58,7 @@ namespace Project.Bootstrap
 
             if (LoadingManager.Instance == null)
             {
-                Debug.LogError("[GameBootstrapper] LoadingManager não encontrado — " +
+                Debug.LogError("[GameBootstrapper] LoadingManager não encontrado! " +
                                 "verifique se o GameSystems foi instanciado corretamente.");
                 return;
             }

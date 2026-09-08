@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// Feitiço de raycast instantâneo - atinge o alvo imediatamente
-// Exemplo: Raio Laser, Raio Relâmpago, Raio de Luz
+
 public class RaycastSpell : Spell
 {
     [Header("Configurações de Raycast")]
@@ -69,7 +68,6 @@ public class RaycastSpell : Spell
         }
         else
         {
-            // Raio não atingiu nada
             Vector3 endPoint = playerCamera.transform.position + playerCamera.transform.forward * maxRange;
             DrawBeam(playerCamera.transform.position, endPoint);
         }

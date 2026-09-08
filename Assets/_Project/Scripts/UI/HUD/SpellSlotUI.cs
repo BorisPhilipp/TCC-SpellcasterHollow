@@ -1,12 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Controla o hotbar de feitiços: destaque (Highlight) do feitiço
-/// selecionado e escurecimento de cada ícone conforme seu cooldown.
-/// Não conhece dano, mana ou lógica de cast — só lê PlayerSpellCaster
-/// (evento de seleção + lista de feitiços) e atualiza a própria UI.
-/// </summary>
+// Controla o hotbar de feitiços
 public class SpellSlotUI : MonoBehaviour
 {
     [Header("Fonte de dados")]
@@ -27,7 +22,7 @@ public class SpellSlotUI : MonoBehaviour
 
     private void Awake()
     {
-        // Cacheia os componentes Image uma única vez (evita GetComponent no Update).
+        // Cacheia os componentes Image uma única vez
         iconImages = new Image[spellIcons.Length];
         for (int i = 0; i < spellIcons.Length; i++)
         {
@@ -56,9 +51,6 @@ public class SpellSlotUI : MonoBehaviour
 
     private void Update()
     {
-        // Loop único e leve (6 itens) — cooldown muda continuamente por
-        // natureza, então precisa de atualização por frame, mas de forma
-        // consolidada num só MonoBehaviour, não um Update por ícone.
         if (spellCaster == null) return;
 
         int count = Mathf.Min(iconImages.Length, spellCaster.availableSpells.Count);
@@ -69,7 +61,7 @@ public class SpellSlotUI : MonoBehaviour
 
             if (spell == null || img == null) continue;
 
-            float progress = spell.GetCooldownProgress(); // 1 = recém-usado, 0 = pronto
+            float progress = spell.GetCooldownProgress();
             Color c = img.color;
             c.a = Mathf.Lerp(1f, cooldownMinAlpha, progress);
             img.color = c;

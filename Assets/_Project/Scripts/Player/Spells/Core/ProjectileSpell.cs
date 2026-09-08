@@ -1,7 +1,6 @@
 using UnityEngine;
 
 // Feitiço que dispara um projétil com física
-// Exemplo: Bola de Fogo, Raio de Gelo, etc.
 public class ProjectileSpell : Spell
 {
     [Header("Configurações do Projétil")]
@@ -56,17 +55,9 @@ public class ProjectileSpell : Spell
             homing,
             homingStrength
         );
-
-        // Hook de extensão: subclasses (ex: IceSpell) podem anexar
-        // comportamento adicional ao projétil recém-configurado, sem
-        // precisar duplicar toda a lógica de spawn acima.
+        
         OnProjectileConfigured(spellProj);
     }
-
-    /// <summary>
-    /// Chamado após o projétil ser instanciado e inicializado. Vazio por
-    /// padrão - não afeta feitiços que não sobrescrevem este método.
-    /// </summary>
     protected virtual void OnProjectileConfigured(SpellProjectile projectile) { }
 }
 
@@ -87,10 +78,8 @@ public class SpellProjectile : MonoBehaviour, IPoolable
     private bool isHoming;
     private float homingStrength;
 
-    // NOVO: callback opcional, disparado quando o projétil acerta um
-    // inimigo diretamente (não em AOE splash). Usado por feitiços como
-    // IceSpell para aplicar efeitos de status sem modificar esta classe.
-    private System.Action<GameObject> onHitEnemy;
+
+    private System.Action<GameObject> onHitEnemy; // aplica efeitos nos inimimgos
 
     private Rigidbody rb;
     private Transform currentTarget;
@@ -133,12 +122,7 @@ public class SpellProjectile : MonoBehaviour, IPoolable
             FindNearestEnemy();
         }
     }
-
-    /// <summary>
-    /// Define um callback chamado quando este projétil acerta um inimigo
-    /// diretamente. Usado por feitiços que precisam aplicar efeitos além
-    /// de dano (ex: lentidão), sem exigir uma subclasse de SpellProjectile.
-    /// </summary>
+    
     public void SetOnHitEnemyCallback(System.Action<GameObject> callback)
     {
         onHitEnemy = callback;
@@ -193,8 +177,7 @@ public class SpellProjectile : MonoBehaviour, IPoolable
             {
                 ApplyDamage(other.gameObject);
             }
-
-            // NOVO: dispara o callback de efeito de status, se houver.
+            
             onHitEnemy?.Invoke(other.gameObject);
 
             if (isPiercing)
@@ -281,9 +264,6 @@ public class SpellProjectile : MonoBehaviour, IPoolable
             rb.angularVelocity = Vector3.zero;
         }
 
-        // NOVO: limpa o callback ao voltar para o pool, evitando que um
-        // efeito de status "vaze" para o próximo disparo que reaproveitar
-        // este mesmo objeto.
         onHitEnemy = null;
     }
 }

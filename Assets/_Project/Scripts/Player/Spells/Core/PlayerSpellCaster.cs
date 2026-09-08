@@ -1,8 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-// Gerencia o sistema de conjuração de feitiços do jogador.
-// Controla mana, seleção de feitiços e execução de habilidades.
+// Gerenciador do sistema de feitiços do jogador.
 public class PlayerSpellCaster : MonoBehaviour
 {
     [Header("Sistema de Mana")]
@@ -126,10 +125,7 @@ public class PlayerSpellCaster : MonoBehaviour
         RegenerateMana();
     }
 
-    // Gerencia a conjuração de feitiços, diferenciando clique rápido de
-    // canalização (segurar o botão) de forma genérica - funciona para
-    // qualquer feitiço que implemente IChanneledSpell, sem lógica
-    // específica de nenhum feitiço em particular aqui.
+    // Gerenciador de conjuração de feitiços
     private void HandleSpellCasting()
     {
         Spell currentSpell = GetCurrentSpell();
@@ -139,7 +135,7 @@ public class PlayerSpellCaster : MonoBehaviour
 
         if (channeled == null)
         {
-            // Comportamento original: clique único = conjuração imediata.
+            // 1 clique esquerdo = conjuração imediata.
             if (attackStartedThisFrame)
             {
                 CastCurrentSpell();
@@ -307,8 +303,5 @@ public class PlayerSpellCaster : MonoBehaviour
 
     public float CurrentMana => currentMana;
     
-    // Disparado sempre que o feitiço atualmente selecionado muda (por índice).
-    // Usado por sistemas de UI desacoplados (ex: SpellSlotUI) que só precisam
-    // reagir à mudança, sem consultar o PlayerSpellCaster a cada frame.
     public event System.Action<int> OnCurrentSpellIndexChanged;
 }

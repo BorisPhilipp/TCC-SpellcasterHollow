@@ -1,8 +1,6 @@
 using UnityEngine;
 
-// Container do HUD de gameplay. Permite mostrar/esconder o HUD inteiro
-// (ex: cutscenes, tela de morte) sem que cada elemento (crosshair, vida,
-// mana, feitiços) precise saber disso individualmente.
+// Container do HUD de gameplay.
 public class HUDController : MonoBehaviour
 {
     [SerializeField] private CanvasGroup canvasGroup;

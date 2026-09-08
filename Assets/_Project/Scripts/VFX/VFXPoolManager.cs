@@ -2,14 +2,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-/// <summary>
-/// Gerencia pools de objetos reutilizáveis (efeitos de partículas, projéteis, etc.)
-/// para evitar o custo de Instantiate/Destroy repetido durante combate.
-///
-/// Coloque um único VFXPoolManager na cena (ex: num objeto vazio "Managers").
-/// Se não houver nenhum na cena, os feitiços continuam funcionando normalmente:
-/// eles caem no fallback de Instantiate/Destroy comum.
-/// </summary>
+// Gerencia pools de objetos reutilizáveis
 public class VFXPoolManager : MonoBehaviour
 {
     public static VFXPoolManager Instance { get; private set; }
@@ -72,12 +65,7 @@ public class VFXPoolManager : MonoBehaviour
         instanceToPrefab[obj] = prefab;
         return obj;
     }
-
-    /// <summary>
-    /// Retira (ou cria) uma instância do prefab, posiciona no mundo e ativa.
-    /// Se "autoDespawnAfter" for maior que zero, o objeto volta à pool sozinho após esse tempo
-    /// — use isso apenas para efeitos que NÃO se autogerenciam (ex: não têm SpellImpactVFX).
-    /// </summary>
+    
     public GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation, float autoDespawnAfter = -1f)
     {
         if (prefab == null) return null;
@@ -107,10 +95,7 @@ public class VFXPoolManager : MonoBehaviour
         yield return new WaitForSeconds(delay);
         Despawn(obj);
     }
-
-    /// <summary>
-    /// Devolve a instância para a pool correspondente (ou destrói, se ela não veio de um pool conhecido).
-    /// </summary>
+    
     public void Despawn(GameObject obj)
     {
         if (obj == null || !obj.activeSelf) return;
@@ -132,12 +117,7 @@ public class VFXPoolManager : MonoBehaviour
             Destroy(obj);
         }
     }
-
-    /// <summary>
-    /// Usa o pool se ele existir na cena; caso contrário faz Instantiate normal
-    /// (destruindo depois de "autoDespawnAfter" segundos, se informado).
-    /// Chame este método em vez de Instantiate() diretamente ao criar efeitos.
-    /// </summary>
+    
     public static GameObject SpawnOrInstantiate(GameObject prefab, Vector3 position, Quaternion rotation, float autoDespawnAfter = -1f)
     {
         if (prefab == null) return null;
@@ -154,12 +134,7 @@ public class VFXPoolManager : MonoBehaviour
         }
         return obj;
     }
-
-    /// <summary>
-    /// Ponto de entrada recomendado para spawnar efeitos de feitiço (cast/hit/aoe).
-    /// Detecta automaticamente se o prefab se autogerencia (tem um IPoolable, como SpellImpactVFX)
-    /// e só aplica o timer de fallback quando ele NÃO se autogerencia.
-    /// </summary>
+    
     public static GameObject SpawnEffect(GameObject prefab, Vector3 position, Quaternion rotation, float fallbackLifetime)
     {
         if (prefab == null) return null;

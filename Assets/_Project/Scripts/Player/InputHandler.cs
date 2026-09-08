@@ -2,38 +2,34 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System;
 
-// Único ponto do projeto que conhece o New Input System diretamente.
-// Instancia a classe gerada (GameInput), habilita/desabilita o mapa
-// Player, e expõe eventos/propriedades simples para os sistemas de
-// gameplay, que não precisam saber que o New Input System existe.
 public class InputHandler : MonoBehaviour
 {
     private GameInput inputHandler;
 
-    // ----- Pause (disparo único) -----
+    // ----- Pause -----
     public event Action OnPausePerformed;
     
-    // ----- Interact (disparo único) -----
+    // ----- Interact -----
     public event Action OnInteractPerformed;
     
-    // ----- Jump (disparo único) -----
+    // ----- Jump -----
     public event Action OnJumpPerformed;
 
-    // ----- Move (valor contínuo, lido a cada frame por quem precisar) -----
+    // ----- Move -----
     public Vector2 MoveInput { get; private set; }
 
-    // ----- Sprint (estado contínuo: segurado ou não) -----
+    // ----- Sprint -----
     public bool IsSprinting { get; private set; }
 
-    // ----- Look (valor contínuo, delta do mouse/stick) -----
+    // ----- Look -----
     public Vector2 LookInput { get; private set; }
 
-    // ----- Attack (eventos pontuais de pressionar/soltar + estado contínuo) -----
+    // ----- Attack -----
     public event Action OnAttackStarted;
     public event Action OnAttackCanceled;
     public bool IsAttackHeld { get; private set; }
 
-    // ----- Troca de feitiço (sempre eventos pontuais) -----
+    // ----- Troca de feitiço -----
     public event Action<float> OnSpellScrollPerformed;
     public event Action<int> OnSpellSlotSelected;
 
@@ -154,12 +150,10 @@ public class InputHandler : MonoBehaviour
 
     private void HandleSelectSpellSlotPerformed(InputAction.CallbackContext ctx)
     {
-        // ctx.control.name retorna o controle específico que disparou
-        // dentro da action (ex: "1", "2", ..., "6"), já que os 6 bindings
-        // de teclado compartilham a mesma action SelectSpellSlot.
+
         if (int.TryParse(ctx.control.name, out int number))
         {
-            int index = number - 1; // teclado é 1-based, lista é 0-based
+            int index = number - 1;
             OnSpellSlotSelected?.Invoke(index);
         }
     }

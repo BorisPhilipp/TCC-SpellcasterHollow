@@ -2,10 +2,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
-// Componente para exibir números de dano flutuantes.
-// Implementa IPoolable para poder ser reaproveitado pelo VFXPoolManager
-// (números de dano aparecem com muita frequência em combate, então poolar
-// evita picos de Instantiate/Destroy).
+// talvez deletar
 [RequireComponent(typeof(TextMeshPro))]
 public class DamageNumber : MonoBehaviour, IPoolable
 {
