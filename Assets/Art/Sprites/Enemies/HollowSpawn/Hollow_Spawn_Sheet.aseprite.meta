@@ -129,7 +129,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Hollow_Spawn_Sheet
     originalName: 
-    pivot: {x: 0.5022779, y: -0.09090909}
+    pivot: {x: 0.5021231, y: -0.07398568}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,8 +137,8 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 439
-      height: 341
+      width: 471
+      height: 419
     spriteID: 68d98117de7004138bf6fd58d51a875b
     spriteBone: []
     spriteOutline: []
@@ -169,8 +169,8 @@ ScriptedImporter:
       cellRect:
         x: 0
         y: 31
-        width: 439
-        height: 341
+        width: 471
+        height: 419
       spriteId: 68d98117de7004138bf6fd58d51a875b
     linkedCells: []
     tileCells: []
@@ -181,5 +181,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 441, y: 372}
+  canvasSize: {x: 473, y: 461}
   previousTextureSize: {x: 512, y: 512}

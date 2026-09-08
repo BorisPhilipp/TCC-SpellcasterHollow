@@ -4,7 +4,8 @@ using UnityEngine;
 // (flipbook), sem depender do Animator Controller do Unity. Escolhe entre
 // Idle e as 4 direções de Walk (Sul/Norte/Leste/Oeste) com base na
 // velocidade atual (via IEnemyMovable) e no ângulo entre o movimento do
-// inimigo e a câmera.
+// inimigo e a câmera. O Attack interrompe esse fluxo temporariamente,
+// tocando uma vez e retornando ao estado normal.
 //
 // Sul  = inimigo andando em direção à câmera/jogador
 // Norte = inimigo andando se afastando da câmera/jogador
@@ -31,17 +32,24 @@ public class EnemySpriteAnimator : MonoBehaviour
     public Sprite[] walkWestFrames;
     public float walkFrameRate = 10f;
 
+    [Header("Animação - Attack")]
+    [Tooltip("Tocada uma única vez quando EnemyAttack dispara onAttack. Depois volta para Idle/Walk.")]
+    public Sprite[] attackFrames;
+    public float attackFrameRate = 12f;
+
     [Header("Detecção de movimento")]
     [Tooltip("Velocidade mínima (m/s) para considerar que o inimigo está andando.")]
     public float movementThreshold = 0.15f;
 
     private IEnemyMovable movable;
+    private EnemyAttack attack;
     private Camera mainCamera;
 
     private Sprite[] currentClip;
     private int currentFrame;
     private float frameTimer;
     private float currentFrameRate;
+    private bool isAttacking;
 
     private void Awake()
     {
@@ -50,9 +58,24 @@ public class EnemySpriteAnimator : MonoBehaviour
             spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
-        // Busca a interface no próprio objeto ou nos pais (o Visual costuma
-        // ser filho do GameObject que tem o EnemyMovement/EnemyAerialMovement).
+        // Busca as interfaces/componentes no próprio objeto ou nos pais (o
+        // Visual costuma ser filho do GameObject que tem EnemyMovement e
+        // EnemyAttack).
         movable = GetComponentInParent<IEnemyMovable>();
+        attack = GetComponentInParent<EnemyAttack>();
+
+        if (attack != null)
+        {
+            attack.onAttack.AddListener(PlayAttack);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (attack != null)
+        {
+            attack.onAttack.RemoveListener(PlayAttack);
+        }
     }
 
     private void Start()
@@ -65,6 +88,12 @@ public class EnemySpriteAnimator : MonoBehaviour
         if (mainCamera == null)
         {
             mainCamera = Camera.main;
+        }
+
+        if (isAttacking)
+        {
+            AdvanceAttackFrame();
+            return;
         }
 
         Vector3 velocity = movable != null ? movable.Velocity : Vector3.zero;
@@ -94,6 +123,17 @@ public class EnemySpriteAnimator : MonoBehaviour
         currentFrameRate = targetRate;
 
         AdvanceFrame();
+    }
+
+    // Chamado pelo EnemyAttack.onAttack (inscrito automaticamente no Awake).
+    public void PlayAttack()
+    {
+        if (attackFrames == null || attackFrames.Length == 0) return;
+
+        isAttacking = true;
+        currentFrame = 0;
+        frameTimer = 0f;
+        spriteRenderer.sprite = attackFrames[0];
     }
 
     private Sprite[] GetDirectionalClip(Vector3 velocity)
@@ -138,5 +178,35 @@ public class EnemySpriteAnimator : MonoBehaviour
         }
 
         spriteRenderer.sprite = currentClip[currentFrame];
+    }
+
+    // Igual ao AdvanceFrame, mas NÃO faz loop: ao chegar no último frame,
+    // encerra o estado de ataque e devolve o controle para Idle/Walk.
+    private void AdvanceAttackFrame()
+    {
+        if (attackFrames == null || attackFrames.Length == 0 || spriteRenderer == null)
+        {
+            isAttacking = false;
+            return;
+        }
+
+        frameTimer += Time.deltaTime;
+        float frameDuration = 1f / Mathf.Max(attackFrameRate, 0.01f);
+
+        if (frameTimer >= frameDuration)
+        {
+            frameTimer -= frameDuration;
+            currentFrame++;
+
+            if (currentFrame >= attackFrames.Length)
+            {
+                isAttacking = false;
+                currentClip = null; // força reavaliação de Idle/Walk no próximo Update
+                currentFrame = 0;
+                return;
+            }
+        }
+
+        spriteRenderer.sprite = attackFrames[currentFrame];
     }
 }
