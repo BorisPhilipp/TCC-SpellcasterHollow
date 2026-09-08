@@ -22,6 +22,9 @@ public class RaycastSpell : Spell
     public float chainRange = 10f;
     public float chainDamageMultiplier = 0.7f; // dano reduz a cada salto
     
+    [Header("Efeitos Visuais - Particle System (opcional)")]
+    public ParticleSystem beamParticlePrefab;
+    
     public override void Cast()
     {
         if (!CanCast()) return;
@@ -189,7 +192,11 @@ public class RaycastSpell : Spell
     // Desenha o efeito visual do raio
     private void DrawBeam(Vector3 start, Vector3 end)
     {
-        if (beamPrefab != null)
+        if (beamParticlePrefab != null)
+        {
+            SpawnParticleBeam(start, end);
+        }
+        else if (beamPrefab != null)
         {
             LineRenderer beam = Instantiate(beamPrefab);
             beam.positionCount = 2;
@@ -197,19 +204,36 @@ public class RaycastSpell : Spell
             beam.SetPosition(1, end);
             beam.startWidth = beamWidth;
             beam.endWidth = beamWidth;
-            
+
             if (beamColor != null)
             {
                 beam.colorGradient = beamColor;
             }
-            
-            // Destrói o raio após a duração
+
             Destroy(beam.gameObject, beamDuration);
         }
         else
         {
-            // Fallback: Debug line
             Debug.DrawLine(start, end, Color.red, beamDuration);
         }
     }
+    
+    private void SpawnParticleBeam(Vector3 start, Vector3 end)
+    {
+        Vector3 direction = (end - start).normalized;
+        float distance = Vector3.Distance(start, end);
+
+        ParticleSystem beam = Instantiate(beamParticlePrefab, start, Quaternion.LookRotation(direction));
+
+        var main = beam.main;
+        float lifetime = main.startLifetime.constant;
+        if (lifetime <= 0f) lifetime = beamDuration;
+
+        main.startSpeed = distance / lifetime; // velocidade calculada para cobrir a distância exata
+
+        beam.Play();
+
+        Destroy(beam.gameObject, lifetime + 0.5f); // margem extra pra não cortar o fade do shader
+    }
+    
 }
