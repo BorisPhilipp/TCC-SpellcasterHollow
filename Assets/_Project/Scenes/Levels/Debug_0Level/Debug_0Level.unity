@@ -38158,7 +38158,7 @@ MonoBehaviour:
   currentMana: 100
   manaRegenRate: 4
   availableSpells:
-  - {fileID: 1019249666}
+  - {fileID: 2057918299}
   - {fileID: 1131422706}
   - {fileID: 1545157630}
   - {fileID: 957940328}
@@ -68006,6 +68006,17 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!114 &2057918299 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3878516262141809753, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+  m_PrefabInstance: {fileID: 6577230991229332641}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ead6a94d60c86eea94d16e061010080, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireSpell
 --- !u!1 &2064850259
 GameObject:
   m_ObjectHideFlags: 0
@@ -83597,6 +83608,7 @@ GameObject:
   - component: {fileID: 2695565052848667922}
   - component: {fileID: 3473747604331046273}
   - component: {fileID: 4003342258883022954}
+  - component: {fileID: 4003342258883022955}
   m_Layer: 5
   m_Name: HUD - Crosshair
   m_TagString: Untagged
@@ -83653,6 +83665,30 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4003342258883022955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3684305119258420526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca0710800b5943659e8c95dec248773b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrosshairView
+  crosshairImage: {fileID: 4003342258883022954}
+  availableCrosshairs:
+  - {fileID: -1851673474, guid: 3ce10b13a70d11e4d9f6b862d80460be, type: 3}
+  - {fileID: -1037029918, guid: 3ce10b13a70d11e4d9f6b862d80460be, type: 3}
+  - {fileID: -336339412, guid: 3ce10b13a70d11e4d9f6b862d80460be, type: 3}
+  - {fileID: 665447675, guid: 3ce10b13a70d11e4d9f6b862d80460be, type: 3}
+  - {fileID: 952832533, guid: 3ce10b13a70d11e4d9f6b862d80460be, type: 3}
+  - {fileID: 1621109525, guid: 3ce10b13a70d11e4d9f6b862d80460be, type: 3}
+  - {fileID: -1123708838, guid: 3ce10b13a70d11e4d9f6b862d80460be, type: 3}
+  - {fileID: -1047723029, guid: 3ce10b13a70d11e4d9f6b862d80460be, type: 3}
+  - {fileID: 918435467, guid: 3ce10b13a70d11e4d9f6b862d80460be, type: 3}
+  - {fileID: -1936274528, guid: 3ce10b13a70d11e4d9f6b862d80460be, type: 3}
 --- !u!222 &4143827884534595466
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -83987,6 +84023,67 @@ RectTransform:
   m_AnchoredPosition: {x: 278, y: 123.6}
   m_SizeDelta: {x: 450, y: 90}
   m_Pivot: {x: 0, y: 0}
+--- !u!1001 &6577230991229332641
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3304733563179178741, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+      propertyPath: m_Name
+      value: Alt_Spell_Fire WIP
+      objectReference: {fileID: 0}
+    - target: {fileID: 3878516262141809753, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+      propertyPath: channelVFXPrefab
+      value: 
+      objectReference: {fileID: 1216150423}
+    - target: {fileID: 9014666549472076625, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.28467
+      objectReference: {fileID: 0}
+    - target: {fileID: 9014666549472076625, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 9014666549472076625, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.69082
+      objectReference: {fileID: 0}
+    - target: {fileID: 9014666549472076625, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9014666549472076625, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9014666549472076625, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9014666549472076625, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9014666549472076625, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9014666549472076625, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9014666549472076625, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b66c37c97421d880f92f5fea94c6d7a7, type: 3}
 --- !u!224 &6602593656347205736
 RectTransform:
   m_ObjectHideFlags: 0
@@ -84605,3 +84702,4 @@ SceneRoots:
   - {fileID: 280865225}
   - {fileID: 477385476}
   - {fileID: 1814056683}
+  - {fileID: 6577230991229332641}

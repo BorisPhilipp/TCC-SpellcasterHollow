@@ -17,6 +17,16 @@ public class KeybindingsController : MonoBehaviour
 
     private void Start()
     {
+        if (inputHandler == null)
+        {
+            inputHandler = FindFirstObjectByType<InputHandler>();
+        }
+
+        if (inputHandler == null)
+        {
+            Debug.LogError($"[KeybindingsController] InputHandler não encontrado na cena atual.");
+            return;
+        }
         BuildRows();
     }
 
