@@ -83079,9 +83079,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6242767660178464593, guid: 07baebd9baa40c64faa9329022a65721, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6810606020503146182, guid: 07baebd9baa40c64faa9329022a65721, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7283484281505649311, guid: 07baebd9baa40c64faa9329022a65721, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913382042295221346, guid: 07baebd9baa40c64faa9329022a65721, type: 3}
+      propertyPath: pushAngle
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913382042295221346, guid: 07baebd9baa40c64faa9329022a65721, type: 3}
+      propertyPath: spellIcon
+      value: 
+      objectReference: {fileID: -1925222629, guid: 6dc7a62f8827c23bdaef5021a08dc9a6, type: 3}
+    - target: {fileID: 7913382042295221346, guid: 07baebd9baa40c64faa9329022a65721, type: 3}
+      propertyPath: spellName
+      value: "Feiti\xE7o de Lan\xE7a Chamas"
+      objectReference: {fileID: 0}
     - target: {fileID: 8795104517789580515, guid: 07baebd9baa40c64faa9329022a65721, type: 3}
       propertyPath: m_Name
       value: Alt_Spell_FireSpray
+      objectReference: {fileID: 0}
+    - target: {fileID: 8795104517789580515, guid: 07baebd9baa40c64faa9329022a65721, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
