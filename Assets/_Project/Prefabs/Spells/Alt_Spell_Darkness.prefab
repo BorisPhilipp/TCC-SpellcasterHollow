@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &5056580096440153096
+--- !u!1 &7763301175184629431
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,26 +8,26 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7268239040922736795}
-  - component: {fileID: 214821117409384072}
-  - component: {fileID: 171565083079217887}
-  - component: {fileID: 7203790210289029094}
-  - component: {fileID: 7418918139967567446}
-  - component: {fileID: 1561950439979224330}
+  - component: {fileID: 8191112530771342235}
+  - component: {fileID: 5339893324106274429}
+  - component: {fileID: 2667954005681813912}
+  - component: {fileID: 8309756370843416845}
+  - component: {fileID: 8676704727180758038}
+  - component: {fileID: 1028201618589501048}
   m_Layer: 0
-  m_Name: vfxgraph_Orb
+  m_Name: Alt_Spell_Darkness
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7268239040922736795
+--- !u!4 &8191112530771342235
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5056580096440153096}
+  m_GameObject: {fileID: 7763301175184629431}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -36,13 +36,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!2083052967 &214821117409384072
+--- !u!2083052967 &5339893324106274429
 VisualEffect:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5056580096440153096}
+  m_GameObject: {fileID: 7763301175184629431}
   m_Enabled: 1
   m_Asset: {fileID: 8926484042661614526, guid: 327820adc6b59186ca27bcf9fdb57012, type: 3}
   m_InitialEventName: OnPlay
@@ -74,14 +74,14 @@ VisualEffect:
       m_Array: []
     m_Bool:
       m_Array: []
---- !u!73398921 &171565083079217887
+--- !u!73398921 &2667954005681813912
 VFXRenderer:
   serializedVersion: 1
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5056580096440153096}
+  m_GameObject: {fileID: 7763301175184629431}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 0
@@ -121,13 +121,13 @@ VFXRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
---- !u!135 &7203790210289029094
+--- !u!135 &8309756370843416845
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5056580096440153096}
+  m_GameObject: {fileID: 7763301175184629431}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -142,13 +142,13 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.16
   m_Center: {x: 0, y: 0, z: 0}
---- !u!54 &7418918139967567446
+--- !u!54 &8676704727180758038
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5056580096440153096}
+  m_GameObject: {fileID: 7763301175184629431}
   serializedVersion: 5
   m_Mass: 1
   m_LinearDamping: 0
@@ -169,13 +169,13 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &1561950439979224330
+--- !u!114 &1028201618589501048
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5056580096440153096}
+  m_GameObject: {fileID: 7763301175184629431}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 97d9179b2897f810bba476affac9a355, type: 3}
@@ -199,10 +199,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   initialSize: 0.5
-  maxSize: 50
-  growthSpeed: 10
+  maxSize: 3
+  growthSpeed: 1.5
   pullForce: 5
   radius: 6
   tickInterval: 0.5
   duration: 6
-  blackHolePrefab: {fileID: 0}
+  blackHolePrefab: {fileID: 7763301175184629431}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3303863789595847645}
   - component: {fileID: 3878516262141809753}
   m_Layer: 0
-  m_Name: Alt_Spell_Fire WIP
+  m_Name: Alt_Spell_Fire
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
