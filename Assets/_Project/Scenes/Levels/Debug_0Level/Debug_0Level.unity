@@ -16713,7 +16713,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -138, y: -125}
+  m_AnchoredPosition: {x: -138, y: -125.00012}
   m_SizeDelta: {x: 1375, y: 500}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &501522157
@@ -68003,16 +68003,43 @@ VisualEffect:
   m_ResourceVersion: 1
   m_PropertySheet:
     m_Float:
-      m_Array: []
+      m_Array:
+      - m_Value: 0.4
+        m_Name: Lifetime
+        m_Overridden: 1
+      - m_Value: 0.1
+        m_Name: NoisePower
+        m_Overridden: 0
+      - m_Value: 0.05
+        m_Name: Cone_topRadius
+        m_Overridden: 1
+      - m_Value: 35
+        m_Name: Speed
+        m_Overridden: 1
+      - m_Value: 1
+        m_Name: Cone_height
+        m_Overridden: 0
+      - m_Value: 128
+        m_Name: Rate
+        m_Overridden: 1
     m_Vector2f:
       m_Array: []
     m_Vector3f:
       m_Array:
-      - m_Value: {x: 0, y: 0, z: 0}
+      - m_Value: {x: 90, y: 0, z: 0}
         m_Name: Cone_transform_angles
         m_Overridden: 1
+      - m_Value: {x: 1, y: 1, z: 1}
+        m_Name: Cone_transform_scale
+        m_Overridden: 0
+      - m_Value: {x: 0, y: 0, z: -1}
+        m_Name: Cone_transform_position
+        m_Overridden: 1
     m_Vector4f:
-      m_Array: []
+      m_Array:
+      - m_Value: {x: 11.684901, y: 35.75702, z: 83.46359, w: 0}
+        m_Name: Color
+        m_Overridden: 1
     m_Uint:
       m_Array: []
     m_Int:
@@ -84263,7 +84290,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -238.49756, y: -52.499756}
+  m_AnchoredPosition: {x: -238.49756, y: -52.499634}
   m_SizeDelta: {x: 505, y: 172.5}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &5685439014132810420
