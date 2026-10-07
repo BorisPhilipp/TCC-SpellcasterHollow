@@ -406,7 +406,7 @@ GameObject:
   - component: {fileID: 2035887762003125752}
   - component: {fileID: 703495788115036151}
   m_Layer: 0
-  m_Name: KeybindRowPrefab
+  m_Name: Unused_KeybindRowPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
