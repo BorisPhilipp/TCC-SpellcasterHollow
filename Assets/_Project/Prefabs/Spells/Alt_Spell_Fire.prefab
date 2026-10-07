@@ -100,7 +100,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FireSpell
   spellName: "Feiti\xE7o de Fogo"
   spellIcon: {fileID: -1925222629, guid: 6dc7a62f8827c23bdaef5021a08dc9a6, type: 3}
-  baseDamage: 10
+  baseDamage: 12
   damageType: 0
   cooldownTime: 0.25
   currentCooldown: 0
