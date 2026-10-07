@@ -185,9 +185,9 @@ MonoBehaviour:
   spellIcon: {fileID: -541032536, guid: 6dc7a62f8827c23bdaef5021a08dc9a6, type: 3}
   baseDamage: 25
   damageType: 4
-  cooldownTime: 3
+  cooldownTime: 2.6
   currentCooldown: 0
-  manaCost: 75
+  manaCost: 55
   castEffect: {fileID: 0}
   castSound: {fileID: 8300000, guid: c4faf913e0efa14e5992bef66cc00a82, type: 3}
   hitEffect: {fileID: 0}

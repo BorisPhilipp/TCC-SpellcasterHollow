@@ -102,8 +102,8 @@ MonoBehaviour:
   spellIcon: {fileID: -1925222629, guid: 6dc7a62f8827c23bdaef5021a08dc9a6, type: 3}
   baseDamage: 12
   damageType: 0
-  cooldownTime: 0.25
-  currentCooldown: 0
+  cooldownTime: 0.15
+  currentCooldown: 0.14512765
   manaCost: 10
   castEffect: {fileID: 0}
   castSound: {fileID: 8300000, guid: 43f7fa28d5c8bfe0798024e8cbb455fe, type: 3}
@@ -115,7 +115,7 @@ MonoBehaviour:
   projectileSpeed: 20
   projectileLifetime: 2
   useGravity: 0
-  hasAOE: 1
+  hasAOE: 0
   aoeRadius: 5
   piercing: 0
   maxPierceTargets: 3
@@ -124,12 +124,12 @@ MonoBehaviour:
   channelDamagePerSecond: 15
   channelManaPerSecond: 20
   channelRange: 6
-  channelAngle: 111
+  channelAngle: 90
   channelCooldown: 2
   channelHitLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  channelVFXPrefab: {fileID: 0}
+  channelVFXPrefab: {fileID: 8795104517789580515, guid: 07baebd9baa40c64faa9329022a65721, type: 3}
   channelLoopSound: {fileID: 8300000, guid: 1f9fd06c57a32ca8ab870423686bf095, type: 3}
 --- !u!1 &4760209450763361421
 GameObject:

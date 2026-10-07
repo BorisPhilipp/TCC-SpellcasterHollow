@@ -195,18 +195,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RaycastSpell
   spellName: "Feiti\xE7o de Raio"
   spellIcon: {fileID: -155518927, guid: 6dc7a62f8827c23bdaef5021a08dc9a6, type: 3}
-  baseDamage: 110
+  baseDamage: 33
   damageType: 2
   cooldownTime: 1
   currentCooldown: 0
-  manaCost: 10
+  manaCost: 35
   castEffect: {fileID: 8231708091077186629}
   castSound: {fileID: 8300000, guid: ceef3e2e6161adcca8495920972b1221, type: 3}
   hitEffect: {fileID: 0}
   hitSound: {fileID: 0}
   effectFallbackLifetime: 2
   pitchVariation: 0.05
-  maxRange: 100
+  maxRange: 30
   hitLayers:
     serializedVersion: 2
     m_Bits: 4294967295

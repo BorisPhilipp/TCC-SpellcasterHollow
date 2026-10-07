@@ -129,7 +129,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: CorruptMage_Sheet
     originalName: 
-    pivot: {x: 0.50406504, y: -0.020661157}
+    pivot: {x: 0.50406504, y: -0.012295081}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -138,7 +138,7 @@ ScriptedImporter:
       x: 4
       y: 4
       width: 492
-      height: 242
+      height: 244
     spriteID: a29d0db0d8bbe3d44a83ba75360c560d
     spriteBone: []
     spriteOutline: []
@@ -168,9 +168,9 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 8
-        y: 5
+        y: 3
         width: 492
-        height: 242
+        height: 244
       spriteId: a29d0db0d8bbe3d44a83ba75360c560d
     linkedCells: []
     tileCells: []

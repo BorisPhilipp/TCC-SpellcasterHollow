@@ -9868,14 +9868,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8438c446b8f782191a0859fc7c61cf2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindSpell
-  spellName: "Feiti\xE7o de vento"
+  spellName: "Feiti\xE7o de Lan\xE7a Chamas"
   spellIcon: {fileID: -1284000853, guid: 6dc7a62f8827c23bdaef5021a08dc9a6, type: 3}
-  baseDamage: 10
+  baseDamage: 7
   damageType: 3
   cooldownTime: 0
   currentCooldown: 0
   manaCost: 10
-  castEffect: {fileID: 0}
+  castEffect: {fileID: 8795104517789580515}
   castSound: {fileID: 8300000, guid: b0fdc16b38b114df495b353ab67bae26, type: 3}
   hitEffect: {fileID: 0}
   hitSound: {fileID: 0}

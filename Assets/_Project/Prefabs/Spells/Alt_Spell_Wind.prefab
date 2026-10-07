@@ -69,16 +69,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WindSpell
   spellName: "Feiti\xE7o de Vento"
   spellIcon: {fileID: -1284000853, guid: 6dc7a62f8827c23bdaef5021a08dc9a6, type: 3}
-  baseDamage: 10
+  baseDamage: 3
   damageType: 3
-  cooldownTime: 0
+  cooldownTime: 0.1
   currentCooldown: 0
-  manaCost: 10
+  manaCost: 6
   castEffect: {fileID: 4951821374379378872}
   castSound: {fileID: 8300000, guid: b0fdc16b38b114df495b353ab67bae26, type: 3}
   hitEffect: {fileID: 0}
   hitSound: {fileID: 0}
-  effectFallbackLifetime: 0
+  effectFallbackLifetime: 0.1
   pitchVariation: 0.05
   pushForce: 5
   pushRadius: 2.5

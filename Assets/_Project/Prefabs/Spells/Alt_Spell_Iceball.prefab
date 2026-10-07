@@ -5014,9 +5014,9 @@ MonoBehaviour:
   aoeRadius: 0
   piercing: 0
   maxPierceTargets: 3
-  homing: 0
-  homingStrength: 5
-  slowMultiplier: 0.5
+  homing: 1
+  homingStrength: 2.3
+  slowMultiplier: 0.9
   slowDuration: 3
 --- !u!1 &4457975152550358604
 GameObject:

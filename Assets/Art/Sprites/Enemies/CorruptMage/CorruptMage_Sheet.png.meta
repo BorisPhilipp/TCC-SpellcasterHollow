@@ -6,7 +6,7 @@ TextureImporter:
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 1
+    enableMipMap: 0
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -34,16 +34,16 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
-    wrapU: 0
-    wrapV: 0
+    wrapU: 1
+    wrapV: 1
     wrapW: 0
-  nPOTScale: 1
+  nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 0
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -52,9 +52,9 @@ TextureImporter:
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 0
+  alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 0
+  textureType: 8
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -95,12 +95,914 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: CorruptMage_Idle00
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 202
+        width: 37
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0967197b01f6047b599b68ec948afd5f
+      internalID: -1261459944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Idle01
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 202
+        width: 37
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49566c9c35baa4d7ebffbf688029e6e8
+      internalID: -2080174759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Idle02
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 202
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49cae747b71864c52858f150bf9ab1ff
+      internalID: -597171642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Idle03
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 202
+        width: 40
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 080a08e727bb5a611bf1f6fe6d7291dc
+      internalID: 1382600681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Idle04
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 202
+        width: 42
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55a16e6b0d953ad828d46aa175ef58e1
+      internalID: -1946298092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Idle05
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 202
+        width: 42
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06b77389f6cddcf098c49272d797f661
+      internalID: -2012145729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Idle06
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 202
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bace0a534d06fe454832fc9311116045
+      internalID: -1199311890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Idle07
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 202
+        width: 39
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8a61f6644f473945a496a909128c4d6
+      internalID: 48681786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_South00
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 151
+        width: 33
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42034008f020ab371a3b48e42eca1d74
+      internalID: -1797318716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_South01
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 150
+        width: 35
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2135f6e78dfcf542a1588e2d6e54f4e
+      internalID: 341312084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_South02
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 150
+        width: 33
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8f67cba4bfa57909b8ee1561c5df532
+      internalID: -1931745658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_South03
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 151
+        width: 34
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b357473bee468d71c89151582b529385
+      internalID: -512516305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_South04
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 151
+        width: 35
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32e54f847ccbfdc99ab0f21bb0cbaa02
+      internalID: 1149490334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_South05
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 151
+        width: 35
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7bf54ac07f5d1ba9bf72a262cddd971
+      internalID: 95521200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_South06
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 151
+        width: 34
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96266e2fa954143bcbdb962ce7b13eb3
+      internalID: -484204339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_South07
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 152
+        width: 29
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 143c7daf41423034591fc0cc10b371fe
+      internalID: -1087436335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_North00
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 99
+        width: 28
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9602e9baa8297e1fab158ca5196a15c0
+      internalID: -626420284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_North01
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 99
+        width: 28
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1256965089e82b9e9c37738f4763920
+      internalID: 26349547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_North02
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 99
+        width: 29
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 583e176e22279ca39aa2060057c90599
+      internalID: -235835101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_North03
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 99
+        width: 28
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1192450fb5d0d718fbe4d408779d3ed9
+      internalID: -1439545398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_North04
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 99
+        width: 29
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b777eacc06ca0d5a392360f45a27dacc
+      internalID: -968853019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_North05
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 99
+        width: 29
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e1d7037840c4935384fe7d239391ea8
+      internalID: -1180122640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_North06
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 99
+        width: 29
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adbf427c6f5f7423197c548e10caebe6
+      internalID: 874167744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_North07
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 100
+        width: 28
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72074ae804cc14386baeef54ce89bbed
+      internalID: -1352332199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_West00
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 52
+        width: 23
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45ee3337ebf0d9ef183e68c454e68fe4
+      internalID: -1462643118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_West01
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 52
+        width: 23
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0886552ab8363a4b5b6004fced3d7424
+      internalID: 2140561324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_West02
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 53
+        width: 25
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e72af5b45af2f44e7bce1fb243314575
+      internalID: -463473244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_West03
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 53
+        width: 23
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f70ea1e56e210c7681e138d7848b0f2
+      internalID: -750810842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_West04
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 53
+        width: 21
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3078b0eb1a4ec0bc795126c90a59e3fe
+      internalID: -733684699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_West05
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 52
+        width: 22
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd42fed0b20ea61acb39c2d2c2094a63
+      internalID: 86214804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_West06
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 52
+        width: 23
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd3a9124f087484b09cac7df3266b4fe
+      internalID: -1497041233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_West07
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 52
+        width: 21
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4723c0695f6017f783461fe87a58db5
+      internalID: -529931284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_East00
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 5
+        width: 23
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1ff8522fa636465b9f431b0b5fd1829
+      internalID: -194056831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_East01
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 5
+        width: 23
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3244c77721f05011a90ca188056b4d1
+      internalID: -1571345356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_East02
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 6
+        width: 25
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d210bc84ad8158fda85e38e37b4a6a87
+      internalID: 221273838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_East03
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 6
+        width: 23
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e004786bf680cf9cb9884ebe910683f
+      internalID: 1484243410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_East04
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 6
+        width: 21
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1345d3b33faf150aca08caa5650f5e99
+      internalID: -481458684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_East05
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 5
+        width: 22
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 783a8a8430e41076fad00995b41214fe
+      internalID: -71951072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_East06
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 5
+        width: 23
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb318f2e5b824ef8397b6c659bf8b60b
+      internalID: 1907218048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Walk_East07
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 5
+        width: 21
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e71c229094232c38a07c3f517a26c3b
+      internalID: 2106104777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CorruptMage_Attack0
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 3
+        width: 36
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef8b7a14ef3158466b09688d5fcb19a5
+      internalID: -365104189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 52d07136ac2d6529f8daee6109cb56ad
     internalID: 0
     vertices: []
     indices: 
@@ -108,8 +1010,51 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
-    nameFileIdTable: {}
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      CorruptMage_Attack0: -365104189
+      CorruptMage_Idle00: -1261459944
+      CorruptMage_Idle01: -2080174759
+      CorruptMage_Idle02: -597171642
+      CorruptMage_Idle03: 1382600681
+      CorruptMage_Idle04: -1946298092
+      CorruptMage_Idle05: -2012145729
+      CorruptMage_Idle06: -1199311890
+      CorruptMage_Idle07: 48681786
+      CorruptMage_Walk_East00: -194056831
+      CorruptMage_Walk_East01: -1571345356
+      CorruptMage_Walk_East02: 221273838
+      CorruptMage_Walk_East03: 1484243410
+      CorruptMage_Walk_East04: -481458684
+      CorruptMage_Walk_East05: -71951072
+      CorruptMage_Walk_East06: 1907218048
+      CorruptMage_Walk_East07: 2106104777
+      CorruptMage_Walk_North00: -626420284
+      CorruptMage_Walk_North01: 26349547
+      CorruptMage_Walk_North02: -235835101
+      CorruptMage_Walk_North03: -1439545398
+      CorruptMage_Walk_North04: -968853019
+      CorruptMage_Walk_North05: -1180122640
+      CorruptMage_Walk_North06: 874167744
+      CorruptMage_Walk_North07: -1352332199
+      CorruptMage_Walk_South00: -1797318716
+      CorruptMage_Walk_South01: 341312084
+      CorruptMage_Walk_South02: -1931745658
+      CorruptMage_Walk_South03: -512516305
+      CorruptMage_Walk_South04: 1149490334
+      CorruptMage_Walk_South05: 95521200
+      CorruptMage_Walk_South06: -484204339
+      CorruptMage_Walk_South07: -1087436335
+      CorruptMage_Walk_West00: -1462643118
+      CorruptMage_Walk_West01: 2140561324
+      CorruptMage_Walk_West02: -463473244
+      CorruptMage_Walk_West03: -750810842
+      CorruptMage_Walk_West04: -733684699
+      CorruptMage_Walk_West05: 86214804
+      CorruptMage_Walk_West06: -1497041233
+      CorruptMage_Walk_West07: -529931284
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
