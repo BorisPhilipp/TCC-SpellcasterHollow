@@ -1,15 +1,5 @@
 using UnityEngine;
 
-// Controla a animação 2D do inimigo trocando os sprites manualmente
-// (flipbook), sem depender do Animator Controller do Unity. Escolhe entre
-// Idle e as 4 direções de Walk (Sul/Norte/Leste/Oeste) com base na
-// velocidade atual (via IEnemyMovable) e no ângulo entre o movimento do
-// inimigo e a câmera. O Attack interrompe esse fluxo temporariamente,
-// tocando uma vez e retornando ao estado normal.
-//
-// Sul  = inimigo andando em direção à câmera/jogador
-// Norte = inimigo andando se afastando da câmera/jogador
-// Leste/Oeste = inimigo andando de perfil
 [RequireComponent(typeof(SpriteRenderer))]
 public class EnemySpriteAnimator : MonoBehaviour
 {
@@ -51,6 +41,8 @@ public class EnemySpriteAnimator : MonoBehaviour
     private float currentFrameRate;
     private bool isAttacking;
 
+    private RangedEnemyAttack rangedAttack;
+    
     private void Awake()
     {
         if (spriteRenderer == null)
@@ -68,6 +60,13 @@ public class EnemySpriteAnimator : MonoBehaviour
         {
             attack.onAttack.AddListener(PlayAttack);
         }
+        
+        rangedAttack = GetComponentInParent<RangedEnemyAttack>();
+        if (rangedAttack != null)
+        {
+            rangedAttack.onAttack.AddListener(PlayAttack);
+        }
+
     }
 
     private void OnDestroy()
@@ -75,6 +74,11 @@ public class EnemySpriteAnimator : MonoBehaviour
         if (attack != null)
         {
             attack.onAttack.RemoveListener(PlayAttack);
+        }
+        
+        if (rangedAttack != null)
+        {
+            rangedAttack.onAttack.RemoveListener(PlayAttack);
         }
     }
 

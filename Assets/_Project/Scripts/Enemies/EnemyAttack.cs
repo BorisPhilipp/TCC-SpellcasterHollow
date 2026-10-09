@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 // Executa o ataque corpo a corpo do inimigo
-public class EnemyAttack : MonoBehaviour
+public class EnemyAttack : MonoBehaviour, IEnemyAttack
 {
     [Header("Ataque")]
     public float attackRange = 2f;
