@@ -214,7 +214,7 @@ MonoBehaviour:
   onAttack:
     m_PersistentCalls:
       m_Calls: []
-  attackSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: d5e8248f309a48286b5490f4425d3b73, type: 3}
 --- !u!114 &8122638235804404975
 MonoBehaviour:
   m_ObjectHideFlags: 0
