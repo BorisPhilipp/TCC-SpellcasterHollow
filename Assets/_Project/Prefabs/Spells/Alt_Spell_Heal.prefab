@@ -10184,4 +10184,4 @@ MonoBehaviour:
   effectFallbackLifetime: 2
   pitchVariation: 0.02
   healAmount: 25
-  playerHealth: {fileID: 8934580526379793384, guid: cafbbbc7f6d0bd37183a9bf9ff99b5b5, type: 3}
+  playerHealth: {fileID: 0}
