@@ -79,6 +79,14 @@ public class PlayerHealth : MonoBehaviour
         OnDeath?.Invoke();
     }
 
+    public void Kill()
+    {
+        if (IsDead) return;
+
+        currentHealth = 0f;
+        Die();
+    }
+
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
 }
