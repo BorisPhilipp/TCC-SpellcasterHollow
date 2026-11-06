@@ -174,7 +174,7 @@ MonoBehaviour:
   attackRange: 1.5
   damage: 8
   attackCooldown: 2
-  attackSound: {fileID: 8300000, guid: 2ca79a940bf80bf3b9e50e22fc270d4a, type: 3}
+  attackSound: {fileID: 8300000, guid: 14a838f60110da8cd882a0f894fe026d, type: 3}
   onAttack:
     m_PersistentCalls:
       m_Calls: []

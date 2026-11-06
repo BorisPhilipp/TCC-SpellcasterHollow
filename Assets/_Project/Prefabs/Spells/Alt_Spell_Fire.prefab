@@ -130,7 +130,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   channelVFXPrefab: {fileID: 8795104517789580515, guid: 07baebd9baa40c64faa9329022a65721, type: 3}
-  channelLoopSound: {fileID: 8300000, guid: 1f9fd06c57a32ca8ab870423686bf095, type: 3}
+  channelLoopSound: {fileID: 8300000, guid: b0fdc16b38b114df495b353ab67bae26, type: 3}
 --- !u!1 &4760209450763361421
 GameObject:
   m_ObjectHideFlags: 0
