@@ -9870,7 +9870,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WindSpell
   spellName: "Feiti\xE7o de Lan\xE7a Chamas"
   spellIcon: {fileID: -1284000853, guid: 6dc7a62f8827c23bdaef5021a08dc9a6, type: 3}
-  baseDamage: 7
+  baseDamage: 12
   damageType: 3
   cooldownTime: 0
   currentCooldown: 0
