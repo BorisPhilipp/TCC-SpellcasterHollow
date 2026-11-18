@@ -423,6 +423,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Mountain_01 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2746457969927821665, guid: d0dc9aec0a066744e86e941eeff288da, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -30302,7 +30306,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7907907936036631151, guid: cbadd6b78c490a243a2ab47ff783f562, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 11.034
+      value: 11.163
       objectReference: {fileID: 0}
     - target: {fileID: 7907907936036631151, guid: cbadd6b78c490a243a2ab47ff783f562, type: 3}
       propertyPath: m_LocalPosition.z
@@ -37518,6 +37522,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 135518309405609944, guid: d0dc9aec0a066744e86e941eeff288da, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1272928747459261623, guid: d0dc9aec0a066744e86e941eeff288da, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.45
@@ -37573,6 +37581,10 @@ PrefabInstance:
     - target: {fileID: 1936980355894570509, guid: d0dc9aec0a066744e86e941eeff288da, type: 3}
       propertyPath: m_Name
       value: SM_Mountain_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2746457969927821665, guid: d0dc9aec0a066744e86e941eeff288da, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
