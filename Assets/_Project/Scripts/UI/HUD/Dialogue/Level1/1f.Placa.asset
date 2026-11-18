@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueText
   speakerName: Placa
   paragraphs:
-  - "Logo afrente tem dois inimigos, derrote eles utilizando a sua feiti\xE7aria."
+  - "Logo afrente tem perigo, derrote os inimigos utilizando a sua feiti\xE7aria."
   - Hollow Spawn utiliza o combate corpo a corpo para matar quem esteja em sua frente.
-  - "Corrupt Mage utiliza de feiti\xE7aria esquecida para desmantelar o probre coitado
+  - "Corrupt Mage utiliza de feiti\xE7aria esquecida para desmantelar o pobre coitado
     que passar por seu caminho."
   showRepeatDialogue: 1
   repeatDialogue: Acabe com eles...

@@ -12,6 +12,6 @@ public class Villager : NPC, ITalkable
 
     public void Talk(DialogueText dialogueText)
     {
-        dialogueController.DisplayNextParagraph(dialogueText);
+        dialogueController.DisplayNextParagraph(dialogueText, transform);
     }
 }

@@ -2,18 +2,35 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+
 public class DialogueController : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI NPCNameText;
     [SerializeField] private TextMeshProUGUI NPCDialogueText;
-    
+
+    // NOVO
+    [Header("Distância")]
+    [Tooltip("Se o jogador se afastar mais do que isso do item interagido, o diálogo fecha.")]
+    [SerializeField] private float maxDistance = 4f;
+
     private Queue<string> paragraphs = new Queue<string>();
 
     private string p;
 
-    public void DisplayNextParagraph(DialogueText dialogueText)
+    // NOVO
+    private Transform interactionSource;
+    private Transform player;
+
+    // NOVO: segundo parâmetro opcional, o objeto que abriu o diálogo
+    public void DisplayNextParagraph(DialogueText dialogueText, Transform source = null)
     {
-        // Se tiver falars na fila, ela avança para o proximo.
+        // NOVO: guarda de onde veio a interação
+        if (source != null)
+        {
+            interactionSource = source;
+        }
+
+        // Se tiver falas na fila, avança para a próxima.
         if (paragraphs.Count > 0)
         {
             p = paragraphs.Dequeue();
@@ -55,6 +72,25 @@ public class DialogueController : MonoBehaviour
         }
     }
 
+    // só roda enquanto o painel está ativo
+    private void Update()
+    {
+        if (interactionSource == null) return;
+
+        if (player == null)
+        {
+            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+            if (playerObj == null) return;
+            player = playerObj.transform;
+        }
+
+        float sqrDistance = (player.position - interactionSource.position).sqrMagnitude;
+        if (sqrDistance > maxDistance * maxDistance)
+        {
+            EndConversation();
+        }
+    }
+
     private void StartConversation(DialogueText dialogueText)
     {
         if (!gameObject.activeSelf)
@@ -69,8 +105,7 @@ public class DialogueController : MonoBehaviour
             paragraphs.Enqueue(dialogueText.paragraphs[i]);
         }
     }
-    
-    // SE o jogador já concluiu o dialogo, aparecerá o dialogo de repetição.
+
     private void ShowRepeatDialogue(DialogueText dialogueText)
     {
         if (!gameObject.activeSelf)
@@ -85,6 +120,7 @@ public class DialogueController : MonoBehaviour
     private void EndConversation()
     {
         paragraphs.Clear();
+        interactionSource = null; // NOVO
 
         if (gameObject.activeSelf)
         {
