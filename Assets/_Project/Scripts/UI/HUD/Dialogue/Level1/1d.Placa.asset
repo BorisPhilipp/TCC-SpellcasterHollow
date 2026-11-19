@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueText
   speakerName: Placa
   paragraphs:
+  - Entre por aqui para terminar o tutorial!
   - Aqui sua jornada te espera...
   showRepeatDialogue: 1
   repeatDialogue: Aqui sua jornada te espera...
