@@ -195,7 +195,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RaycastSpell
   spellName: "Feiti\xE7o de Raio"
   spellIcon: {fileID: -155518927, guid: 6dc7a62f8827c23bdaef5021a08dc9a6, type: 3}
-  baseDamage: 33
+  baseDamage: 40
   damageType: 2
   cooldownTime: 1
   currentCooldown: 0

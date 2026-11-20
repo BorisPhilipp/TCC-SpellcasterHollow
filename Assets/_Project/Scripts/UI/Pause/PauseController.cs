@@ -57,6 +57,9 @@ namespace Project.UI.Pause
 
         private void Resume()
         {
+            // As opções podem estar em um Canvas separado do menu de pausa.
+            // Fechá-las explicitamente impede que Audio/Video permaneçam na tela ao sair com Esc.
+            OptionsMenuController.Instance?.Close();
             pauseScreen.SetActive(false);
             Time.timeScale = 1f;
             isPaused = false;

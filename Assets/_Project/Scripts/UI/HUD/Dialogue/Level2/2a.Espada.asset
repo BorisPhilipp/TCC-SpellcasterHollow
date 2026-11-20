@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueText
   speakerName: 
   paragraphs:
-  - "Uma espada, me parece rec\xE9m forjada... tem alguem por aqui?"
+  - "Uma espada, est\xE1 intacta nem foi usada... tem alguem por aqui?"
   - "Talvez me respondam que lugar \xE9 esse..."
   showRepeatDialogue: 1
   repeatDialogue: Foco, encontrar eles.
