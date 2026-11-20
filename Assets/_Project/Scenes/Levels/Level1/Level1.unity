@@ -7805,6 +7805,7 @@ GameObject:
   - component: {fileID: 469704034}
   - component: {fileID: 469704033}
   - component: {fileID: 469704032}
+  - component: {fileID: 469704035}
   m_Layer: 0
   m_Name: Plane (1)
   m_TagString: Untagged
@@ -7906,6 +7907,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 469704030}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &469704035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 469704030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4eb050866d92ee3729671d6e132c1fee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
+  sceneName: Level2
+  mode: 0
+  playerTag: Player
+  interactAction: {fileID: 0}
 --- !u!1 &476867082
 GameObject:
   m_ObjectHideFlags: 0

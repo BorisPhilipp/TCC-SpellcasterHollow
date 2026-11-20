@@ -3,7 +3,12 @@ guid: 57e1c00e95cc49b8d81d8fc6c017040d
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Trim_Props_Vertex
+    second: {fileID: 2100000, guid: 7fbe568ffc0602992b2cc0f091491aa9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
