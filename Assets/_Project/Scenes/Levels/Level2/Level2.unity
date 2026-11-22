@@ -246070,6 +246070,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08d832d5b286eaea5b327840f09ae363, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1667600429}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08d832d5b286eaea5b327840f09ae363, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1667600430}
   m_SourcePrefab: {fileID: 100100000, guid: 08d832d5b286eaea5b327840f09ae363, type: 3}
 --- !u!1 &1667600427 stripped
 GameObject:
@@ -246094,8 +246097,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Villager
   _interactSprite: {fileID: 223114268}
-  dialogueText: {fileID: 0}
+  dialogueText: {fileID: 11400000, guid: a7341dae1ade9a8c9873135582376e18, type: 2}
   dialogueController: {fileID: 675472986}
+--- !u!64 &1667600430
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667600427}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2274984026153331234, guid: 08d832d5b286eaea5b327840f09ae363, type: 3}
 --- !u!1001 &1669368484
 PrefabInstance:
   m_ObjectHideFlags: 0
